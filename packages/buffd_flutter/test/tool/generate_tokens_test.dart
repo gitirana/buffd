@@ -210,6 +210,27 @@ void main() {
       expect(typography, isNot(contains('typographyFamily')));
     });
 
+    test('lists the theme colors and radii by variable path', () {
+      final tokens = files['app_tokens.g.dart']!;
+
+      expect(tokens, contains('Map<String, Color> get colors => {'));
+      expect(tokens, contains("'color/bg/canvas': colorBgCanvas,"));
+      expect(tokens, contains("'color/tint/primary/bg': colorTintPrimaryBg,"));
+      expect(tokens, contains('Map<String, double> get radii => {'));
+      expect(tokens, contains("'radius/md': radiusMd,"));
+    });
+
+    test('lists the spacing and text styles by variable path', () {
+      expect(
+        files['app_spacing.g.dart'],
+        contains("'spacing/2xs': spacing2xs,"),
+      );
+      expect(
+        files['app_typography.g.dart'],
+        contains("'typography/heading-h1': typographyHeadingH1,"),
+      );
+    });
+
     test('maps weights above bold to the bold variable', () {
       final typography = files['app_typography.g.dart']!;
       final numericStat = typography.substring(
