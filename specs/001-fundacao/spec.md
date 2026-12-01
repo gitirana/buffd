@@ -1,0 +1,230 @@
+# Feature Specification: Fundação do projeto
+
+**Feature Branch**: `001-fundacao`
+
+**Created**: 2026-12-01
+
+**Status**: Draft
+
+**Input**: User description: "Base do projeto para que todas as features possam ser construídas com qualidade desde o primeiro dia. Monorepo com o app Flutter (web, iOS e Android), o backend Serverpod e o cliente gerado. Estrutura de pastas por feature no app e no servidor, com uma feature de exemplo ponta a ponta (health check) que prova a comunicação app-servidor. Design system no código espelhando o Figma: tokens de cor (claro e escuro), tipografia, espaçamento, raio e elevação com os mesmos nomes das variáveis do Figma, e componentes base (botão, campo de texto, card de jogo, nota, avatar, chip de status, barra de navegação, badges de XP e ofensiva), cada um com golden test e catálogo navegável. Internacionalização com pt-BR. Pipeline de CI que roda análise estática, formatação, testes e cobertura e bloqueia o merge se algo falhar, e faz deploy da versão web a cada merge na main. Monitoramento de erros no app e no servidor. Requisitos: RNF01, RNF08, RNF13–RNF19. Issue #5 (épico M0 #1): pronto quando a spec 001 estiver implementada, CI verde, tokens e componentes base no código e Storybook (Widgetbook) publicado."
+
+## User Scenarios & Testing *(mandatory)*
+
+Os atores desta feature são quem constrói o Buffd: a pessoa desenvolvedora (humana ou agente de IA), a pessoa designer que mantém o Figma e quem revisa os PRs. O usuário final só percebe o resultado de forma indireta: um app consistente nos três alvos, nos dois temas e sem erros silenciosos.
+
+### User Story 1 - Base ponta a ponta funcionando (Priority: P1)
+
+Uma pessoa desenvolvedora clona o repositório, prepara o ambiente com os comandos documentados e abre o app na web. O app consulta o servidor e mostra se ele está disponível. A estrutura de pastas por feature já existe no app e no servidor, com a feature de exemplo `health` servindo de modelo para as próximas.
+
+**Why this priority**: Sem a base rodando e a comunicação app-servidor provada, nenhuma outra feature do MVP pode começar. É o menor incremento que já entrega valor.
+
+**Independent Test**: Num ambiente limpo, seguir o README, subir o servidor e o app web e ver o status "disponível". Derrubar o servidor e ver o status "indisponível".
+
+**Acceptance Scenarios**:
+
+1. **Given** um ambiente com as ferramentas exigidas no README, **When** a pessoa roda os comandos de preparação e de execução, **Then** o servidor e o app web sobem sem erros.
+2. **Given** o servidor no ar, **When** o app é aberto, **Then** ele mostra que o servidor está disponível, com a versão do servidor.
+3. **Given** o servidor fora do ar, **When** o app é aberto, **Then** ele mostra que o servidor está indisponível, sem travar e com a opção de tentar de novo.
+4. **Given** a feature `health`, **When** alguém inspeciona o app e o servidor, **Then** ela segue as camadas da organização por feature e expõe só o arquivo público da feature.
+5. **Given** um arquivo de uma feature importando um arquivo interno de outra, **When** a análise estática roda, **Then** ela aponta a violação.
+
+---
+
+### User Story 2 - Design system no código igual ao Figma (Priority: P2)
+
+A pessoa desenvolvedora usa tokens, componentes e padrões com os mesmos nomes do Figma, nos temas Gamer e Cozy, e consulta cada um num catálogo navegável publicado. A pessoa designer confere no catálogo se o widget bate com o componente do Figma.
+
+**Why this priority**: Todas as telas do MVP dependem dos tokens e componentes. Sem eles, cada feature reinventaria estilos e quebraria a fonte única (princípio IX).
+
+**Independent Test**: Abrir o catálogo publicado, alternar entre Gamer e Cozy e comparar cada componente e variante com o frame do Figma. Rodar os golden tests e vê-los passar nos dois temas.
+
+**Acceptance Scenarios**:
+
+1. **Given** as variáveis do Figma exportadas para o repositório, **When** os tokens são gerados para o app, **Then** cada cor, tipografia, espaçamento, raio e elevação existe no código com o mesmo nome e valor, nos dois temas.
+2. **Given** um token alterado no arquivo exportado do Figma, **When** os tokens são gerados de novo, **Then** o valor muda no app sem edição manual.
+3. **Given** cada componente e padrão, **When** os golden tests rodam, **Then** existe um golden por variante e por tema e todos passam.
+4. **Given** o catálogo publicado, **When** alguém abre um componente, **Then** vê as variantes, alterna o tema e encontra o link para o frame do Figma.
+5. **Given** a tabela de vínculo Figma ↔ código, **When** um componente é entregue, **Then** a linha dele aponta para o widget e o golden test, com status "Implementado".
+
+---
+
+### User Story 3 - Qualidade garantida a cada PR (Priority: P3)
+
+Quem abre um PR recebe a verificação automática de análise estática, formatação, testes e cobertura. Se algo falhar, o merge fica bloqueado. A cada merge na `main`, a versão web e o catálogo são publicados e o build do Android é gerado.
+
+**Why this priority**: Protege a qualidade de todas as features seguintes e libera a publicação contínua, mas depende da base (P1) e dos testes do design system (P2) para ter o que verificar.
+
+**Independent Test**: Abrir um PR com um erro de formatação e ver o merge bloqueado. Corrigir, ver o CI verde, fazer o merge e acessar a nova versão web no endereço publicado.
+
+**Acceptance Scenarios**:
+
+1. **Given** um PR com falha de análise, formatação, teste ou cobertura do domínio abaixo de 80%, **When** o CI termina, **Then** o merge fica bloqueado e o motivo aparece no PR.
+2. **Given** um PR com tudo passando, **When** o CI termina, **Then** o PR pode ser mergeado.
+3. **Given** um merge na `main`, **When** o pipeline termina, **Then** a versão web e o catálogo novos estão acessíveis nos endereços públicos e o build do Android fica disponível como artefato.
+
+---
+
+### User Story 4 - Erros visíveis fora da máquina local (Priority: P4)
+
+Quando acontece um erro não tratado no app ou no servidor, a equipe recebe o relato com contexto suficiente para reproduzir, e o servidor registra logs estruturados.
+
+**Why this priority**: Importante antes do beta, mas não bloqueia o desenvolvimento das features do M1.
+
+**Independent Test**: Disparar um erro de teste no app e outro no servidor, num ambiente publicado, e ver os dois no painel de monitoramento com versão, ambiente e plataforma.
+
+**Acceptance Scenarios**:
+
+1. **Given** um erro não tratado no app, **When** ele acontece, **Then** o relato chega ao monitoramento com versão, plataforma e ambiente.
+2. **Given** um erro não tratado no servidor, **When** ele acontece, **Then** o relato chega ao monitoramento e o log estruturado registra a requisição.
+3. **Given** um relato de erro, **When** ele é enviado, **Then** não contém senha, token nem dado pessoal sensível.
+4. **Given** o ambiente de desenvolvimento local, **When** um erro acontece, **Then** ele não é enviado ao monitoramento.
+
+---
+
+### User Story 5 - Textos prontos para tradução (Priority: P5)
+
+Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo que nenhum widget tem texto literal e um novo idioma possa ser adicionado sem mexer nas telas.
+
+**Why this priority**: Precisa existir antes da primeira tela real (002), mas é pequeno e não bloqueia P1–P4.
+
+**Independent Test**: Verificar que o texto da tela de status e dos componentes vem do arquivo pt-BR e que a análise aponta texto literal em widget.
+
+**Acceptance Scenarios**:
+
+1. **Given** o app, **When** ele abre, **Then** todos os textos aparecem em pt-BR vindos dos arquivos de tradução.
+2. **Given** um widget com texto literal visível ao usuário, **When** a verificação roda, **Then** ela aponta o problema.
+
+---
+
+### Edge Cases
+
+- Servidor lento: a verificação de status desiste depois de um tempo limite e mostra "indisponível" com a opção de tentar de novo, sem travar a interface.
+- App e servidor em versões incompatíveis: o status informa a incompatibilidade em vez de falhar silenciosamente.
+- Token alterado no arquivo exportado sem regenerar o código: o CI detecta que os tokens gerados estão desatualizados.
+- Golden tests em máquinas diferentes: diferenças de renderização entre sistemas não fazem o teste falhar sem motivo; os goldens de referência são gerados num ambiente padronizado.
+- Fonte de um tema indisponível no teste: os goldens usam as fontes do projeto embarcadas, não fontes do sistema.
+- Falha no deploy depois do merge: a versão publicada anterior continua no ar e a falha aparece no pipeline.
+- Segredos do monitoramento e do deploy: ficam só nos segredos do CI e do servidor, nunca no app nem em arquivos versionados.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Base e organização (RNF01, RNF13, RNF14)**
+
+- **FR-001**: O repositório MUST conter, num único monorepo, o app (web, iOS e Android a partir de uma base de código), o servidor e o cliente gerado a partir do servidor.
+- **FR-002**: O repositório MUST oferecer comandos únicos para preparar o ambiente e rodar análise, formatação, testes, golden tests e cobertura em todos os pacotes.
+- **FR-003**: App e servidor MUST seguir a organização por feature de `docs/architecture/estrutura-de-pastas.md`, com as camadas de cada feature e um arquivo público por feature.
+- **FR-004**: A análise estática MUST apontar importação de arquivo interno de outra feature.
+- **FR-005**: O sistema MUST ter a feature de exemplo `health`: o servidor informa que está disponível e a sua versão, e o app mostra esse status.
+- **FR-006**: O app MUST mostrar os estados "verificando", "disponível", "indisponível" (com opção de tentar de novo) e "versão incompatível" da verificação de status.
+- **FR-007**: O servidor MUST ter teste de integração com banco de dados real em container, começando pela feature `health`.
+
+**Design system (RNF15, princípio IX)**
+
+- **FR-008**: Os tokens de cor, tipografia, espaçamento, raio e elevação MUST ser gerados a partir do arquivo exportado das variáveis do Figma (`docs/design/tokens/temas.json`), com os mesmos nomes, para os temas Gamer e Cozy.
+- **FR-009**: O CI MUST falhar se os tokens gerados estiverem desatualizados em relação ao arquivo exportado.
+- **FR-010**: O app MUST permitir alternar entre os temas Gamer e Cozy.
+- **FR-011**: O design system MUST entregar todos os componentes e padrões que existem no Figma (`docs/design/componentes.md`), com os mesmos nomes, variantes e propriedades:
+  - Componentes: Icon, Button, TextField, StatusChip, GameBadge (XP, Streak, Coins), Avatar, Star e RatingStars, ProgressBar, GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, TopBar, Toast e Sheet.
+  - Padrões: SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton, FilterChip, SelectionRow, Stepper, Tooltip, FavoriteToggle e AchievementBadge.
+- **FR-012**: Cada componente e padrão MUST ter golden test de cada variante nos dois temas.
+- **FR-013**: Cada componente e padrão MUST aparecer num catálogo navegável publicado, com as variantes, a troca de tema e o link para o frame do Figma.
+- **FR-014**: Componentes e padrões MUST usar só tokens; nenhum valor visual literal fora dos tokens.
+- **FR-015**: Componentes e padrões MUST respeitar contraste AA, semântica para leitores de tela, texto dinâmico e a opção de reduzir animações.
+- **FR-016**: `docs/design/code-connect.md` MUST ter a linha de cada componente e padrão entregue, com widget, golden test e status atualizados.
+
+**Internacionalização (RNF08)**
+
+- **FR-017**: Todo texto visível ao usuário MUST vir de arquivos de tradução, com pt-BR como idioma do lançamento.
+- **FR-018**: A verificação automática MUST apontar texto literal visível ao usuário em widgets.
+
+**CI e entrega (RNF15, RNF16)**
+
+- **FR-019**: O CI MUST rodar, em todo PR, análise estática, verificação de formatação, testes unitários, de widget, golden e de integração, e cobertura.
+- **FR-020**: O CI MUST bloquear o merge se qualquer verificação falhar ou se a cobertura da camada de domínio ficar abaixo de 80%.
+- **FR-021**: Cada merge na `main` MUST publicar a versão web num endereço público e gerar o build do Android como artefato.
+- **FR-022**: Cada merge na `main` MUST publicar o catálogo de componentes atualizado.
+
+**Observabilidade (RNF19)**
+
+- **FR-023**: Erros não tratados do app e do servidor MUST ser enviados a um serviço de monitoramento de erros, com versão, ambiente e plataforma.
+- **FR-024**: O servidor MUST gerar logs estruturados de cada requisição e erro.
+- **FR-025**: Relatos de erro e logs MUST NOT conter senhas, tokens ou dados pessoais sensíveis.
+- **FR-026**: Chaves do monitoramento e do deploy MUST ficar só nos segredos do CI e do servidor.
+
+**Documentação (RNF17, RNF18)**
+
+- **FR-027**: O README MUST explicar como preparar o ambiente, rodar o app e o servidor, rodar os testes e acessar o catálogo e a versão web publicados.
+- **FR-028**: Cada escolha técnica nova relevante feita no plano MUST gerar um ADR.
+
+### Key Entities
+
+- **Token de design**: valor nomeado (cor, tipografia, espaçamento, raio, elevação) com um valor por tema; nome idêntico ao da variável do Figma.
+- **Tema**: conjunto de valores de tokens; Gamer (escuro) e Cozy (claro).
+- **Componente**: widget do design system com nome, variantes e propriedades iguais aos do Figma, um golden por variante e tema e uma entrada no catálogo. Padrões são componentes compostos de outros componentes.
+- **Status do servidor**: disponibilidade, versão do servidor e momento da verificação.
+- **Relato de erro**: mensagem, pilha, versão, ambiente, plataforma; sem dados sensíveis.
+
+## Design *(obrigatória para features com interface)*
+
+**Status do design**: Aprovado em 2026-12-01 para os componentes e padrões (design system no Figma, temas Gamer e Cozy). A 001 não tem telas do produto.
+
+### Telas
+
+| Tela | Estados | Celular | Web |
+| --- | --- | --- | --- |
+| Status do servidor (técnica, feature `health`) | Verificando, disponível, indisponível, versão incompatível | Sem frame (exceção registrada abaixo) | Sem frame |
+
+### Componentes do design system
+
+| Componente | Existe? | Observação |
+| --- | --- | --- |
+| Icon | Sim | Tabler Icons, 27 ícones |
+| Button | Sim | 18 variantes |
+| TextField | Sim | 8 variantes |
+| StatusChip | Sim | 6 status da biblioteca |
+| GameBadge | Sim | XP, Streak e Coins |
+| Avatar | Sim | 6 variantes |
+| Star e RatingStars | Sim | Nota de 0,5 a 5 |
+| ProgressBar | Sim | 5 variantes |
+| GameCover e GameCard | Sim | GameCard usa GameCover |
+| NavItem, BottomNavigation, SideNavigation | Sim | Celular e web |
+| TopBar | Sim | 2 variantes |
+| Toast | Sim | 4 variantes |
+| Sheet | Sim | 1 variante |
+| SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton | Sim | Padrões (página Padrões) |
+| FilterChip, SelectionRow, Stepper, Tooltip, FavoriteToggle, AchievementBadge | Sim | Padrões (página Padrões) |
+
+### Protótipo
+
+- Não se aplica: a 001 não tem fluxo de usuário final.
+
+### Decisões de design
+
+- Componentes, variantes e tokens seguem `docs/design/componentes.md` e as variáveis exportadas em `docs/design/tokens/temas.json`.
+- Toda tela segue o checklist de minimalismo do style guide (ADR 0012).
+- Exceção ao princípio VIII, decidida pelo autor em 2026-12-01: a tela de status do `health` é técnica, não é tela do produto e não tem frame no Figma. Ela é montada só com componentes e tokens do design system e sai de cena quando a 002 trouxer a tela inicial.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Uma pessoa nova no projeto, seguindo só o README, roda o servidor e o app web e vê o status "disponível" em até 30 minutos.
+- **SC-002**: 100% dos tokens do arquivo exportado do Figma existem no app com o mesmo nome e valor nos dois temas.
+- **SC-003**: 100% dos componentes e padrões do Figma têm golden test de cada variante nos dois temas e aparecem no catálogo publicado.
+- **SC-004**: 100% dos PRs com falha de análise, formatação, teste ou cobertura ficam bloqueados para merge.
+- **SC-005**: A versão web e o catálogo atualizados ficam acessíveis em até 15 minutos depois de cada merge na `main`.
+- **SC-006**: Um erro de teste disparado no app e outro no servidor aparecem no monitoramento em até 5 minutos, sem dados sensíveis.
+- **SC-007**: Nenhum texto visível ao usuário fora dos arquivos de tradução e nenhum valor visual literal fora dos tokens.
+- **SC-008**: Quem revisa um componente encontra, em até 2 cliques a partir do catálogo, o frame correspondente no Figma.
+
+## Assumptions
+
+- As restrições técnicas da constitution (Flutter, Serverpod, Melos, Riverpod, go_router, Widgetbook) valem e serão detalhadas no plano.
+- O arquivo `docs/design/tokens/temas.json` é a exportação atual e aprovada das variáveis do Figma; a exportação automática direto do Figma fica para depois (roadmap).
+- Os componentes e padrões do Figma estão aprovados; a 001 não cria componente novo no Figma.
+- iOS é suportado pela base de código e testado localmente; o build automático no CI é só da web e do Android, como diz a RNF16.
+- O monitoramento usa um plano gratuito, com envio desligado no ambiente local.
+- Templates de issue, CODEOWNERS e a regra de proteção da `main` ficam na issue #4; a 001 entrega o CI que essa regra vai exigir.
+- A logo do Buffd (#12) não faz parte da 001.
