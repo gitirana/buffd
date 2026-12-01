@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Spec 001 (fundação) com plano, pesquisa, modelo de dados, contratos, quickstart e 90 tarefas ligadas às issues; homologação gratuita com Render, Neon e GitHub Pages
+- Tela de status do servidor no Figma (4 estados, celular e web, Gamer e Cozy); TopBar com "Mostrar notificações", "Mostrar avatar" e ícone de tema por modo
 - Logo do Buffd: componentes Logo (Gamer e Cozy; horizontal, empilhado e símbolo) e App Icon no Figma, logo na capa e no SideNavigation, arquivos SVG e PNG em `docs/assets/brand/` e logo no README
 - Interface minimalista nas telas da fase 1 e checklist de minimalismo no style guide (ADR 0012)
 - Seção "Design" no modelo de spec, como override em `.specify/templates/overrides/spec-template.md`
