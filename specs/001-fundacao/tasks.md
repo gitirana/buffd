@@ -112,7 +112,7 @@ Cada tarefa segue contracts/design-system-component.md: golden test primeiro (va
 - [X] T039 [P] [US2] Star e RatingStars em `app/lib/core/design_system/components/rating_stars.dart` · #8
 - [X] T040 [P] [US2] ProgressBar (5 variantes) em `app/lib/core/design_system/components/app_progress_bar.dart` · #8
 - [X] T041 [P] [US2] GameCover (3 variantes) em `app/lib/core/design_system/components/game_cover.dart` · #8
-- [ ] T042 [US2] GameCard (2 variantes, usa GameCover) em `app/lib/core/design_system/components/game_card.dart` · #8
+- [X] T042 [US2] GameCard (2 variantes, usa GameCover) em `app/lib/core/design_system/components/game_card.dart` · #8
 - [ ] T043 [P] [US2] NavItem (4 variantes) em `app/lib/core/design_system/components/app_navigation.dart` · #8
 - [ ] T044 [US2] BottomNavigation e SideNavigation (usam NavItem) em `app/lib/core/design_system/components/app_navigation.dart` · #8
 - [X] T045 [P] [US2] TopBar (Main com "Trocar tema", notificações e avatar; Back) em `app/lib/core/design_system/components/top_bar.dart`, com os parâmetros `showThemeToggle`, `showNotifications` e `showAvatar` (padrão `true`, como as propriedades do Figma), callback `onThemeToggle` e ícone do tema ativo pelo brilho (lua no Gamer, sol no Cozy) · #8
