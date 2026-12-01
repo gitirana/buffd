@@ -97,25 +97,25 @@ description: "Task list for 001-fundacao"
 - [X] T029 [US2] Rodar o gerador e versionar `app/lib/core/design_system/tokens/app_tokens.g.dart`, `app_spacing.g.dart` e `app_typography.g.dart` (FR-008) · #7
 - [X] T030 [P] [US2] Escrever `app/test/core/design_system/theme/theme_preference_test.dart` com os valores de data-model.md `ThemePreference` (`system`, `gamer`, `cozy`), a resolução pelo brilho do sistema e a persistência da troca; devem falhar · #7
 - [ ] T031 [US2] Implementar `app/lib/core/design_system/theme/app_theme.dart` e `theme_preference.dart` (controller Riverpod com `shared_preferences`, valores e chave de data-model.md `ThemePreference`) até T030 passar e aplicar o tema em `app/lib/app/app.dart` (FR-010, research.md R13); tema e controller prontos, a aplicação no `app.dart` entra com a T012 · #7
-- [ ] T032 [P] [US2] Implementar `app/lib/core/design_system/icons/app_icons.dart` com os 27 ícones da Tabler de docs/design/componentes.md e o golden em `app/test/goldens/design_system/icon_test.dart` · #8
+- [X] T032 [P] [US2] Implementar `app/lib/core/design_system/icons/app_icons.dart` com os 27 ícones da Tabler de docs/design/componentes.md e o golden em `app/test/goldens/design_system/icon_test.dart` · #8
 - [ ] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy), com a página de fundamentos gerada dos tokens de T029 (cores com as tintas, tipografia, raios e espaçamento), e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10, FR-039) · #9
 
 ### Componentes
 
 Cada tarefa segue contracts/design-system-component.md: golden test primeiro (variantes × 2 temas) em `app/test/goldens/design_system/`, widget no caminho de `docs/design/code-connect.md`, use case no Widgetbook com o link do Figma e linha do `code-connect.md` com status "Implementado".
 
-- [ ] T034 [P] [US2] Button (18 variantes) em `app/lib/core/design_system/components/app_button.dart` · #8
+- [X] T034 [P] [US2] Button (18 variantes) em `app/lib/core/design_system/components/app_button.dart` · #8
 - [ ] T035 [P] [US2] TextField (8 variantes) em `app/lib/core/design_system/components/app_text_field.dart` · #8
 - [ ] T036 [P] [US2] StatusChip (6 variantes) em `app/lib/core/design_system/components/status_chip.dart` · #8
 - [ ] T037 [P] [US2] GameBadge (XP, Streak, Coins) em `app/lib/core/design_system/components/game_badge.dart` · #8
-- [ ] T038 [P] [US2] Avatar (6 variantes) em `app/lib/core/design_system/components/app_avatar.dart` · #8
+- [X] T038 [P] [US2] Avatar (6 variantes) em `app/lib/core/design_system/components/app_avatar.dart` · #8
 - [ ] T039 [P] [US2] Star e RatingStars em `app/lib/core/design_system/components/rating_stars.dart` · #8
 - [ ] T040 [P] [US2] ProgressBar (5 variantes) em `app/lib/core/design_system/components/app_progress_bar.dart` · #8
 - [ ] T041 [P] [US2] GameCover (3 variantes) em `app/lib/core/design_system/components/game_cover.dart` · #8
 - [ ] T042 [US2] GameCard (2 variantes, usa GameCover) em `app/lib/core/design_system/components/game_card.dart` · #8
 - [ ] T043 [P] [US2] NavItem (4 variantes) em `app/lib/core/design_system/components/app_navigation.dart` · #8
 - [ ] T044 [US2] BottomNavigation e SideNavigation (usam NavItem) em `app/lib/core/design_system/components/app_navigation.dart` · #8
-- [ ] T045 [P] [US2] TopBar (Main com "Trocar tema", notificações e avatar; Back) em `app/lib/core/design_system/components/top_bar.dart`, com os parâmetros `showThemeToggle`, `showNotifications` e `showAvatar` (padrão `true`, como as propriedades do Figma), callback `onThemeToggle` e ícone do tema ativo pelo brilho (lua no Gamer, sol no Cozy) · #8
+- [X] T045 [P] [US2] TopBar (Main com "Trocar tema", notificações e avatar; Back) em `app/lib/core/design_system/components/top_bar.dart`, com os parâmetros `showThemeToggle`, `showNotifications` e `showAvatar` (padrão `true`, como as propriedades do Figma), callback `onThemeToggle` e ícone do tema ativo pelo brilho (lua no Gamer, sol no Cozy) · #8
 - [ ] T046 [P] [US2] Toast (XP, Success, Error, Info) em `app/lib/core/design_system/components/app_toast.dart` · #8
 - [ ] T047 [P] [US2] Sheet em `app/lib/core/design_system/components/app_sheet.dart` · #8
 

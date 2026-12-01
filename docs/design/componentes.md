@@ -8,12 +8,12 @@ Status: **No Figma** (criado) · **Implementado** (widget no código) · **Vincu
 
 | Componente | Variantes | Status |
 | --- | --- | --- |
-| Icon | 24 ícones | No Figma |
-| Button | 18 | No Figma |
+| Icon | 27 ícones | Implementado |
+| Button | 18 | Implementado |
 | TextField | 8 | No Figma |
 | StatusChip | 6 | No Figma |
 | GameBadge | 3 | No Figma |
-| Avatar | 6 | No Figma |
+| Avatar | 6 | Implementado |
 | Star e RatingStars | 3 + 1 | No Figma |
 | ProgressBar | 5 | No Figma |
 | GameCover | 3 | No Figma |
@@ -21,7 +21,7 @@ Status: **No Figma** (criado) · **Implementado** (widget no código) · **Vincu
 | NavItem | 4 | No Figma |
 | BottomNavigation | 1 | No Figma |
 | SideNavigation | 1 | No Figma |
-| TopBar | 2 | No Figma |
+| TopBar | 2 | Implementado |
 | Toast | 4 | No Figma |
 | Sheet | 1 | No Figma |
 | Logo | 6 | No Figma |
@@ -123,7 +123,7 @@ Componentes compostos na página Padrões, usados direto nas telas.
 - **Variantes:** Kind = Main (título grande, trocar tema, notificações e avatar) | Back (voltar, título e mais opções)
 - **Propriedades:** Título, Mostrar trocar tema, Mostrar notificações, Mostrar avatar (as três booleanas começam ligadas; telas sem conta, como a de status da 001, desligam notificações e avatar)
 - **Trocar tema:** mostra o ícone do tema ativo: lua no Gamer (escuro) e sol no Cozy (claro). No Figma, a visibilidade dos ícones usa as variáveis booleanas `theme/is-dark` e `theme/is-light` da coleção Tema; no código, vem do brilho do tema ativo.
-- **Tokens:** fundo `bg/canvas`, título `Heading/H2` em `text/primary`, ícones em `text/primary`.
+- **Tokens:** fundo `bg/canvas`, título `Heading/H1` no Main e `Heading/H3` no Back, em `text/primary`; ícones de 24 px em `text/primary`; padding `lg`/`md` e espaço `md` entre os itens. Altura 56 px no Main e 48 px no Back.
 
 ### Toast
 
@@ -139,7 +139,7 @@ Componentes compostos na página Padrões, usados direto nas telas.
 ## Ajustes de 01/12 (comentários da fase 1)
 
 - **Icon:** novos `sun`, `moon` e `medal`.
-- **TopBar:** botão "Trocar tema" (sol no tema escuro, lua no claro), propriedade Mostrar trocar tema.
+- **TopBar:** botão "Trocar tema" com o ícone do tema ativo (lua no Gamer, sol no Cozy, como na prévia do Figma), propriedade Mostrar trocar tema.
 - **Toast:** variante XP com a quantidade em destaque (`Numeric/Stat`, propriedade Quantidade).
 - **GameCard:** badge opcional da plataforma do zerado (Mostrar plataforma, Plataforma), tinta `success`, ao lado do status no grupo Selos. Só com status Zerado ou 100%.
 - **Button:** animação de clique especificada em [motion.md](motion.md).
