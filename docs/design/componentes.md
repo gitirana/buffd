@@ -24,6 +24,8 @@ Status: **No Figma** (criado) · **Implementado** (widget no código) · **Vincu
 | TopBar | 2 | No Figma |
 | Toast | 4 | No Figma |
 | Sheet | 1 | No Figma |
+| Logo | 6 | No Figma |
+| App Icon | 2 | No Figma |
 
 ## Padrões
 
@@ -107,7 +109,14 @@ Componentes compostos na página Padrões, usados direto nas telas.
 
 - **NavItem:** Layout = Stacked (celular) | Inline (web); State = Active | Inactive. Ativo em `primary/text`; inativo em `text/secondary`. Propriedades: Rótulo, Ícone.
 - **BottomNavigation:** 5 NavItem Stacked (Início, Buscar, Biblioteca, Progresso, Perfil), fundo `bg/surface`, borda superior `border/default`, 393 px.
-- **SideNavigation:** logo, 5 NavItem Inline, fundo `bg/surface`, borda direita `border/default`, 240 px.
+- **SideNavigation:** Logo Horizontal (108 × 36), 5 NavItem Inline, fundo `bg/surface`, borda direita `border/default`, 240 px. Nas telas Cozy, a instância do Logo usa Theme = Cozy.
+
+### Logo e App Icon
+
+- **Logo:** Theme = Gamer | Cozy; Type = Horizontal | Stacked | Symbol. Vem do brand kit e não troca pelo modo, porque o desenho muda entre os temas (cantos retos e Rajdhani Bold no Gamer; cantos arredondados e Fredoka SemiBold no Cozy). A instância escolhe o Theme da tela.
+- **App Icon:** Theme = Gamer | Cozy, 180 px. Fonte dos ícones de iOS, Android, PWA e favicon.
+- **Uso:** área de respiro igual à altura do braço do símbolo (20 px na base de 64 px); símbolo mínimo de 24 px.
+- **Arquivos:** SVG e PNG em `docs/assets/brand/`.
 
 ### TopBar
 
