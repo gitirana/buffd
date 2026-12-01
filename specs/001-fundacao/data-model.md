@@ -19,12 +19,12 @@ Sem dados de infraestrutura (host, versão do banco, dependências), conforme FR
 
 | Estado | Quando | O que a tela mostra |
 | --- | --- | --- |
-| `checking` | Verificação em andamento, até o tempo limite de 30 s (cobre o servidor acordando no plano gratuito) | Skeleton e texto "Verificando" |
-| `available(serverVersion)` | `status == ok` e `apiVersion` igual à do app | Status disponível e versão do servidor |
-| `unavailable` | Tempo limite, erro de rede, HTTP 5xx, HTTP 429 ou `status == degraded` | Status indisponível e botão "Tentar de novo" |
-| `incompatible(serverApiVersion)` | `apiVersion` diferente da do app | Status de versão incompatível |
+| `checking` | Verificação em andamento, até o tempo limite de 30 s (cobre o servidor acordando no plano gratuito) | Skeleton e legenda "Verificando o servidor…" |
+| `available(serverVersion)` | `status == ok` e `apiVersion` igual à do app | EmptyState com ícone `check`, "Servidor disponível" e a versão |
+| `unavailable` | Tempo limite, erro de rede, HTTP 5xx, HTTP 429 ou `status == degraded` | EmptyState com ícone `x`, "Servidor indisponível" e botão "Tentar de novo" |
+| `incompatible(serverApiVersion)` | `apiVersion` diferente da do app | EmptyState com ícone `link`, "Versão incompatível" e botão "Recarregar" |
 
-Transições: `checking → available | unavailable | incompatible`; o botão "Tentar de novo" leva qualquer estado final de volta a `checking`.
+Transições: `checking → available | unavailable | incompatible`; "Tentar de novo" (em `unavailable`) e "Recarregar" (em `incompatible`) voltam a `checking`. Na web, "Recarregar" recarrega a página para buscar a versão nova do app; no celular, refaz a verificação.
 
 ## ThemePreference (preferência local do app, `core/design_system`)
 

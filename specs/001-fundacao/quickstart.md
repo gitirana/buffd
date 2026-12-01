@@ -15,7 +15,7 @@ cd packages/games_app_server && docker compose up -d && dart bin/main.dart --app
 cd packages/games_app_flutter && flutter run -d chrome
 ```
 
-Esperado: a tela de status mostra "Verificando" e depois "Disponível" com a versão do servidor. Parar o servidor e tocar em "Tentar de novo": "Indisponível".
+Esperado: a tela de status mostra "Verificando o servidor…" e depois "Servidor disponível" com a versão, como nos frames da spec. Parar o servidor e tocar em "Tentar de novo": "Servidor indisponível".
 
 ## 2. Qualidade local
 
@@ -63,7 +63,7 @@ curl -sI https://<servico>.onrender.com/            # 200 por HTTPS
 curl -s  http://<servico>.onrender.com/ -o /dev/null -w "%{http_code}"   # redireciona para HTTPS
 nmap -Pn -p 8081,8082 <servico>.onrender.com        # portas fechadas ou filtradas
 psql "postgresql://buffd_app@<host-neon>/buffd?sslmode=disable"         # recusado
-for i in $(seq 1 70); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://<servico>.onrender.com/health -H 'content-type: application/json' -d '{"method":"check"}'; done | sort | uniq -c   # aparece 429
+# chamar health.check 70 vezes em menos de 1 minuto, pelo formato de rota confirmado na T064: aparece a recusa por limite (429)
 ```
 
 Conferir também: `git log -p | grep -iE "password|secret"` sem valores reais; alertas do Dependabot e secret scanning ativos; painel de faturamento das plataformas sem cartão ou com teto zero.

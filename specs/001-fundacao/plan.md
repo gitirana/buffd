@@ -41,7 +41,7 @@ Criar o monorepo do Buffd (app Flutter, servidor Serverpod e cliente gerado) com
 | V. Registro offline-first | ➖ | Sem registro de jogatina na 001; `drift` e a fila offline entram na 004 |
 | VI. Privacidade por padrão | ✅ | Sem dados pessoais; Sentry com `sendDefaultPii: false` e remoção de campos sensíveis; segredos só no Render |
 | VII. Simplicidade | ✅ | Dependências novas justificadas abaixo; Redis desligado; scripts próprios no lugar de plugins de lint |
-| VIII. Design antes do plano | ✅ | Componentes aprovados no Figma; tela técnica do `health` sem frame, exceção registrada na spec |
+| VIII. Design antes do plano | ✅ | Componentes aprovados no Figma; tela de status do `health` com os 4 estados em celular e web, nos temas Gamer e Cozy, aprovada em 2026-12-01; TopBar ajustado em D0 |
 | IX. Fonte única de tokens e componentes | ✅ | Tokens gerados do arquivo exportado com verificação no CI; nomes do Figma; goldens, Widgetbook e `code-connect.md` |
 | X. Documentação contínua | ✅ | ADRs novos, README, diário, estudo de caso, roadmap e CHANGELOG nas tarefas finais |
 | Restrições técnicas | ✅ | Flutter, Riverpod com geração, go_router, Serverpod, PostgreSQL, Melos, very_good_analysis, Widgetbook. Redis segue na stack, desligado até uma feature precisar; `freezed` e `drift` entram quando houver modelo ou persistência que os peça |
@@ -143,7 +143,7 @@ docs/adr/
 
 ## Ordem de implementação
 
-1. Monorepo, servidor e cliente gerados, feature `health` ponta a ponta (US1).
+1. Monorepo, servidor e cliente gerados, domínio e dados da feature `health` (US1); a tela entra depois dos componentes de que depende (passo 4).
 2. Verificações (`check_conventions`), i18n e CI de PR (US3 parcial, US5), para que todo o resto já nasça verificado.
 3. Gerador de tokens, tema, fontes e ícones (US2).
 4. Componentes e padrões com goldens e catálogo, em lotes por dependência: Icon → Button, TextField, StatusChip, GameBadge, Avatar, Star/RatingStars, ProgressBar → GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, TopBar, Toast, Sheet → padrões (US2).

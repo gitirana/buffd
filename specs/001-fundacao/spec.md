@@ -135,7 +135,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - **FR-003**: App e servidor MUST seguir a organização por feature de `docs/architecture/estrutura-de-pastas.md`, com as camadas de cada feature e um arquivo público por feature.
 - **FR-004**: A análise estática MUST apontar importação de arquivo interno de outra feature.
 - **FR-005**: O sistema MUST ter a feature de exemplo `health`: o servidor informa que está disponível e a sua versão, e o app mostra esse status.
-- **FR-006**: O app MUST mostrar os estados "verificando", "disponível", "indisponível" (com opção de tentar de novo) e "versão incompatível" da verificação de status.
+- **FR-006**: O app MUST mostrar os estados "verificando", "disponível", "indisponível" (com a ação "Tentar de novo") e "versão incompatível" (com a ação "Recarregar") da verificação de status, conforme os frames da seção Design.
 - **FR-007**: O servidor MUST ter teste de integração com banco de dados real em container, começando pela feature `health`.
 
 **Design system (RNF15, princípio IX)**
@@ -199,13 +199,20 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 ## Design *(obrigatória para features com interface)*
 
-**Status do design**: Aprovado em 2026-12-01 para os componentes e padrões (design system no Figma, temas Gamer e Cozy). A 001 não tem telas do produto.
+**Status do design**: Aprovado em 2026-12-01 (componentes, padrões e tela de status do `health`, nos temas Gamer e Cozy).
 
 ### Telas
 
-| Tela | Estados | Celular | Web |
+Seções no Figma: [Gamer](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-559) e [Cozy](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2050-318), página 001 Transversais.
+
+| Tela | Estado | Celular | Web |
 | --- | --- | --- | --- |
-| Status do servidor (técnica, feature `health`) | Verificando, disponível, indisponível, versão incompatível | Sem frame (exceção registrada abaixo) | Sem frame |
+| Status do servidor | Verificando (carregando) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-560) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-660) |
+| Status do servidor | Disponível (sucesso) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-577) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-677) |
+| Status do servidor | Indisponível (erro, com "Tentar de novo") | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-604) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-704) |
+| Status do servidor | Versão incompatível (erro, com "Recarregar") | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-633) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2048-733) |
+
+A tela não tem estado vazio: sempre há um resultado de verificação.
 
 ### Componentes do design system
 
@@ -221,7 +228,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 | ProgressBar | Sim | 5 variantes |
 | GameCover e GameCard | Sim | GameCard usa GameCover |
 | NavItem, BottomNavigation, SideNavigation | Sim | Celular e web |
-| TopBar | Sim | 2 variantes (Main, Back); a Main tem o botão "Trocar tema" ([frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2006-1035)) |
+| TopBar | Sim (ajustado em D0, 2026-12-01) | 2 variantes (Main, Back); a Main tem "Trocar tema" (lua no Gamer, sol no Cozy) e as propriedades "Mostrar notificações" e "Mostrar avatar" ([componente](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2006-161)) |
 | Toast | Sim | 4 variantes |
 | Sheet | Sim | 1 variante |
 | SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton | Sim | Padrões (página Padrões) |
@@ -229,13 +236,15 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 ### Protótipo
 
-- Não se aplica: a 001 não tem fluxo de usuário final.
+- Não se aplica: a tela de status é única e não navega para outras.
+- Caminho principal: Verificando → Disponível; Indisponível ou Versão incompatível → Verificando pelo botão.
 
 ### Decisões de design
 
 - Componentes, variantes e tokens seguem `docs/design/componentes.md` e as variáveis exportadas em `docs/design/tokens/temas.json`.
 - Toda tela segue o checklist de minimalismo do style guide (ADR 0012).
-- Exceção ao princípio VIII, decidida pelo autor em 2026-12-01: a tela de status do `health` é técnica, não é tela do produto e não tem frame no Figma. Ela é montada só com componentes e tokens do design system e sai de cena quando a 002 trouxer a tela inicial.
+- A tela de status usa TopBar Main (sem notificações nem avatar, porque ainda não há conta), Skeleton no estado Verificando e EmptyState nos estados de resultado, com ícones `check`, `x` e `link`. Ela sai de cena quando a 002 trouxer a tela inicial.
+- TopBar ajustado em D0: propriedades "Mostrar notificações" e "Mostrar avatar" (padrão ligado) e ícone de tema pelas variáveis `theme/is-dark` e `theme/is-light` (`docs/design/componentes.md`).
 
 ## Success Criteria *(mandatory)*
 
