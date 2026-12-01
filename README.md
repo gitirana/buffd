@@ -1,0 +1,139 @@
+# Buffd
+
+> Diário social de jogos: registre o que você joga, avalie, monte listas e descubra quem da sua rede joga junto com você.
+
+![CI](https://img.shields.io/badge/CI-pending-lightgrey) ![Flutter](https://img.shields.io/badge/Flutter-web%20%7C%20iOS%20%7C%20Android-02569B) ![Serverpod](https://img.shields.io/badge/backend-Serverpod-1F8FFF) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
+![Demonstração: buscar jogo, registrar e ganhar XP](docs/assets/demo.gif)
+
+**[Demo web](#)** · **[APK Android](#)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
+
+---
+
+## O que é
+
+Uma mistura de Letterboxd para jogos com rede social gamer. O usuário mantém um diário do que joga, dá notas, escreve reviews e segue amigos. Três ideias guiam o produto:
+
+- **Registrar tem que ser rápido.** Registro em até 3 toques no celular, inclusive offline.
+- **O hábito é recompensado.** XP, ofensiva semanal, ligas e conquistas no estilo Duolingo.
+- **Jogar junto fica fácil.** A conta Steam conectada mostra quais amigos já estão no app e quem topa jogar cada jogo.
+
+## Funcionalidades
+
+| Área | MVP (1.0) |
+| --- | --- |
+| Catálogo | Busca com filtros, página do jogo, edições agrupadas |
+| Diário | Status, sessões com horas, plataforma, dificuldade e nota |
+| Reviews e listas | Reviews com spoiler, listas ranqueadas, backlog e wishlist |
+| Social | Seguir, feed, "Jogando agora", notificações |
+| Gamificação | XP, ofensiva semanal, ligas, conquistas, fichas e cosméticos |
+| Steam | Importação da biblioteca, amigos no app, parceiros de jogo |
+| Automação | Status muda para Pausado ou Abandonado por inatividade |
+
+Próxima versão (1.1): sorteador "O que jogar hoje?". Roadmap completo em [specs/README.md](specs/README.md).
+
+## Stack
+
+| Camada | Tecnologia |
+| --- | --- |
+| App (web, iOS, Android) | Flutter, Riverpod, go_router, freezed, drift |
+| Backend | Dart com Serverpod, PostgreSQL, Redis |
+| Dados de jogos | IGDB (com cache próprio) |
+| Integrações | Steam Web API |
+| Design | Figma (variáveis e componentes), Widgetbook |
+| Qualidade | flutter_test, golden tests, serverpod_test, GitHub Actions |
+| Observabilidade | Sentry, logs estruturados |
+
+## Arquitetura
+
+O app e o servidor são organizados **por feature**: cada funcionalidade tem suas próprias camadas de dados, domínio e apresentação. As regras de negócio sensíveis (XP, ofensiva, ligas, status automático) rodam só no servidor.
+
+```mermaid
+flowchart LR
+  U[Usuário] --> A[App Flutter<br/>web · iOS · Android]
+  A -- RPC tipado --> S[Servidor Serverpod]
+  S --> DB[(PostgreSQL)]
+  S --> R[(Redis)]
+  S -- sync periódico --> IGDB[IGDB API]
+  S -- amigos e tempo jogado --> ST[Steam Web API]
+  S -- push --> P[FCM / APNs]
+```
+
+Detalhes em [docs/architecture](docs/architecture): diagramas C4, modelo de dados e estrutura de pastas.
+
+## Como rodar
+
+Pré-requisitos: Flutter (stable), Docker e Melos.
+
+```bash
+git clone https://github.com/gitirana/buffd.git
+cd buffd
+melos bootstrap
+```
+
+```bash
+cd packages/games_app_server
+docker compose up -d
+dart bin/main.dart --apply-migrations
+```
+
+```bash
+cd packages/games_app_flutter
+flutter run -d chrome
+```
+
+Variáveis de ambiente necessárias estão em `packages/games_app_server/config/passwords.example.yaml`.
+
+## Testes
+
+```bash
+melos run test
+melos run test:golden
+melos run coverage
+```
+
+A camada de domínio tem cobertura mínima de 80%, verificada no CI. Os testes de integração do servidor usam um PostgreSQL real em container.
+
+## Como o projeto é construído
+
+O desenvolvimento é **guiado por especificação** com o [GitHub Spec Kit](https://github.com/github/spec-kit). Cada feature nasce como uma spec em [`specs/`](specs), vira um plano técnico e uma lista de tarefas, e só então é implementada. As regras que valem para todo o projeto estão na [constitution](.specify/memory/constitution.md).
+
+Antes do plano técnico, cada feature passa por um [fluxo de design](docs/design/fluxo-de-design.md) próprio no Figma: fluxo, wireframe, alta fidelidade, estados e protótipo.
+
+### Uso de IA
+
+- **Design:** as telas e o design system no Figma são gerados por IA via MCP, usando só os tokens e componentes do projeto. Eu defino a direção e aprovo cada etapa.
+- **Código:** agentes (Claude Code) implementam as tarefas das specs. Todo PR tem revisão minha e passa pelo CI.
+- **Documentação:** ADRs e specs são redigidos com IA a partir das minhas decisões.
+
+O contexto que os agentes recebem está em [CLAUDE.md](CLAUDE.md). O planejamento fica no [GitHub Projects](https://github.com/users/gitirana/projects/2).
+
+## Do Figma ao código
+
+![Protótipo no Figma lado a lado com o app rodando](docs/assets/figma-to-code.gif)
+
+Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nomes. Cada componente do design system tem um widget correspondente e um golden test ([design system](docs/design/README.md), [vínculo Figma ↔ código](docs/design/code-connect.md)).
+
+## Decisões de arquitetura
+
+| ADR | Decisão |
+| --- | --- |
+| [0001](docs/adr/0001-flutter-cross-platform.md) | Flutter para web, iOS e Android |
+| [0002](docs/adr/0002-backend-serverpod.md) | Backend próprio com Serverpod |
+| [0003](docs/adr/0003-organizacao-por-feature.md) | Organização por feature |
+| [0004](docs/adr/0004-riverpod.md) | Riverpod para estado e injeção de dependência |
+| [0005](docs/adr/0005-igdb-com-cache.md) | IGDB como fonte de dados, com cache próprio |
+| [0006](docs/adr/0006-gamificacao-no-servidor.md) | Gamificação calculada no servidor |
+| [0007](docs/adr/0007-testes-obrigatorios.md) | Testes obrigatórios |
+| [0008](docs/adr/0008-desenvolvimento-guiado-por-spec.md) | Desenvolvimento guiado por especificação |
+| [0009](docs/adr/0009-design-system-figma-como-fonte.md) | Figma como fonte de tokens e componentes |
+| [0010](docs/adr/0010-figma-temas-como-modos.md) | Temas como modos e uma página por componente no Figma |
+| [0011](docs/adr/0011-tipografia-e-icones-por-tema.md) | Tipografia por tema e ícones da Tabler |
+
+## Créditos
+
+Dados de jogos fornecidos pelo [IGDB](https://www.igdb.com). Este projeto não é afiliado à Valve nem à Steam.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).

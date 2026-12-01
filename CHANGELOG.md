@@ -1,0 +1,34 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+### Adicionado
+
+- Página de entrega no Figma com as seções Gamer e Cozy: fluxo animado, todas as telas da fase 1 e animações dos componentes em cada tema
+- Repositório gitirana/buffd e GitHub Projects com marcos, épicos por spec, campos, labels e views; temas renomeados para Gamer e Cozy
+- Nome Buffd; tipografia por tema com variáveis `font/*` (ADR 0011); ícones da Tabler Icons; protótipo do fluxo principal com animações; mapa de navegação do MVP no FigJam
+- Roadmap por etapas e objetivos, com marcos do MVP
+- Medalhas no NowPlayingCard como um selo com a quantidade (AchievementBadge Kind=Total), com XP por medalha nova sincronizada, e pesquisa das fontes de conquistas (Steam no MVP; PlayStation e Xbox em avaliação)
+- GameCard com o selo da plataforma ao lado do status, só para Zerado e 100%
+- Correções dos comentários da fase 1 no Figma: padrões Tooltip, FavoriteToggle e AchievementBadge; troca de tema na TopBar; XP em destaque no Toast; plataforma do zerado no GameCard; sugestões no Início web; horas opcionais e "+ Adicionar plataforma" no registro rápido
+- Requisitos RF46–RF52, cronômetro de sessão nas versões futuras e `docs/design/motion.md`
+- Página Padrões no Figma e telas da fase 1 em celular e web, com estados (Início, Buscar, Filtros, Página do jogo e folhas do diário)
+- Requisitos RF42–RF45: plataformas do usuário no perfil, plataforma em cada registro e sorteio/sugestões filtrados pelas plataformas que o usuário possui
+- Figma migrado para assento Full: temas Gamer e Cozy como modos da coleção Tema, uma página por componente com prévia nos dois temas, Capa, Leia-me e Changelog ([ADR 0010](docs/adr/0010-figma-temas-como-modos.md))
+- Componentes Star, RatingStars, ProgressBar, GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, TopBar, Toast e Sheet; StatusChip no estilo tinta
+- Roadmap: documentação do design system e do style guide num Storybook
+- Tokens de tinta (`tint/*`) nos dois temas e StatusChip no estilo tinta (especificado; aplicação no Figma pendente)
+- Componentes no Figma: Icon (24), Button, TextField, StatusChip, GameBadge e Avatar; especificação de todos os componentes em `docs/design/componentes.md`
+- Inventário das 71 telas do MVP com ordem de criação
+- Requisitos de versões futuras: fórum por jogo com controle de spoiler
+- Temas Gamer e Cozy: variáveis no Figma, style guide e `docs/design/tokens/temas.json`
+- Style guide com ajustes de contraste AA
+- Constitution 1.1.0 com os princípios de design antes do plano, fonte única de tokens e documentação contínua
+- ADR 0009, design system, fluxo de design, seção "Design" para specs e vínculo Figma ↔ código
+- Diário do projeto e roadmap
+- Base do Figma: estrutura de páginas, estilos de texto e de elevação
+- Requisitos do MVP, constitution do Spec Kit e roteiro de specs
+- ADRs 0001 a 0008
+- Diagramas C4, modelo de dados e estrutura de pastas por feature

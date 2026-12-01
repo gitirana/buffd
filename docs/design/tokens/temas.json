@@ -1,0 +1,262 @@
+{
+  "$schema": "tokens de tema do Buffd; mesmas chaves em todos os temas",
+  "versao": "1.2.0",
+  "temas": {
+    "gamer": {
+      "nome": "Gamer",
+      "brilho": "dark",
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "full": 999
+      },
+      "color": {
+        "bg": {
+          "canvas": "#0B0D14",
+          "surface": "#141824",
+          "surface-alt": "#1C2233"
+        },
+        "border": {
+          "default": "#2A3147",
+          "strong": "#3A4360"
+        },
+        "text": {
+          "primary": "#E8EAF2",
+          "secondary": "#8A91A8",
+          "disabled": "#4B5470"
+        },
+        "primary": {
+          "default": "#7452FF",
+          "hover": "#6A48F2",
+          "subtle": "#251A55",
+          "on": "#FFFFFF",
+          "text": "#A58FFF"
+        },
+        "secondary": {
+          "default": "#00E5FF",
+          "on": "#0B0D14"
+        },
+        "accent": {
+          "default": "#FF3D81",
+          "on": "#0B0D14"
+        },
+        "status": {
+          "success": "#3DFFA2",
+          "on-success": "#0B0D14",
+          "success-text": "#3DFFA2",
+          "danger": "#FF4D5E",
+          "on-danger": "#0B0D14",
+          "danger-text": "#FF4D5E",
+          "warning": "#FFC857",
+          "on-warning": "#0B0D14"
+        },
+        "game": {
+          "xp": "#FFC857",
+          "streak": "#FF8A3D",
+          "on": "#0B0D14"
+        },
+        "tint": {
+          "primary": {
+            "bg": "#251A55",
+            "text": "#A58FFF"
+          },
+          "secondary": {
+            "bg": "#093843",
+            "text": "#00E5FF"
+          },
+          "success": {
+            "bg": "#153D30",
+            "text": "#3DFFA2"
+          },
+          "xp": {
+            "bg": "#3C3221",
+            "text": "#FFC857"
+          },
+          "warning": {
+            "bg": "#3C261C",
+            "text": "#FF8A3D"
+          },
+          "danger": {
+            "bg": "#3C1A23",
+            "text": "#FF4D5E"
+          }
+        }
+      },
+      "font": {
+        "family": {
+          "display": "Chakra Petch",
+          "body": "Inter"
+        },
+        "weight": {
+          "display-bold": "Bold",
+          "display-semibold": "SemiBold",
+          "body-regular": "Regular",
+          "body-medium": "Medium",
+          "body-semibold": "Semi Bold"
+        }
+      }
+    },
+    "cozy": {
+      "nome": "Cozy",
+      "brilho": "light",
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "full": 999
+      },
+      "color": {
+        "bg": {
+          "canvas": "#FFF7F2",
+          "surface": "#FFFFFF",
+          "surface-alt": "#FBEFF4"
+        },
+        "border": {
+          "default": "#F0DCE4",
+          "strong": "#D9B8C7"
+        },
+        "text": {
+          "primary": "#4A3B4F",
+          "secondary": "#76647C",
+          "disabled": "#B9AABD"
+        },
+        "primary": {
+          "default": "#F4A6C6",
+          "hover": "#EE8DB5",
+          "subtle": "#FCE4EE",
+          "on": "#4A2340",
+          "text": "#A93E70"
+        },
+        "secondary": {
+          "default": "#C9B6F2",
+          "on": "#4A2340"
+        },
+        "accent": {
+          "default": "#A8E6CF",
+          "on": "#4A2340"
+        },
+        "status": {
+          "success": "#8FD9B6",
+          "on-success": "#4A2340",
+          "success-text": "#2E7A5B",
+          "danger": "#F29CA3",
+          "on-danger": "#4A2340",
+          "danger-text": "#A8404D",
+          "warning": "#F7D08A",
+          "on-warning": "#4A2340"
+        },
+        "game": {
+          "xp": "#F7D08A",
+          "streak": "#F9B48A",
+          "on": "#4A2340"
+        },
+        "tint": {
+          "primary": {
+            "bg": "#FCE4EE",
+            "text": "#A93E70"
+          },
+          "secondary": {
+            "bg": "#EEE7FB",
+            "text": "#6A4FB3"
+          },
+          "success": {
+            "bg": "#E2F5EC",
+            "text": "#2E7A5B"
+          },
+          "xp": {
+            "bg": "#FBF0D6",
+            "text": "#86621A"
+          },
+          "warning": {
+            "bg": "#FDEBDD",
+            "text": "#9C5126"
+          },
+          "danger": {
+            "bg": "#FCE6E8",
+            "text": "#A8404D"
+          }
+        }
+      },
+      "font": {
+        "family": {
+          "display": "Fredoka",
+          "body": "Nunito"
+        },
+        "weight": {
+          "display-bold": "SemiBold",
+          "display-semibold": "Medium",
+          "body-regular": "Regular",
+          "body-medium": "SemiBold",
+          "body-semibold": "Bold"
+        }
+      }
+    }
+  },
+  "compartilhado": {
+    "spacing": {
+      "0": 0,
+      "2xs": 2,
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "2xl": 32,
+      "3xl": 48
+    },
+    "typography": {
+      "family": "Inter",
+      "display": [
+        32,
+        40,
+        700
+      ],
+      "heading-h1": [
+        24,
+        32,
+        700
+      ],
+      "heading-h2": [
+        20,
+        28,
+        600
+      ],
+      "heading-h3": [
+        17,
+        24,
+        600
+      ],
+      "body-large": [
+        16,
+        24,
+        400
+      ],
+      "body-default": [
+        14,
+        20,
+        400
+      ],
+      "body-strong": [
+        14,
+        20,
+        600
+      ],
+      "label": [
+        12,
+        16,
+        500
+      ],
+      "caption": [
+        11,
+        14,
+        400
+      ],
+      "numeric-stat": [
+        20,
+        24,
+        800
+      ]
+    }
+  }
+}
