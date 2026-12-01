@@ -14,7 +14,7 @@ Map<String, dynamic> _theme({
   'nome': name,
   'brilho': brightness,
   'radius': {'md': 8, 'full': 999},
-  'color': {
+  'color': <String, dynamic>{
     'bg': {'canvas': canvas, 'surface-alt': '#1C2233'},
     'tint': {
       'primary': {'bg': '#251A55'},
@@ -134,7 +134,9 @@ void main() {
     test('fails without exactly one dark and one light theme', () {
       expect(
         () => generateTokens(
-          _tokens(cozy: _theme(name: 'Cozy', brightness: 'dark')),
+          _tokens(
+            cozy: _theme(name: 'Cozy', brightness: 'dark'),
+          ),
         ),
         _throwsTokensError('brilho'),
       );
