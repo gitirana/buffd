@@ -8,6 +8,12 @@
 
 **Input**: User description: "Base do projeto para que todas as features possam ser construídas com qualidade desde o primeiro dia. Monorepo com o app Flutter (web, iOS e Android), o backend Serverpod e o cliente gerado. Estrutura de pastas por feature no app e no servidor, com uma feature de exemplo ponta a ponta (health check) que prova a comunicação app-servidor. Design system no código espelhando o Figma: tokens de cor (claro e escuro), tipografia, espaçamento, raio e elevação com os mesmos nomes das variáveis do Figma, e componentes base (botão, campo de texto, card de jogo, nota, avatar, chip de status, barra de navegação, badges de XP e ofensiva), cada um com golden test e catálogo navegável. Internacionalização com pt-BR. Pipeline de CI que roda análise estática, formatação, testes e cobertura e bloqueia o merge se algo falhar, e faz deploy da versão web a cada merge na main. Monitoramento de erros no app e no servidor. Requisitos: RNF01, RNF08, RNF13–RNF19. Issue #5 (épico M0 #1): pronto quando a spec 001 estiver implementada, CI verde, tokens e componentes base no código e Storybook (Widgetbook) publicado."
 
+## Clarifications
+
+### Session 2026-12-01
+
+- Q: A 001 deve publicar o servidor num ambiente de homologação a cada merge na `main`? → A: Sim. Homologação com servidor, banco e cache publicados a cada merge, com os requisitos de segurança de mercado aplicados (FR-029 a FR-038) e tudo dentro de planos gratuitos.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Os atores desta feature são quem constrói o Buffd: a pessoa desenvolvedora (humana ou agente de IA), a pessoa designer que mantém o Figma e quem revisa os PRs. O usuário final só percebe o resultado de forma indireta: um app consistente nos três alvos, nos dois temas e sem erros silenciosos.
@@ -50,7 +56,7 @@ A pessoa desenvolvedora usa tokens, componentes e padrões com os mesmos nomes d
 
 ### User Story 3 - Qualidade garantida a cada PR (Priority: P3)
 
-Quem abre um PR recebe a verificação automática de análise estática, formatação, testes e cobertura. Se algo falhar, o merge fica bloqueado. A cada merge na `main`, a versão web e o catálogo são publicados e o build do Android é gerado.
+Quem abre um PR recebe a verificação automática de análise estática, formatação, testes e cobertura. Se algo falhar, o merge fica bloqueado. A cada merge na `main`, o servidor de homologação, a versão web e o catálogo são publicados e o build do Android é gerado. A versão web publicada conversa com o servidor de homologação.
 
 **Why this priority**: Protege a qualidade de todas as features seguintes e libera a publicação contínua, mas depende da base (P1) e dos testes do design system (P2) para ter o que verificar.
 
@@ -61,6 +67,9 @@ Quem abre um PR recebe a verificação automática de análise estática, format
 1. **Given** um PR com falha de análise, formatação, teste ou cobertura do domínio abaixo de 80%, **When** o CI termina, **Then** o merge fica bloqueado e o motivo aparece no PR.
 2. **Given** um PR com tudo passando, **When** o CI termina, **Then** o PR pode ser mergeado.
 3. **Given** um merge na `main`, **When** o pipeline termina, **Then** a versão web e o catálogo novos estão acessíveis nos endereços públicos e o build do Android fica disponível como artefato.
+4. **Given** um merge na `main`, **When** o pipeline termina, **Then** o servidor de homologação roda a versão nova e a versão web publicada mostra o status "disponível".
+5. **Given** o ambiente de homologação, **When** alguém tenta acessar o banco, o cache ou as portas de administração do servidor pela internet, **Then** o acesso é recusado.
+6. **Given** um PR vindo de um fork, **When** o CI roda, **Then** ele não tem acesso a nenhum segredo de deploy.
 
 ---
 
@@ -105,6 +114,11 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - Fonte de um tema indisponível no teste: os goldens usam as fontes do projeto embarcadas, não fontes do sistema.
 - Falha no deploy depois do merge: a versão publicada anterior continua no ar e a falha aparece no pipeline.
 - Segredos do monitoramento e do deploy: ficam só nos segredos do CI e do servidor, nunca no app nem em arquivos versionados.
+- Segredo enviado por engano num commit: a proteção de push recusa o envio; se um segredo vazar mesmo assim, ele é revogado e trocado antes de qualquer outra ação.
+- Servidor de homologação "dormindo" no plano gratuito: a primeira verificação de status pode demorar; o app mostra "verificando" e só cai para "indisponível" depois do tempo limite, com a opção de tentar de novo.
+- Limite do plano gratuito atingido (horas, requisições, armazenamento): o serviço para ou recusa requisições, mas nunca gera cobrança.
+- Excesso de requisições ao servidor público: o servidor responde com recusa por limite em vez de cair.
+- Deploy do servidor com migração de banco falhando: a versão anterior continua no ar e o pipeline falha.
 
 ## Requirements *(mandatory)*
 
@@ -157,6 +171,19 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 - **FR-027**: O README MUST explicar como preparar o ambiente, rodar o app e o servidor, rodar os testes e acessar o catálogo e a versão web publicados.
 - **FR-028**: Cada escolha técnica nova relevante feita no plano MUST gerar um ADR.
+
+**Homologação e segurança (RNF12, RNF16)**
+
+- **FR-029**: Cada merge na `main` MUST publicar o servidor num ambiente de homologação, aplicando as migrações do banco, e a versão web publicada MUST usar esse servidor.
+- **FR-030**: Todo o ambiente publicado (servidor, banco, cache, web, catálogo, monitoramento e CI) MUST caber em planos gratuitos, sem cobrança possível: onde a plataforma pedir cartão, o teto de gastos fica em zero ou o recurso não é usado.
+- **FR-031**: Só a API do servidor MUST ser acessível pela internet, e só por HTTPS. Portas de administração e de inspeção do servidor MUST ficar fechadas para acesso externo.
+- **FR-032**: Banco e cache MUST NOT aceitar conexões vindas da internet aberta; as conexões usam senha forte e criptografia em trânsito.
+- **FR-033**: Segredos (senhas do banco e do cache, chaves de deploy e de monitoramento) MUST ficar só no cofre de segredos da hospedagem e nos ambientes protegidos do CI, com o deploy liberado só a partir da `main`. Credenciais de deploy MUST ter o mínimo de permissão necessário e, quando a plataforma permitir, ser de curta duração.
+- **FR-034**: O repositório MUST ter verificação de segredos com bloqueio de push e atualização automática de dependências com alertas de vulnerabilidade.
+- **FR-035**: As ações de terceiros usadas no CI MUST ser fixadas por versão imutável, e PRs de forks MUST rodar sem acesso a segredos.
+- **FR-036**: O servidor público MUST limitar o número de requisições por cliente e responder com recusa por limite quando ele for excedido.
+- **FR-037**: Respostas de erro do servidor publicado MUST ser genéricas, sem pilha nem detalhes internos; o detalhe vai só para o monitoramento e para os logs. O health check MUST devolver apenas o status e a versão do app.
+- **FR-038**: A homologação MUST ser isolada de qualquer produção futura (banco, segredos e ambiente de monitoramento próprios) e MUST conter só dados fictícios.
 
 ### Key Entities
 
@@ -218,6 +245,9 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - **SC-006**: Um erro de teste disparado no app e outro no servidor aparecem no monitoramento em até 5 minutos, sem dados sensíveis.
 - **SC-007**: Nenhum texto visível ao usuário fora dos arquivos de tradução e nenhum valor visual literal fora dos tokens.
 - **SC-008**: Quem revisa um componente encontra, em até 2 cliques a partir do catálogo, o frame correspondente no Figma.
+- **SC-009**: Depois de cada merge na `main`, a versão web publicada mostra o servidor de homologação "disponível" em até 15 minutos.
+- **SC-010**: Uma varredura externa do ambiente de homologação encontra só a API por HTTPS; banco, cache e portas de administração não respondem.
+- **SC-011**: Zero segredos em arquivos versionados e zero cobranças nas contas das plataformas usadas.
 
 ## Assumptions
 
@@ -226,5 +256,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - Os componentes e padrões do Figma estão aprovados; a 001 não cria componente novo no Figma.
 - iOS é suportado pela base de código e testado localmente; o build automático no CI é só da web e do Android, como diz a RNF16.
 - O monitoramento usa um plano gratuito, com envio desligado no ambiente local.
+- As plataformas de hospedagem do servidor, do banco, do cache e da web são escolhidas no plano, com ADR, entre as que têm plano gratuito com rede privada ou restrição de acesso, HTTPS e cofre de segredos. Limitações do plano gratuito (servidor que dorme, cotas mensais, banco com prazo de expiração) são aceitas na homologação e registradas no ADR.
+- Produção fica para o marco de lançamento; até lá não existe ambiente com dados reais.
 - Templates de issue, CODEOWNERS e a regra de proteção da `main` ficam na issue #4; a 001 entrega o CI que essa regra vai exigir.
 - A logo do Buffd (#12) não faz parte da 001.
