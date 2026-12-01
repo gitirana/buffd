@@ -1,8 +1,8 @@
 import 'package:buffd_flutter/core/design_system/tokens/app_spacing.g.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_tokens.g.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_typography.g.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('exposes one dark and one light theme', () {

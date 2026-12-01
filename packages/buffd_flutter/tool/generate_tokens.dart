@@ -322,7 +322,7 @@ String _renderTokens(String version, List<_Theme> themes, List<_Token> tokens) {
   return '''
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String tokensVersion = '$version';
 
