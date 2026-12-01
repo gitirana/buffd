@@ -28,7 +28,7 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 
 ## Fim do pré-desenvolvimento
 
-O pré-desenvolvimento termina quando as etapas 2, 3 e 4 estiverem fechadas. Não é preciso desenhar as 71 telas antes de programar: pelo [fluxo de design](design/fluxo-de-design.md), cada feature tem as telas desenhadas entre o `/speckit.clarify` e o `/speckit.plan`. O design anda uma feature à frente do código.
+O pré-desenvolvimento termina quando as etapas 2, 3 e 4 estiverem fechadas. Não é preciso desenhar as 71 telas antes de programar: pelo [fluxo de design](design/fluxo-de-design.md), cada feature tem as telas desenhadas entre o `/speckit-clarify` e o `/speckit-plan`. O design anda uma feature à frente do código.
 
 Faltam:
 

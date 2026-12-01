@@ -1,10 +1,10 @@
 # Fluxo de design
 
-O design roda num fluxo próprio, separado do Spec Kit, e se conecta a ele em dois pontos: começa depois da spec da feature estar clara e termina antes do `/speckit.plan` (princípio VIII da constitution).
+O design roda num fluxo próprio, separado do Spec Kit, e se conecta a ele em dois pontos: começa depois da spec da feature estar clara e termina antes do `/speckit-plan` (princípio VIII da constitution).
 
 ```mermaid
 flowchart LR
-  S1["/speckit.specify<br/>+ /speckit.clarify"] --> D1
+  S1["/speckit-specify<br/>+ /speckit-clarify"] --> D1
   subgraph Design
     D1[D1 Fluxo] --> D2[D2 Wireframe]
     D2 --> D3[D3 Alta fidelidade]
@@ -14,7 +14,7 @@ flowchart LR
     G -- ajustes --> D3
   end
   D0[D0 Fundamentos<br/>uma vez] -.-> D3
-  G -- aprovado --> S2["Seção Design na spec.md<br/>+ /speckit.plan"]
+  G -- aprovado --> S2["Seção Design na spec.md<br/>+ /speckit-plan"]
 ```
 
 ## Etapas
@@ -53,4 +53,4 @@ Componente que não existe no design system não é desenhado solto dentro da te
 
 ## Ligação com o Spec Kit
 
-Aprovado o design, a `spec.md` da feature recebe a seção "Design" ([modelo](secao-design-spec.md)) e o `/speckit.plan` é executado. O plano técnico lista os widgets do design system que a feature usa e os que precisam ser criados.
+Aprovado o design, a `spec.md` da feature recebe a seção "Design" ([modelo](secao-design-spec.md)) e o `/speckit-plan` é executado. O plano técnico lista os widgets do design system que a feature usa e os que precisam ser criados.

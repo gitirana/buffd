@@ -17,7 +17,7 @@ Diário social de jogos (estilo Letterboxd) com rede social gamer. App Flutter p
 - Nunca coloque chaves de API, tokens ou segredos no app nem em arquivos versionados.
 - Textos visíveis ao usuário vão para os arquivos de tradução (`lib/l10n`), nunca direto no widget.
 - Nenhum valor visual literal (cor, espaçamento, raio, fonte) fora de `lib/core/design_system/tokens`. Use os tokens com os mesmos nomes das variáveis do Figma.
-- Não rode `/speckit.plan` de feature com interface sem a seção "Design" da spec preenchida e aprovada.
+- Não rode `/speckit-plan` de feature com interface sem a seção "Design" da spec preenchida e aprovada.
 - Widget novo do design system: mesmo nome do componente no Figma, golden test, entrada no Widgetbook e linha em `docs/design/code-connect.md`.
 
 ## Design no Figma
@@ -79,13 +79,13 @@ flutter run -d chrome
 
 ## Fluxo com o Spec Kit
 
-1. `/speckit.specify` com a descrição da feature (prompts prontos em `specs/README.md`)
-2. `/speckit.clarify` para resolver ambiguidades
+1. `/speckit-specify` com a descrição da feature (prompts prontos em `specs/README.md`)
+2. `/speckit-clarify` para resolver ambiguidades
 3. Fluxo de design (D1–D5) e seção "Design" da spec preenchida
-4. `/speckit.plan` com as restrições técnicas da constitution
-5. `/speckit.tasks`
-6. `/speckit.analyze` para checar consistência entre spec, plano e tarefas
-7. `/speckit.implement`
+4. `/speckit-plan` com as restrições técnicas da constitution
+5. `/speckit-tasks`
+6. `/speckit-analyze` para checar consistência entre spec, plano e tarefas
+7. `/speckit-implement`
 8. Documentação do projeto (seção abaixo)
 
 ## Convenções
@@ -96,10 +96,10 @@ flutter run -d chrome
 
 ## Trabalhar a partir de uma issue
 
-Use `/speckit.issue <link da issue>`. O comando lê a issue e a hierarquia no GitHub Projects ([gitirana/buffd](https://github.com/users/gitirana/projects/2)) e segue o caminho certo:
+Use `/speckit-issue <link da issue>`. O comando lê a issue e a hierarquia no GitHub Projects ([gitirana/buffd](https://github.com/users/gitirana/projects/2)) e segue o caminho certo:
 
 - **Épico de spec:** specify, clarify, gate de design, plan, tasks e analyze, e cria uma sub-issue para cada tarefa.
-- **Tarefa:** branch `tipo/N-descricao`, `/speckit.implement` só das tarefas da issue, testes, PR com `Closes #N` e status no projeto.
+- **Tarefa:** branch `tipo/N-descricao`, `/speckit-implement` só das tarefas da issue, testes, PR com `Closes #N` e status no projeto.
 
 Ele depende do GitHub CLI logado com o escopo `project` (`scripts/setup-github-speckit.ps1`). Detalhes em `docs/interno/github-projects.md`.
 

@@ -1,4 +1,5 @@
 ---
+name: "speckit-issue"
 description: Recebe o link de uma issue ou sub-issue do GitHub Projects do Buffd e conduz a cadeia do Spec Kit até a entrega
 argument-hint: <link da issue, ex.: https://github.com/gitirana/buffd/issues/15>
 ---
@@ -21,9 +22,9 @@ Issue: $ARGUMENTS
 ### A. Épico de spec (`type: epic` + `spec-kit`)
 
 1. Identifique a spec pelo título (`[Epic] 004 · ...`) ou pelo campo Spec, e o prompt dela em `specs/README.md`.
-2. Se `specs/NNN-*` não existir: rode `/speckit.specify` usando o prompt do `specs/README.md` mais os requisitos e o objetivo da issue. Depois `/speckit.clarify`.
+2. Se `specs/NNN-*` não existir: rode `/speckit-specify` usando o prompt do `specs/README.md` mais os requisitos e o objetivo da issue. Depois `/speckit-clarify`.
 3. Feature com interface: confira se a seção "Design" da spec está preenchida e aprovada (princípio VIII). Se não estiver, pare, marque a issue com `status: needs design` e me diga quais telas faltam no Figma.
-4. Com o design aprovado: `/speckit.plan`, `/speckit.tasks` e `/speckit.analyze`. Não siga com pendências do analyze.
+4. Com o design aprovado: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze`. Não siga com pendências do analyze.
 5. Crie uma sub-issue para cada tarefa do `tasks.md` (ou para cada grupo coeso de tarefas, se forem muito pequenas):
    - `gh issue create --repo gitirana/buffd --title "<tarefa>" --body "<descrição, critérios de aceite e IDs das tarefas do tasks.md>" --label "<type:*>,<area:*>,spec-kit" --milestone "<marco do épico>" --project "Buffd"`
    - Ligue ao épico: `gh api graphql -f query='mutation { addSubIssue(input:{issueId:"<id do épico>", subIssueId:"<id da tarefa>"}) { issue { number } } }'` (IDs com `gh issue view N --json id`).
@@ -37,7 +38,7 @@ Issue: $ARGUMENTS
 2. Confira se a tarefa está em **Ready**: critérios claros e design aprovado. Se não estiver, diga o que falta e pare.
 3. Crie a branch `tipo/N-descricao-curta` a partir da `main` atualizada (tipo: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`).
 4. Mova a issue para **In progress** no projeto.
-5. Rode `/speckit.implement` limitado às tarefas desta issue. Testes primeiro quando o plano pedir, sem comentários no código e só com tokens e componentes do design system.
+5. Rode `/speckit-implement` limitado às tarefas desta issue. Testes primeiro quando o plano pedir, sem comentários no código e só com tokens e componentes do design system.
 6. Rode análise, formatação e testes. Corrija até passar.
 7. Commits no padrão Conventional Commits, referenciando `#N`.
 8. Abra o PR com `gh pr create` usando o modelo do repositório, com `Closes #N`, o que mudou, como testar e prints quando houver interface.

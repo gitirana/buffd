@@ -1,6 +1,6 @@
 # Seção "Design" das specs
 
-Toda `spec.md` com interface tem esta seção, preenchida depois da aprovação no Figma e antes do `/speckit.plan`.
+Toda `spec.md` com interface tem esta seção, preenchida depois da aprovação no Figma e antes do `/speckit-plan`.
 
 Depois de rodar `specify init`, cole o bloco abaixo em `.specify/templates/spec-template.md`, logo após a seção de requisitos. Assim toda spec nova já nasce com ela.
 

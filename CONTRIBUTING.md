@@ -3,7 +3,7 @@
 ## Fluxo
 
 1. Toda feature começa por uma spec em `specs/NNN-nome/` gerada com o Spec Kit.
-2. Features com interface passam pelo [fluxo de design](docs/design/fluxo-de-design.md) antes do `/speckit.plan`.
+2. Features com interface passam pelo [fluxo de design](docs/design/fluxo-de-design.md) antes do `/speckit-plan`.
 3. Crie a branch com o mesmo nome da pasta da spec: `NNN-nome`.
 4. Implemente seguindo `tasks.md`, com testes antes do código na camada de domínio.
 5. Abra um PR para a `main` usando o template. O CI precisa passar.

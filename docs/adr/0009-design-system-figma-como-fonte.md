@@ -12,7 +12,7 @@ O app tem três alvos (web, iOS e Android) e muitas telas com os mesmos elemento
 - Tokens nascem como variáveis e estilos no Figma, em camadas: primitivas ocultas e tokens semânticos que apontam para elas.
 - O tema Flutter usa os mesmos nomes dos tokens semânticos, numa `ThemeExtension` com instâncias clara e escura.
 - Componentes existem com o mesmo nome no Figma e em `lib/core/design_system`, com o vínculo registrado em [code-connect.md](../design/code-connect.md).
-- O design de cada feature é aprovado antes do `/speckit.plan` (princípio VIII da constitution), seguindo o [fluxo de design](../design/fluxo-de-design.md).
+- O design de cada feature é aprovado antes do `/speckit-plan` (princípio VIII da constitution), seguindo o [fluxo de design](../design/fluxo-de-design.md).
 - Dentro das limitações do Starter: tema claro e escuro em duas coleções com nomes idênticos, e seções no lugar de páginas.
 
 ## Consequências

@@ -1,6 +1,6 @@
 # Roteiro de specs
 
-Cada linha vira uma pasta `specs/NNN-nome/` criada pelo `/speckit.specify`. A ordem respeita as dependências entre features. Os requisitos (RF/RNF) vêm de [docs/requisitos-mvp.md](../docs/requisitos-mvp.md).
+Cada linha vira uma pasta `specs/NNN-nome/` criada pelo `/speckit-specify`. A ordem respeita as dependências entre features. Os requisitos (RF/RNF) vêm de [docs/requisitos-mvp.md](../docs/requisitos-mvp.md).
 
 ## MVP (1.0)
 
@@ -28,11 +28,11 @@ Cada linha vira uma pasta `specs/NNN-nome/` criada pelo `/speckit.specify`. A or
 
 ## Fluxo de design
 
-Features com interface passam pelo [fluxo de design](../docs/design/fluxo-de-design.md) entre o `/speckit.clarify` e o `/speckit.plan`. A spec só segue para o plano com a seção "Design" preenchida ([modelo](../docs/design/secao-design-spec.md)). As telas ficam na seção de mesmo número no Figma.
+Features com interface passam pelo [fluxo de design](../docs/design/fluxo-de-design.md) entre o `/speckit-clarify` e o `/speckit-plan`. A spec só segue para o plano com a seção "Design" preenchida ([modelo](../docs/design/secao-design-spec.md)). As telas ficam na seção de mesmo número no Figma.
 
-## Prompts para o `/speckit.specify`
+## Prompts para o `/speckit-specify`
 
-Copie o bloco da feature como argumento do comando. Os prompts descrevem só o quê e o porquê; as escolhas técnicas entram no `/speckit.plan` e já estão na constitution.
+Copie o bloco da feature como argumento do comando. Os prompts descrevem só o quê e o porquê; as escolhas técnicas entram no `/speckit-plan` e já estão na constitution.
 
 ### 001 — fundacao
 

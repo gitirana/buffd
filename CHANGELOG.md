@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Spec Kit 1.4 com a integração do Claude Code: skills `/speckit-*`, scripts PowerShell e templates; `/speckit-issue` passa a ser uma skill versionada em `.claude/skills/`
 - Página de entrega no Figma com as seções Gamer e Cozy: fluxo animado, todas as telas da fase 1 e animações dos componentes em cada tema
 - Repositório gitirana/buffd e GitHub Projects com marcos, épicos por spec, campos, labels e views; temas renomeados para Gamer e Cozy
 - Nome Buffd; tipografia por tema com variáveis `font/*` (ADR 0011); ícones da Tabler Icons; protótipo do fluxo principal com animações; mapa de navegação do MVP no FigJam
