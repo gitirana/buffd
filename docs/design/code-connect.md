@@ -18,22 +18,24 @@ Todo componente usa só tokens semânticos e é testado nos dois temas: cada gol
 
 | Componente | Figma | Widget Flutter | Golden test | Status |
 | --- | --- | --- | --- | --- |
-| Button | Página do componente | `lib/core/design_system/components/app_button.dart` | — | No Figma |
-| TextField | Página do componente | `lib/core/design_system/components/app_text_field.dart` | — | No Figma |
-| GameCard | Página GameCover e GameCard | `lib/core/design_system/components/game_card.dart` | — | No Figma |
-| RatingStars | Página RatingStars | `lib/core/design_system/components/rating_stars.dart` | — | No Figma |
-| Avatar | Página do componente | `lib/core/design_system/components/app_avatar.dart` | — | No Figma |
-| StatusChip | Página do componente | `lib/core/design_system/components/status_chip.dart` | — | No Figma |
-| NavItem, BottomNavigation, SideNavigation | Página Navegação | `lib/core/design_system/components/app_navigation.dart` | — | No Figma |
-| GameBadge (XP, Streak, Coins) | Página do componente | `lib/core/design_system/components/game_badge.dart` | — | No Figma |
-| Icon (24 ícones) | Página do componente | `lib/core/design_system/icons/app_icons.dart` | — | No Figma |
-| ProgressBar | Página ProgressBar | `lib/core/design_system/components/app_progress_bar.dart` | — | No Figma |
-| GameCover | Página GameCover e GameCard | `lib/core/design_system/components/game_cover.dart` | — | No Figma |
-| TopBar | Página TopBar | `lib/core/design_system/components/top_bar.dart` | — | No Figma |
-| Toast | Página Toast | `lib/core/design_system/components/app_toast.dart` | — | No Figma |
-| Sheet | Página Sheet | `lib/core/design_system/components/app_sheet.dart` | — | No Figma |
+| Button | Página do componente | `lib/core/design_system/components/app_button.dart` (`AppButton`, `AppButtonView`) | `test/goldens/design_system/app_button_test.dart` | Implementado |
+| TextField | Página do componente | `lib/core/design_system/components/app_text_field.dart` (`AppTextField`, `AppTextFieldView`) | `test/goldens/design_system/app_text_field_test.dart` | Implementado |
+| GameCard | Página GameCover e GameCard | `lib/core/design_system/components/game_card.dart` (`GameCard`) | `test/goldens/design_system/game_card_test.dart` | Implementado |
+| RatingStars | Página RatingStars | `lib/core/design_system/components/rating_stars.dart` (`Star`, `RatingStars`) | `test/goldens/design_system/rating_stars_test.dart` | Implementado |
+| Avatar | Página do componente | `lib/core/design_system/components/app_avatar.dart` (`AppAvatar`) | `test/goldens/design_system/app_avatar_test.dart` | Implementado |
+| StatusChip | Página do componente | `lib/core/design_system/components/status_chip.dart` (`StatusChip`, `GameStatus`) | `test/goldens/design_system/status_chip_test.dart` | Implementado |
+| NavItem, BottomNavigation, SideNavigation | Página Navegação | `lib/core/design_system/components/app_navigation.dart` (`NavItem`, `AppBottomNavigation`, `AppSideNavigation`) | `test/goldens/design_system/app_navigation_test.dart` | Implementado |
+| GameBadge (XP, Streak, Coins) | Página do componente | `lib/core/design_system/components/game_badge.dart` (`GameBadge`) | `test/goldens/design_system/game_badge_test.dart` | Implementado |
+| Icon (27 ícones) | Página Ícones | `lib/core/design_system/icons/app_icons.dart` (`AppIcons`) | `test/goldens/design_system/icon_test.dart` | Implementado |
+| ProgressBar | Página ProgressBar | `lib/core/design_system/components/app_progress_bar.dart` (`AppProgressBar`) | `test/goldens/design_system/app_progress_bar_test.dart` | Implementado |
+| GameCover | Página GameCover e GameCard | `lib/core/design_system/components/game_cover.dart` (`GameCover`) | `test/goldens/design_system/game_cover_test.dart` | Implementado |
+| TopBar | Página TopBar | `lib/core/design_system/components/top_bar.dart` (`AppTopBar.main`, `AppTopBar.back`) | `test/goldens/design_system/top_bar_test.dart` | Implementado |
+| Toast | Página Toast | `lib/core/design_system/components/app_toast.dart` (`AppToast`, `AppToast.show`) | `test/goldens/design_system/app_toast_test.dart` | Implementado |
+| Sheet | Página Sheet | `lib/core/design_system/components/app_sheet.dart` (`AppSheet`, `AppSheet.show`) | `test/goldens/design_system/app_sheet_test.dart` | Implementado |
 
 Status: Planejado → No Figma → Implementado → Vinculado.
+
+Os use cases no Widgetbook entram com o catálogo (T033, #9). Os goldens versionados são os de CI do alchemist (`goldens/ci/`, texto em blocos); os goldens com texto real de cada sistema (`goldens/windows/`, `macos/`, `linux/`) servem para conferência local e ficam fora do git.
 
 ## Modelo de descrição no Figma
 

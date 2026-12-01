@@ -23,3 +23,7 @@ pubspec_overrides.yaml
 **/.serverpod/
 **/failures/
 *.iml
+
+**/goldens/windows/
+**/goldens/macos/
+**/goldens/linux/
