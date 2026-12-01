@@ -70,3 +70,16 @@ Gamer: Chakra Petch nos títulos e números, com cara de HUD de jogo, e Inter no
 ![Style guide dos temas Gamer e Cozy no Figma](../assets/style-guide-temas.png)
 
 Os temas também foram avaliados numa tela inicial hipotética, fora do fluxo das specs, com card de "Jogando agora", chips de status, badges de XP e ofensiva, review de amigo e barra de navegação.
+
+## Minimalismo
+
+O Buffd deve ser extremamente minimalista, limpo e intuitivo ([ADR 0012](../adr/0012-interface-minimalista.md)). Toda tela nova passa por este checklist antes da aprovação:
+
+1. **Uma ação principal por tela.** As outras ações são ghost, ícone ou ficam no menu de mais opções.
+2. **Espaço no lugar de caixas.** Listas e itens de feed não têm borda nem fundo; o agrupamento vem do espaçamento (`spacing/lg` entre itens, `spacing/xl` entre seções). Card com fundo só para o conteúdo em destaque da tela, como o "Jogando agora".
+3. **Cor com significado.** A cor primária marca a ação principal, a navegação ativa e o progresso. Status, XP e ofensiva usam as tintas, nunca mais de dois destaques coloridos visíveis ao mesmo tempo além deles.
+4. **No máximo três blocos de conteúdo no celular.** O resto vai para "Ver mais" ou para a tela própria.
+5. **Ajuda sob demanda.** Nada de texto explicativo fixo; use tooltip, placeholder ou estado vazio.
+6. **Texto curto.** Descrições longas truncadas em 2 linhas; metadados em uma linha só.
+7. **Sem informação repetida.** Se a tela já diz o que é (título, nome do jogo, filtro ativo), o conteúdo não repete.
+8. **Gamificação no momento certo.** Recompensas aparecem no toast depois da ação, não como avisos permanentes.
