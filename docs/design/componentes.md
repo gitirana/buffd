@@ -103,7 +103,7 @@ Componentes compostos na página Padrões, usados direto nas telas.
 - **Variantes:** Layout = Horizontal | Vertical
 - **Conteúdo:** GameCover, título (`Body/Strong`), meta (`Caption`, ex.: "PC · 18 h"), StatusChip opcional
 - **Propriedades:** Título, Meta, Mostrar status
-- **Tokens:** fundo `bg/surface`, borda `border/default`, raio `radius/lg`, padding `md`.
+- **Tokens:** sem fundo, borda nem padding, como lista plana ([ADR 0012](../adr/0012-interface-minimalista.md)); espaço `md` entre capa e texto, `xs` entre título e meta, `sm` antes dos selos. Horizontal usa GameCover Small; Vertical usa GameCover Large e largura da capa.
 
 ### NavItem, BottomNavigation e SideNavigation
 

@@ -41,8 +41,8 @@ Os use cases no Widgetbook entram com o catálogo (T033, #9). Os goldens version
 
 ```
 Widget: lib/core/design_system/components/game_card.dart
-Uso: GameCard(game: game, onTap: () {})
-Variantes: Size=Small|Medium|Large, State=Default|Pressed|Loading
+Uso: GameCard(title: title, meta: meta, coverUrl: url, status: StatusChip(...), onTap: () {})
+Variantes: Layout=Horizontal|Vertical
 ```
 
 ## Como vincular um componente novo
