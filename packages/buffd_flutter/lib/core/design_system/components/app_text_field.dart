@@ -1,3 +1,4 @@
+import 'package:buffd_flutter/core/design_system/components/tap_target.dart';
 import 'package:buffd_flutter/core/design_system/icons/app_icons.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_sizes.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_spacing.g.dart';
@@ -145,41 +146,43 @@ class AppTextFieldView extends StatelessWidget {
                 tokens,
               ).copyWith(color: _secondaryText(tokens)),
             ),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.spacingLg - borderWidth,
-              vertical: AppSpacing.spacingMd - borderWidth,
-            ),
-            decoration: BoxDecoration(
-              color: _disabled
-                  ? tokens.colorBgSurface
-                  : tokens.colorBgSurfaceAlt,
-              borderRadius: BorderRadius.circular(tokens.radiusMd),
-              border: Border.all(
-                color: _borderColor(tokens),
-                width: borderWidth,
+          TapTarget(
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.spacingLg - borderWidth,
+                vertical: AppSpacing.spacingMd - borderWidth,
               ),
-            ),
-            child: Row(
-              spacing: AppSpacing.spacingSm,
-              children: [
-                if (kind == AppTextFieldKind.search)
-                  Icon(
-                    AppIcons.search,
-                    size: AppSizes.iconSm,
-                    color: _disabled
-                        ? tokens.colorTextDisabled
-                        : tokens.colorTextSecondary,
-                  ),
-                Expanded(
-                  child: DefaultTextStyle.merge(
-                    style: valueStyle(tokens, state),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    child: child,
-                  ),
+              decoration: BoxDecoration(
+                color: _disabled
+                    ? tokens.colorBgSurface
+                    : tokens.colorBgSurfaceAlt,
+                borderRadius: BorderRadius.circular(tokens.radiusMd),
+                border: Border.all(
+                  color: _borderColor(tokens),
+                  width: borderWidth,
                 ),
-              ],
+              ),
+              child: Row(
+                spacing: AppSpacing.spacingSm,
+                children: [
+                  if (kind == AppTextFieldKind.search)
+                    Icon(
+                      AppIcons.search,
+                      size: AppSizes.iconSm,
+                      color: _disabled
+                          ? tokens.colorTextDisabled
+                          : tokens.colorTextSecondary,
+                    ),
+                  Expanded(
+                    child: DefaultTextStyle.merge(
+                      style: valueStyle(tokens, state),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      child: child,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (helper != null)

@@ -25,6 +25,10 @@ import 'package:buffd_widgetbook/components/navigation.dart'
     as _buffd_widgetbook_components_navigation;
 import 'package:buffd_widgetbook/foundations/foundations.dart'
     as _buffd_widgetbook_foundations_foundations;
+import 'package:buffd_widgetbook/patterns/content.dart'
+    as _buffd_widgetbook_patterns_content;
+import 'package:buffd_widgetbook/patterns/inputs.dart'
+    as _buffd_widgetbook_patterns_inputs;
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
 
 final directories = <_widgetbook.WidgetbookNode>[
@@ -291,6 +295,126 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _buffd_widgetbook_foundations_foundations.typographyFoundation,
             designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2-4',
+          ),
+        ],
+      ),
+    ],
+  ),
+  _widgetbook.WidgetbookCategory(
+    name: 'Padrões',
+    children: [
+      _widgetbook.WidgetbookComponent(
+        name: 'AchievementBadge',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Tipos',
+            builder: _buffd_widgetbook_patterns_content.achievementBadges,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2018-115',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ActivityItem',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Atividade',
+            builder: _buffd_widgetbook_patterns_content.activityItem,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-69',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'AppFilterChip',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Seleção',
+            builder: _buffd_widgetbook_patterns_inputs.filterChips,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2009-98',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'AppStepper',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Horas jogadas',
+            builder: _buffd_widgetbook_patterns_inputs.stepper,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2009-117',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'AppTooltip',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Balão',
+            builder: _buffd_widgetbook_patterns_inputs.tooltipView,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2018-86',
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Toque longo ou hover',
+            builder: _buffd_widgetbook_patterns_inputs.tooltipTrigger,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2018-86',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'EmptyState',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Estado vazio',
+            builder: _buffd_widgetbook_patterns_content.emptyState,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-123',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'FavoriteToggle',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Alternar',
+            builder: _buffd_widgetbook_patterns_inputs.favoriteToggle,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2018-104',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'NowPlayingCard',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Jogo em andamento',
+            builder: _buffd_widgetbook_patterns_content.nowPlayingCard,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-28',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'SectionHeader',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Título e ação',
+            builder: _buffd_widgetbook_patterns_content.sectionHeader,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-21',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'SelectionRow',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Lista',
+            builder: _buffd_widgetbook_patterns_inputs.selectionRows,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2009-113',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'Skeleton',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Formas',
+            builder: _buffd_widgetbook_patterns_content.skeletons,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2009-90',
           ),
         ],
       ),

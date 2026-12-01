@@ -1,3 +1,4 @@
+import 'package:buffd_flutter/core/design_system/components/tap_target.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_sizes.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_spacing.g.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_tokens.g.dart';
@@ -57,18 +58,20 @@ class _AppButtonState extends State<AppButton> {
         onTapUp: _enabled ? (_) => _setPressed(false) : null,
         onTapCancel: _enabled ? () => _setPressed(false) : null,
         onTap: widget.onPressed,
-        child: AnimatedScale(
-          scale: scale,
-          duration: _pressed
-              ? AppSizes.pressDuration
-              : AppSizes.releaseDuration,
-          curve: Curves.easeOut,
-          child: AppButtonView(
-            label: widget.label,
-            variant: widget.variant,
-            size: widget.size,
-            state: _state,
-            icon: widget.icon,
+        child: TapTarget(
+          child: AnimatedScale(
+            scale: scale,
+            duration: _pressed
+                ? AppSizes.pressDuration
+                : AppSizes.releaseDuration,
+            curve: Curves.easeOut,
+            child: AppButtonView(
+              label: widget.label,
+              variant: widget.variant,
+              size: widget.size,
+              state: _state,
+              icon: widget.icon,
+            ),
           ),
         ),
       ),
@@ -109,6 +112,7 @@ class AppButtonView extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         spacing: AppSpacing.spacingSm,
         children: [
           if (icon != null)
@@ -117,11 +121,13 @@ class AppButtonView extends StatelessWidget {
               size: isMedium ? AppSizes.iconSm : AppSizes.iconXs,
               color: foreground,
             ),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: _textStyle(tokens).copyWith(color: foreground),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: _textStyle(tokens).copyWith(color: foreground),
+            ),
           ),
         ],
       ),

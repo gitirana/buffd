@@ -69,6 +69,28 @@ void main() {
     expect(useCases.every((useCase) => useCase.designLink != null), isTrue);
   });
 
+  test('lists every pattern of the Figma page', () {
+    final patterns = useCases
+        .map((useCase) => useCase.path.split('/'))
+        .where((segments) => segments.first.startsWith('padr'))
+        .map((segments) => segments[1])
+        .toSet();
+
+    expect(patterns, {
+      'sectionheader',
+      'achievementbadge',
+      'nowplayingcard',
+      'activityitem',
+      'emptystate',
+      'skeleton',
+      'appfilterchip',
+      'selectionrow',
+      'appstepper',
+      'apptooltip',
+      'favoritetoggle',
+    });
+  });
+
   for (final tokens in AppTokens.values) {
     group(tokens.name, () {
       for (final useCase in useCases) {

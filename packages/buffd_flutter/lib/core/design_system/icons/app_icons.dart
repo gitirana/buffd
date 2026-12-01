@@ -15,6 +15,7 @@ abstract final class AppIcons {
   static const IconData bolt = TablerIcons.bolt;
   static const IconData coin = TablerIcons.coin;
   static const IconData heart = TablerIcons.heart;
+  static const IconData heartFilled = TablerIcons.heart_filled;
   static const IconData message = TablerIcons.message;
   static const IconData bell = TablerIcons.bell;
   static const IconData gamepad = TablerIcons.device_gamepad_2;

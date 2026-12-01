@@ -1,4 +1,5 @@
 abstract final class AppSizes {
+  static const double iconXxs = 14;
   static const double iconXs = 16;
   static const double iconSm = 20;
   static const double iconMd = 24;
@@ -25,6 +26,20 @@ abstract final class AppSizes {
   static const double sideNavigationWidth = 240;
   static const double sheetHandleWidth = 36;
   static const double sheetHandleHeight = 4;
+  static const double achievementIcon = 20;
+  static const double achievementCount = 28;
+  static const double emptyStateIcon = 64;
+  static const double emptyStateGlyph = 32;
+  static const double skeletonLineWidth = 200;
+  static const double skeletonLineHeight = 12;
+  static const double skeletonBlockHeight = 120;
+  static const double selectionIndicator = 20;
+  static const double selectionDot = 8;
+  static const double selectionIndicatorBorder = 2;
+  static const double tooltipWidth = 240;
+  static const double tooltipArrowWidth = 14;
+  static const double tooltipArrowHeight = 7;
+  static const Duration tooltipHoverDelay = Duration(milliseconds: 300);
   static const double pressedScale = 0.96;
   static const Duration pressDuration = Duration(milliseconds: 100);
   static const Duration releaseDuration = Duration(milliseconds: 150);

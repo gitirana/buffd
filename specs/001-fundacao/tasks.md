@@ -123,23 +123,23 @@ Cada tarefa segue contracts/design-system-component.md: golden test primeiro (va
 
 Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
-- [ ] T048 [P] [US2] SectionHeader em `app/lib/core/design_system/patterns/section_header.dart` · #38
-- [ ] T049 [P] [US2] NowPlayingCard em `app/lib/core/design_system/patterns/now_playing_card.dart` · #38
-- [ ] T050 [P] [US2] ActivityItem em `app/lib/core/design_system/patterns/activity_item.dart` · #38
-- [ ] T051 [P] [US2] EmptyState em `app/lib/core/design_system/patterns/empty_state.dart` · #38
-- [ ] T052 [P] [US2] Skeleton (Line, Block, Circle, Cover) em `app/lib/core/design_system/patterns/skeleton.dart` · #38
-- [ ] T053 [P] [US2] FilterChip em `app/lib/core/design_system/patterns/app_filter_chip.dart` · #38
-- [ ] T054 [P] [US2] SelectionRow em `app/lib/core/design_system/patterns/selection_row.dart` · #38
-- [ ] T055 [P] [US2] Stepper em `app/lib/core/design_system/patterns/app_stepper.dart` · #38
-- [ ] T056 [P] [US2] Tooltip em `app/lib/core/design_system/patterns/app_tooltip.dart` · #38
-- [ ] T057 [P] [US2] FavoriteToggle em `app/lib/core/design_system/patterns/favorite_toggle.dart` · #38
-- [ ] T058 [P] [US2] AchievementBadge em `app/lib/core/design_system/patterns/achievement_badge.dart` · #38
+- [X] T048 [P] [US2] SectionHeader em `app/lib/core/design_system/patterns/section_header.dart` · #38
+- [X] T049 [P] [US2] NowPlayingCard em `app/lib/core/design_system/patterns/now_playing_card.dart` · #38
+- [X] T050 [P] [US2] ActivityItem em `app/lib/core/design_system/patterns/activity_item.dart` · #38
+- [X] T051 [P] [US2] EmptyState em `app/lib/core/design_system/patterns/empty_state.dart` · #38
+- [X] T052 [P] [US2] Skeleton (Line, Block, Circle, Cover) em `app/lib/core/design_system/patterns/skeleton.dart` · #38
+- [X] T053 [P] [US2] FilterChip em `app/lib/core/design_system/patterns/app_filter_chip.dart` · #38
+- [X] T054 [P] [US2] SelectionRow em `app/lib/core/design_system/patterns/selection_row.dart` · #38
+- [X] T055 [P] [US2] Stepper em `app/lib/core/design_system/patterns/app_stepper.dart` · #38
+- [X] T056 [P] [US2] Tooltip em `app/lib/core/design_system/patterns/app_tooltip.dart` · #38
+- [X] T057 [P] [US2] FavoriteToggle em `app/lib/core/design_system/patterns/favorite_toggle.dart` · #38
+- [X] T058 [P] [US2] AchievementBadge em `app/lib/core/design_system/patterns/achievement_badge.dart` · #38
 
 ### Integração
 
-- [ ] T059 [US2] Escrever `app/test/core/design_system/accessibility_test.dart` cobrindo semântica, área de toque de 48 px, texto em 200% e `disableAnimations` em todos os componentes e padrões, e corrigir o que falhar (FR-015) · #38
+- [X] T059 [US2] Escrever `app/test/core/design_system/accessibility_test.dart` cobrindo semântica, área de toque de 48 px, texto em 200% e `disableAnimations` em todos os componentes e padrões, e corrigir o que falhar (FR-015) · #38
 - [ ] T060 [US2] Acrescentar a `app/test/features/health/presentation/health_screen_test.dart` os cenários 6 e 7 da US2 (tema inicial pelo brilho do sistema e troca persistida pelo botão do TopBar) e corrigir o que falhar · #7
-- [ ] T061 [US2] Conferir `docs/design/code-connect.md` com uma linha por componente e padrão (padrões incluídos), com widget, golden test e status (FR-016) · #38
+- [X] T061 [US2] Conferir `docs/design/code-connect.md` com uma linha por componente e padrão (padrões incluídos), com widget, golden test e status (FR-016) · #38
 
 **Checkpoint**: US1 e US2 funcionam sozinhas
 

@@ -1,4 +1,5 @@
 import 'package:buffd_flutter/core/design_system/components/app_avatar.dart';
+import 'package:buffd_flutter/core/design_system/components/tap_target.dart';
 import 'package:buffd_flutter/core/design_system/icons/app_icons.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_sizes.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_spacing.g.dart';
@@ -20,6 +21,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.notificationsLabel,
     this.avatarInitials = '',
     this.onAvatar,
+    this.avatarLabel,
     super.key,
   }) : kind = AppTopBarKind.main,
        onBack = null,
@@ -43,7 +45,8 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
        onNotifications = null,
        notificationsLabel = null,
        avatarInitials = '',
-       onAvatar = null;
+       onAvatar = null,
+       avatarLabel = null;
 
   final AppTopBarKind kind;
   final String title;
@@ -56,6 +59,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   final String? notificationsLabel;
   final String avatarInitials;
   final VoidCallback? onAvatar;
+  final String? avatarLabel;
   final VoidCallback? onBack;
   final String? backLabel;
   final VoidCallback? onMore;
@@ -73,23 +77,28 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
     final tokens = context.tokens;
     return ColoredBox(
       color: tokens.colorBgCanvas,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.spacingLg,
-          vertical: AppSpacing.spacingMd,
-        ),
-        child: Row(
-          spacing: AppSpacing.spacingMd,
-          children: kind == AppTopBarKind.main
-              ? _mainChildren(tokens)
-              : _backChildren(tokens),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: preferredSize.height),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.spacingXs,
+          ),
+          child: Row(
+            children: kind == AppTopBarKind.main
+                ? _mainChildren(tokens)
+                : _backChildren(tokens),
+          ),
         ),
       ),
     );
   }
 
   List<Widget> _mainChildren(AppTokens tokens) => [
-    _Title(title, AppTypography.typographyHeadingH1(tokens)),
+    _Title(
+      title,
+      AppTypography.typographyHeadingH1(tokens),
+      padding: const EdgeInsets.only(left: AppSpacing.spacingMd),
+    ),
     if (showThemeToggle)
       _TopBarAction(
         icon: tokens.brightness == Brightness.dark
@@ -105,9 +114,21 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         onPressed: onNotifications,
       ),
     if (showAvatar)
-      GestureDetector(
-        onTap: onAvatar,
-        child: AppAvatar(initials: avatarInitials, size: AppAvatarSize.small),
+      Semantics(
+        button: true,
+        enabled: onAvatar != null,
+        label: avatarLabel,
+        excludeSemantics: avatarLabel != null,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onAvatar,
+          child: TapTarget(
+            child: AppAvatar(
+              initials: avatarInitials,
+              size: AppAvatarSize.small,
+            ),
+          ),
+        ),
       ),
   ];
 
@@ -123,20 +144,24 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _Title extends StatelessWidget {
-  const _Title(this.text, this.style);
+  const _Title(this.text, this.style, {this.padding = EdgeInsets.zero});
 
   final String text;
   final TextStyle style;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Expanded(
-    child: Semantics(
-      header: true,
-      child: Text(
-        text,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: style.copyWith(color: context.tokens.colorTextPrimary),
+    child: Padding(
+      padding: padding,
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: style.copyWith(color: context.tokens.colorTextPrimary),
+        ),
       ),
     ),
   );
@@ -158,10 +183,12 @@ class _TopBarAction extends StatelessWidget {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onPressed,
-      child: Icon(
-        icon,
-        size: AppSizes.iconMd,
-        color: context.tokens.colorTextPrimary,
+      child: TapTarget(
+        child: Icon(
+          icon,
+          size: AppSizes.iconMd,
+          color: context.tokens.colorTextPrimary,
+        ),
       ),
     ),
   );
