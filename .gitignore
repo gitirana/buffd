@@ -13,3 +13,13 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+.dart_tool/
+build/
+coverage/
+pubspec_overrides.yaml
+**/config/passwords.yaml
+**/config/firebase_service_account_key.json
+**/.serverpod/
+**/failures/
+*.iml
