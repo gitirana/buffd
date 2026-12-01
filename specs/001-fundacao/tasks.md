@@ -117,7 +117,7 @@ Cada tarefa segue contracts/design-system-component.md: golden test primeiro (va
 - [X] T044 [US2] BottomNavigation e SideNavigation (usam NavItem) em `app/lib/core/design_system/components/app_navigation.dart` · #8
 - [X] T045 [P] [US2] TopBar (Main com "Trocar tema", notificações e avatar; Back) em `app/lib/core/design_system/components/top_bar.dart`, com os parâmetros `showThemeToggle`, `showNotifications` e `showAvatar` (padrão `true`, como as propriedades do Figma), callback `onThemeToggle` e ícone do tema ativo pelo brilho (lua no Gamer, sol no Cozy) · #8
 - [X] T046 [P] [US2] Toast (XP, Success, Error, Info) em `app/lib/core/design_system/components/app_toast.dart` · #8
-- [ ] T047 [P] [US2] Sheet em `app/lib/core/design_system/components/app_sheet.dart` · #8
+- [X] T047 [P] [US2] Sheet em `app/lib/core/design_system/components/app_sheet.dart` · #8
 
 ### Padrões
 
