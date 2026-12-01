@@ -89,5 +89,5 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 ## R16. Banco nos testes de integração
 
-- **Decision**: `serverpod_test` com o Postgres do `docker-compose.yaml` do servidor no ambiente local, e um container de serviço `postgres` no job do CI.
-- **Rationale**: Exigido pelo princípio II e pelo FR-007.
+- **Decision**: `serverpod_test` com Postgres em container: `postgres_test` do `docker-compose.yaml` do servidor (porta 9090, senha lida do `.env`) no ambiente local e um container de serviço `postgres` no job do CI. O ambiente de desenvolvimento (`config/development.yaml`) usa o Postgres embutido do Serverpod 4, sem Docker.
+- **Rationale**: Exigido pelo princípio II e pelo FR-007. O Postgres embutido deixa quem só quer rodar o app sem dependência de Docker; os testes de integração seguem em container, como manda a constitution.

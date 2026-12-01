@@ -91,7 +91,7 @@ analysis_options.yaml                 very_good_analysis
 packages/
 ├── games_app_server/
 │   ├── Dockerfile
-│   ├── docker-compose.yaml           postgres local e de teste
+│   ├── docker-compose.yaml           postgres de teste (desenvolvimento usa o embutido)
 │   ├── config/{development,test,staging}.yaml   redis.enabled: false
 │   ├── lib/server.dart
 │   ├── lib/src/core/
@@ -102,7 +102,7 @@ packages/
 │   │   ├── endpoints/health_endpoint.dart
 │   │   ├── domain/
 │   │   ├── data/
-│   │   └── models/health_status.spy.yaml
+│   │   └── models/health_check_result.spy.yaml
 │   └── test/{unit,integration}/features/health/
 ├── games_app_client/                 gerado
 └── games_app_flutter/

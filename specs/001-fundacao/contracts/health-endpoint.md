@@ -2,11 +2,11 @@
 
 Endpoint Serverpod da feature `health` (`packages/games_app_server/lib/src/features/health/endpoints/health_endpoint.dart`). O cliente é gerado em `games_app_client`.
 
-## `health.check() → HealthStatus`
+## `health.check() → HealthCheckResult`
 
 - **Autenticação**: nenhuma.
 - **Limite**: sujeito ao limite por IP do servidor (R7). Acima dele a chamada falha com recusa por limite (HTTP 429).
-- **Resposta**: `HealthStatus` ([data-model](../data-model.md#healthstatus-modelo-do-serverpod-featureshealthmodelshealth_statusspyyaml)).
+- **Resposta**: `HealthCheckResult` ([data-model](../data-model.md#healthcheckresult-modelo-do-serverpod-featureshealthmodelshealth_check_resultspyyaml)).
 
 | Cenário | Resposta |
 | --- | --- |

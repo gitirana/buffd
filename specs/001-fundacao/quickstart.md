@@ -11,13 +11,15 @@ Roteiro para provar que a 001 funciona ponta a ponta. Detalhes dos contratos em 
 
 ```bash
 melos bootstrap
-cd packages/games_app_server && docker compose up -d && dart bin/main.dart --apply-migrations
+cd packages/games_app_server && dart bin/main.dart --apply-migrations
 cd packages/games_app_flutter && flutter run -d chrome
 ```
 
 Esperado: a tela de status mostra "Verificando o servidor…" e depois "Servidor disponível" com a versão, como nos frames da spec. Parar o servidor e tocar em "Tentar de novo": "Servidor indisponível".
 
 ## 2. Qualidade local
+
+Os testes de integração usam o Postgres em container: copiar `packages/games_app_server/.env.example` para `.env` com a senha de `test.database` do `config/passwords.yaml` e rodar `docker compose up -d` na pasta do servidor.
 
 ```bash
 melos run analyze
