@@ -70,7 +70,7 @@ void main() {
         _rules(
           _widgetPath,
           "import '../domain/library_entry.dart';\n"
-              "import 'package:buffd_flutter/features/library/data/library_repository.dart';",
+          "import 'package:buffd_flutter/features/library/data/library_repository.dart';",
         ),
         isEmpty,
       );
@@ -81,7 +81,7 @@ void main() {
         _rules(
           _widgetPath,
           "import 'package:flutter/widgets.dart';\n"
-              "import 'package:buffd_flutter/core/network/api_client_provider.dart';",
+          "import 'package:buffd_flutter/core/network/api_client_provider.dart';",
         ),
         isEmpty,
       );
@@ -108,8 +108,8 @@ void main() {
         _rules(
           _widgetPath,
           "final a = Icon(icon, semanticsLabel: 'Voltar');\n"
-              "final b = IconButton(onPressed: f, icon: i, tooltip: 'Trocar tema');\n"
-              "final c = InputDecoration(hintText: 'Buscar');",
+          "final b = IconButton(icon: i, tooltip: 'Trocar tema');\n"
+          "final c = InputDecoration(hintText: 'Buscar');",
         ),
         [
           ConventionRule.literalText,
@@ -161,8 +161,8 @@ void main() {
         _rules(
           _widgetPath,
           'final a = Color(0xFF000000);\n'
-              'const b = Color(0xFF000000);\n'
-              'final c = Color.fromARGB(255, 0, 0, 0);',
+          'const b = Color(0xFF000000);\n'
+          'final c = Color.fromARGB(255, 0, 0, 0);',
         ),
         [
           ConventionRule.literalVisualValue,
@@ -184,8 +184,8 @@ void main() {
         _rules(
           _widgetPath,
           'final a = EdgeInsets.all(16);\n'
-              'const b = EdgeInsets.symmetric(horizontal: 8.5);\n'
-              'final c = EdgeInsets.fromLTRB(0, -4, 0, 0);',
+          'const b = EdgeInsets.symmetric(horizontal: 8.5);\n'
+          'final c = EdgeInsets.fromLTRB(0, -4, 0, 0);',
         ),
         [
           ConventionRule.literalVisualValue,
@@ -200,7 +200,7 @@ void main() {
         _rules(
           _widgetPath,
           'final a = BorderRadius.circular(12);\n'
-              'final b = Radius.circular(4);',
+          'final b = Radius.circular(4);',
         ),
         [ConventionRule.literalVisualValue, ConventionRule.literalVisualValue],
       );
@@ -218,9 +218,9 @@ void main() {
         _rules(
           _widgetPath,
           'final a = EdgeInsets.all(AppSpacing.md);\n'
-              'final b = BorderRadius.circular(AppRadius.lg);\n'
-              'final c = TextStyle(fontSize: AppTypography.body.fontSize);\n'
-              'const d = EdgeInsets.zero;',
+          'final b = BorderRadius.circular(AppRadius.lg);\n'
+          'final c = TextStyle(fontSize: AppTypography.body.fontSize);\n'
+          'const d = EdgeInsets.zero;',
         ),
         isEmpty,
       );
@@ -240,7 +240,10 @@ void main() {
   test('skips generated files', () {
     expect(_rules(_tokensPath, "final w = Text('olá');"), isEmpty);
     expect(
-      _rules('lib/features/library/data/models.g.dart', 'final a = Colors.red;'),
+      _rules(
+        'lib/features/library/data/models.g.dart',
+        'final a = Colors.red;',
+      ),
       isEmpty,
     );
   });
