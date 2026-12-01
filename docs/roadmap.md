@@ -12,13 +12,13 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 
 ## Onde estamos
 
-**Etapa 4, preparação do desenvolvimento.** Fundamentos de design e protótipo do fluxo principal estão prontos; falta configurar o Spec Kit e a spec 001. A logo do Buffd fica para depois, sem travar o desenvolvimento.
+**Etapa 4, preparação do desenvolvimento.** Fundamentos de design, logo e protótipo do fluxo principal estão prontos; falta configurar o Spec Kit e a spec 001.
 
 | Etapa | Objetivo | Status |
 | --- | --- | --- |
 | 0. Descoberta e requisitos | Produto | Feita |
 | 1. Arquitetura e processo | Engenharia | Feita, falta o `specify init` (etapa 4) |
-| 2. Fundamentos de design | Produto e engenharia | Feita (logo depois) |
+| 2. Fundamentos de design | Produto e engenharia | Feita |
 | 3. Design do fluxo principal | Produto | Feita |
 | 4. Preparação do desenvolvimento | Produto e engenharia | Em andamento: repositório e GitHub Projects prontos |
 | 5. Desenvolvimento do MVP | Produto | Pendente |
@@ -57,14 +57,15 @@ Faltam:
 | Fluxo de design separado do Spec Kit (D0–D5) | Feito |
 | Documentação contínua: decisões, diário e changelog | Feito, segue atualizada |
 
-### 2. Fundamentos de design — quase feita
+### 2. Fundamentos de design — feita
 
 | Item | Depende de | Status |
 | --- | --- | --- |
 | Temas Gamer e Cozy como modos, tintas e contraste AA | — | Feito |
 | 16 componentes e 11 padrões, uma página por componente, prévia nos dois temas | — | Feito |
 | Nome do app: Buffd | — | Feito |
-| Logo do Buffd | — | Pendente (não trava o desenvolvimento) |
+| Logo do Buffd: brand kit nos dois temas, componentes Logo e App Icon, capa do Figma e SideNavigation | — | Feito |
+| Ícone do app, favicon e splash no app Flutter, a partir de `docs/assets/brand/` | Spec 001 (app Flutter criado) | Pendente |
 | Tipografia por tema: Chakra Petch + Inter e Fredoka + Nunito ([ADR 0011](adr/0011-tipografia-e-icones-por-tema.md)) | — | Feito |
 | Estilos de texto definitivos, ligados às variáveis `font/*` | — | Feito |
 | Ícones da Tabler no lugar dos provisórios | — | Feito |

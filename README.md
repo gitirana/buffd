@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-horizontal-gamer.svg">
+    <img src="docs/assets/brand/logo-horizontal-cozy.svg" alt="Buffd" width="288">
+  </picture>
+</p>
+
 # Buffd
 
 > Diário social de jogos: registre o que você joga, avalie, monte listas e descubra quem da sua rede joga junto com você.
