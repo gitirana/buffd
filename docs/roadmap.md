@@ -86,7 +86,7 @@ Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), 
 | Item | Depende de | Status |
 | --- | --- | --- |
 | Repositório público `gitirana/buffd`, GitHub Projects com marcos, épicos, campos e views | — | Feito |
-| `specify init --here --force --integration claude --script ps`, constitution e seção "Design" no modelo | — | Pendente (#2) |
+| `specify init --here --force --integration claude --script ps`, constitution e seção "Design" no modelo | — | Feito (#2) |
 | Spec 001 fundação: monorepo, Serverpod, tokens e componentes base no código | `specify init` | Pendente |
 | Classes de tokens do Flutter geradas a partir de `design/tokens/temas.json` | Spec 001 | Pendente |
 | CI (análise, formatação, testes, cobertura) e deploy da web a cada merge | Spec 001 | Pendente |

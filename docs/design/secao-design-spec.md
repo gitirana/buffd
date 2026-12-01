@@ -2,7 +2,7 @@
 
 Toda `spec.md` com interface tem esta seção, preenchida depois da aprovação no Figma e antes do `/speckit-plan`.
 
-Depois de rodar `specify init`, cole o bloco abaixo em `.specify/templates/spec-template.md`, logo após a seção de requisitos. Assim toda spec nova já nasce com ela.
+O bloco abaixo está em `.specify/templates/overrides/spec-template.md`, logo após a seção de requisitos, e toda spec criada pelo `/speckit-specify` já nasce com ela. O override tem prioridade sobre o modelo padrão do Spec Kit e não é sobrescrito quando o Spec Kit é atualizado. Ao mudar o bloco, mude os dois arquivos.
 
 ```markdown
 ## Design *(obrigatória para features com interface)*
