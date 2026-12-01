@@ -12,7 +12,8 @@
 
 ### Session 2026-12-01
 
-- Q: A 001 deve publicar o servidor num ambiente de homologação a cada merge na `main`? → A: Sim. Homologação com servidor, banco e cache publicados a cada merge, com os requisitos de segurança de mercado aplicados (FR-029 a FR-038) e tudo dentro de planos gratuitos.
+- Q: A 001 deve publicar o servidor num ambiente de homologação a cada merge na `main`? → A: Sim. Homologação com servidor e banco publicados a cada merge, com os requisitos de segurança de mercado aplicados (FR-029 a FR-038) e tudo dentro de planos gratuitos.
+- Q: Nenhuma hospedagem gratuita deixa o banco totalmente fora da internet; qual caminho seguir? → A: Servidor e banco em plataformas gerenciadas gratuitas (decidido no plano: Render + Neon). O banco aceita só conexões com TLS e credencial forte de um usuário sem privilégios de administração, com restrição por origem quando o plano permitir; sem cache na 001 (FR-032 ajustado).
 - Q: Qual o tema inicial do app e onde a pessoa troca entre Gamer e Cozy? → A: O tema inicial segue o sistema (escuro → Gamer, claro → Cozy); a troca é feita pelo botão de tema no TopBar.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -71,7 +72,7 @@ Quem abre um PR recebe a verificação automática de análise estática, format
 2. **Given** um PR com tudo passando, **When** o CI termina, **Then** o PR pode ser mergeado.
 3. **Given** um merge na `main`, **When** o pipeline termina, **Then** a versão web e o catálogo novos estão acessíveis nos endereços públicos e o build do Android fica disponível como artefato.
 4. **Given** um merge na `main`, **When** o pipeline termina, **Then** o servidor de homologação roda a versão nova e a versão web publicada mostra o status "disponível".
-5. **Given** o ambiente de homologação, **When** alguém tenta acessar o banco, o cache ou as portas de administração do servidor pela internet, **Then** o acesso é recusado.
+5. **Given** o ambiente de homologação, **When** alguém tenta acessar as portas de administração do servidor pela internet ou conectar ao banco sem TLS ou sem a credencial, **Then** o acesso é recusado.
 6. **Given** um PR vindo de um fork, **When** o CI roda, **Then** ele não tem acesso a nenhum segredo de deploy.
 
 ---
@@ -139,7 +140,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 **Design system (RNF15, princípio IX)**
 
-- **FR-008**: Os tokens de cor, tipografia, espaçamento, raio e elevação MUST ser gerados a partir do arquivo exportado das variáveis do Figma (`docs/design/tokens/temas.json`), com os mesmos nomes, para os temas Gamer e Cozy.
+- **FR-008**: Os tokens de cor, tipografia, espaçamento, raio e elevação (elevação só quando existir no arquivo exportado; a versão 1.2.0 não tem, por causa da interface plana do ADR 0012) MUST ser gerados a partir do arquivo exportado das variáveis do Figma (`docs/design/tokens/temas.json`), com os mesmos nomes, para os temas Gamer e Cozy.
 - **FR-009**: O CI MUST falhar se os tokens gerados estiverem desatualizados em relação ao arquivo exportado.
 - **FR-010**: Na primeira abertura, o app MUST usar o tema que corresponde ao modo do sistema: escuro → Gamer, claro → Cozy. O TopBar MUST ter um botão de tema que alterna entre Gamer e Cozy; a escolha manual fica salva no aparelho e passa a valer no lugar do modo do sistema.
 - **FR-011**: O design system MUST entregar todos os componentes e padrões que existem no Figma (`docs/design/componentes.md`), com os mesmos nomes, variantes e propriedades:
@@ -178,10 +179,10 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 **Homologação e segurança (RNF12, RNF16)**
 
 - **FR-029**: Cada merge na `main` MUST publicar o servidor num ambiente de homologação, aplicando as migrações do banco, e a versão web publicada MUST usar esse servidor.
-- **FR-030**: Todo o ambiente publicado (servidor, banco, cache, web, catálogo, monitoramento e CI) MUST caber em planos gratuitos, sem cobrança possível: onde a plataforma pedir cartão, o teto de gastos fica em zero ou o recurso não é usado.
+- **FR-030**: Todo o ambiente publicado (servidor, banco, web, catálogo, monitoramento e CI) MUST caber em planos gratuitos, sem cobrança possível: onde a plataforma pedir cartão, o teto de gastos fica em zero ou o recurso não é usado.
 - **FR-031**: Só a API do servidor MUST ser acessível pela internet, e só por HTTPS. Portas de administração e de inspeção do servidor MUST ficar fechadas para acesso externo.
-- **FR-032**: Banco e cache MUST NOT aceitar conexões vindas da internet aberta; as conexões usam senha forte e criptografia em trânsito.
-- **FR-033**: Segredos (senhas do banco e do cache, chaves de deploy e de monitoramento) MUST ficar só no cofre de segredos da hospedagem e nos ambientes protegidos do CI, com o deploy liberado só a partir da `main`. Credenciais de deploy MUST ter o mínimo de permissão necessário e, quando a plataforma permitir, ser de curta duração.
+- **FR-032**: Conexões ao banco MUST exigir criptografia em trânsito e uma credencial forte e exclusiva da homologação, de um usuário sem privilégios de administração. Quando o plano da plataforma permitir restringir o acesso por origem ou por rede privada, a restrição MUST ser ativada. A homologação não usa cache na 001.
+- **FR-033**: Segredos (senha do banco, segredo do servidor, chaves de deploy e de monitoramento) MUST ficar só no cofre de segredos da hospedagem e nos ambientes protegidos do CI, com o deploy liberado só a partir da `main`. Credenciais de deploy MUST ter o mínimo de permissão necessário e, quando a plataforma permitir, ser de curta duração.
 - **FR-034**: O repositório MUST ter verificação de segredos com bloqueio de push e atualização automática de dependências com alertas de vulnerabilidade.
 - **FR-035**: As ações de terceiros usadas no CI MUST ser fixadas por versão imutável, e PRs de forks MUST rodar sem acesso a segredos.
 - **FR-036**: O servidor público MUST limitar o número de requisições por cliente e responder com recusa por limite quando ele for excedido.
@@ -249,7 +250,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - **SC-007**: Nenhum texto visível ao usuário fora dos arquivos de tradução e nenhum valor visual literal fora dos tokens.
 - **SC-008**: Quem revisa um componente encontra, em até 2 cliques a partir do catálogo, o frame correspondente no Figma.
 - **SC-009**: Depois de cada merge na `main`, a versão web publicada mostra o servidor de homologação "disponível" em até 15 minutos.
-- **SC-010**: Uma varredura externa do ambiente de homologação encontra só a API por HTTPS; banco, cache e portas de administração não respondem.
+- **SC-010**: Uma varredura externa do servidor de homologação encontra só a API por HTTPS; as portas de administração não respondem, e o banco recusa conexões sem TLS ou sem a credencial.
 - **SC-011**: Zero segredos em arquivos versionados e zero cobranças nas contas das plataformas usadas.
 
 ## Assumptions
@@ -259,7 +260,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 - Os componentes e padrões do Figma estão aprovados; a 001 não cria nem altera componente no Figma.
 - iOS é suportado pela base de código e testado localmente; o build automático no CI é só da web e do Android, como diz a RNF16.
 - O monitoramento usa um plano gratuito, com envio desligado no ambiente local.
-- As plataformas de hospedagem do servidor, do banco, do cache e da web são escolhidas no plano, com ADR, entre as que têm plano gratuito com rede privada ou restrição de acesso, HTTPS e cofre de segredos. Limitações do plano gratuito (servidor que dorme, cotas mensais, banco com prazo de expiração) são aceitas na homologação e registradas no ADR.
+- As plataformas de hospedagem são escolhidas no plano, com ADR, entre as que têm plano gratuito sem cartão, HTTPS e cofre de segredos. Limitações do plano gratuito (servidor que dorme, cotas mensais, banco sem restrição por origem) são aceitas na homologação e registradas no ADR.
 - Produção fica para o marco de lançamento; até lá não existe ambiente com dados reais.
 - Templates de issue, CODEOWNERS e a regra de proteção da `main` ficam na issue #4; a 001 entrega o CI que essa regra vai exigir.
 - A logo do Buffd (#12) não faz parte da 001.
