@@ -33,4 +33,4 @@
 
 - A 001 é uma feature de infraestrutura: os "usuários" são quem desenvolve, desenha e revisa. Os nomes de stack ficam só no Input e nas Assumptions, como referência à constitution; os requisitos falam de app, servidor, CI e monitoramento.
 - Os caminhos `docs/architecture/estrutura-de-pastas.md`, `docs/design/tokens/temas.json` e `docs/design/code-connect.md` são contratos do projeto, não detalhes de implementação.
-- Decisões do autor em 2026-12-01: FR-011 inclui todos os componentes e padrões do Figma; a tela de status do `health` é técnica e não tem frame (exceção ao princípio VIII registrada na seção Design).
+- Decisões do autor em 2026-12-01: FR-011 inclui todos os componentes e padrões do Figma; a tela de status do `health` foi desenhada e aprovada no Figma (4 estados, celular e web, Gamer e Cozy), com ajuste do TopBar em D0.
