@@ -1,0 +1,6 @@
+class: HealthCheckResult
+fields:
+  status: HealthState
+  serverVersion: String
+  apiVersion: int
+  checkedAt: DateTime
