@@ -7,6 +7,7 @@ Monorepo gerenciado com Melos. A divisão por feature vale para o app e para o s
 ```
 buffd/
 ├── .github/
+│   ├── pull_request_template.md
 │   └── workflows/
 ├── .specify/
 │   ├── memory/constitution.md
@@ -18,7 +19,6 @@ buffd/
 │   ├── assets/
 │   ├── design/
 │   ├── interno/            (local, fora do git)
-│   ├── pull_request_template.md
 │   ├── requisitos-mvp.md
 │   └── roadmap.md
 ├── packages/

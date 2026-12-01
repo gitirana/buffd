@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Alterado
+
+- Modelo de PR movido para `.github/pull_request_template.md`, onde o GitHub o aplica automaticamente
+- README sem links e imagens provisórios (demo web, APK e GIFs), que voltam quando existirem
+
 ### Adicionado
 
 - Interface minimalista nas telas da fase 1 e checklist de minimalismo no style guide (ADR 0012)

@@ -4,9 +4,7 @@
 
 ![CI](https://img.shields.io/badge/CI-pending-lightgrey) ![Flutter](https://img.shields.io/badge/Flutter-web%20%7C%20iOS%20%7C%20Android-02569B) ![Serverpod](https://img.shields.io/badge/backend-Serverpod-1F8FFF) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-![Demonstração: buscar jogo, registrar e ganhar XP](docs/assets/demo.gif)
-
-**[Demo web](#)** · **[APK Android](#)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
+**[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
 
 ---
 
@@ -109,8 +107,6 @@ Antes do plano técnico, cada feature passa por um [fluxo de design](docs/design
 O contexto que os agentes recebem está em [CLAUDE.md](CLAUDE.md). O planejamento fica no [GitHub Projects](https://github.com/users/gitirana/projects/2).
 
 ## Do Figma ao código
-
-![Protótipo no Figma lado a lado com o app rodando](docs/assets/figma-to-code.gif)
 
 Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nomes. Cada componente do design system tem um widget correspondente e um golden test ([design system](docs/design/README.md), [vínculo Figma ↔ código](docs/design/code-connect.md)).
 

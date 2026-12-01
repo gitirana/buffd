@@ -105,7 +105,7 @@ Cada marco segue specify → clarify → design (telas da fase correspondente) �
 | M4. Steam | 010 Steam, 011 parceiros, 012 status automático | Fases 7 e 8 | Importação, amigos da Steam, tempo e medalhas automáticos |
 | M5. Dados e fechamento | 013 importar e exportar | Fases 9 e 10 | Configurações, CSV, LGPD e polimento |
 
-Ao fim de cada marco: diário e changelog atualizados, e o GIF "Do Figma ao código" no README depois do M1.
+Ao fim de cada marco: diário e changelog atualizados, e o GIF "Do Figma ao código" de volta ao README depois do M1 (retirado até existir, para não deixar imagem quebrada).
 
 ### 6. Lançamento — pendente
 
@@ -114,6 +114,7 @@ Ao fim de cada marco: diário e changelog atualizados, e o GIF "Do Figma ao cód
 | Testes com um grupo pequeno de jogadores (beta fechado) | M5 | Pendente |
 | Correções do beta e checklist de qualidade (acessibilidade AA, desempenho, cobertura) | Beta | Pendente |
 | Web no ar com domínio próprio | Nome do app | Pendente |
+| Links "Demo web" e "APK Android" e GIF de demonstração no topo do README | Web no ar e APK publicado | Pendente |
 | Android e iOS nas lojas, ou em teste aberto | Contas de desenvolvedor | Pendente |
 | Link público do Figma (só visualização) | Lançamento | Pendente |
 
