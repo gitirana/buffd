@@ -220,7 +220,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 | ProgressBar | Sim | 5 variantes |
 | GameCover e GameCard | Sim | GameCard usa GameCover |
 | NavItem, BottomNavigation, SideNavigation | Sim | Celular e web |
-| TopBar | Ajuste pendente | 2 variantes (Main, Back); falta o botão de tema (ícones `sun`/`moon`) no Figma, etapa D0, antes da implementação do TopBar |
+| TopBar | Sim | 2 variantes (Main, Back); a Main tem o botão "Trocar tema" ([frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2006-1035)) |
 | Toast | Sim | 4 variantes |
 | Sheet | Sim | 1 variante |
 | SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton | Sim | Padrões (página Padrões) |
@@ -256,7 +256,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 - As restrições técnicas da constitution (Flutter, Serverpod, Melos, Riverpod, go_router, Widgetbook) valem e serão detalhadas no plano.
 - O arquivo `docs/design/tokens/temas.json` é a exportação atual e aprovada das variáveis do Figma; a exportação automática direto do Figma fica para depois (roadmap).
-- Os componentes e padrões do Figma estão aprovados; a 001 não cria componente novo no Figma. A única mudança de design é o botão de tema no TopBar, feita no Figma (D0) antes de o TopBar ser implementado.
+- Os componentes e padrões do Figma estão aprovados; a 001 não cria nem altera componente no Figma.
 - iOS é suportado pela base de código e testado localmente; o build automático no CI é só da web e do Android, como diz a RNF16.
 - O monitoramento usa um plano gratuito, com envio desligado no ambiente local.
 - As plataformas de hospedagem do servidor, do banco, do cache e da web são escolhidas no plano, com ADR, entre as que têm plano gratuito com rede privada ou restrição de acesso, HTTPS e cofre de segredos. Limitações do plano gratuito (servidor que dorme, cotas mensais, banco com prazo de expiração) são aceitas na homologação e registradas no ADR.

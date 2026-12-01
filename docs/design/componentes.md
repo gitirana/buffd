@@ -111,7 +111,7 @@ Componentes compostos na página Padrões, usados direto nas telas.
 
 ### TopBar
 
-- **Variantes:** Kind = Main (título grande, notificações e avatar) | Back (voltar, título e mais opções)
+- **Variantes:** Kind = Main (título grande, trocar tema, notificações e avatar) | Back (voltar, título e mais opções)
 - **Tokens:** fundo `bg/canvas`, título `Heading/H2` em `text/primary`, ícones em `text/primary`.
 
 ### Toast
