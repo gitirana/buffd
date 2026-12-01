@@ -106,7 +106,7 @@ Cada tarefa segue contracts/design-system-component.md: golden test primeiro (va
 
 - [X] T034 [P] [US2] Button (18 variantes) em `app/lib/core/design_system/components/app_button.dart` · #8
 - [X] T035 [P] [US2] TextField (8 variantes) em `app/lib/core/design_system/components/app_text_field.dart` · #8
-- [ ] T036 [P] [US2] StatusChip (6 variantes) em `app/lib/core/design_system/components/status_chip.dart` · #8
+- [X] T036 [P] [US2] StatusChip (6 variantes) em `app/lib/core/design_system/components/status_chip.dart` · #8
 - [ ] T037 [P] [US2] GameBadge (XP, Streak, Coins) em `app/lib/core/design_system/components/game_badge.dart` · #8
 - [X] T038 [P] [US2] Avatar (6 variantes) em `app/lib/core/design_system/components/app_avatar.dart` · #8
 - [ ] T039 [P] [US2] Star e RatingStars em `app/lib/core/design_system/components/rating_stars.dart` · #8
