@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Interface minimalista nas telas da fase 1 e checklist de minimalismo no style guide (ADR 0012)
 - Seção "Design" no modelo de spec, como override em `.specify/templates/overrides/spec-template.md`
 - Padrão de commits `[nome-da-feature][id-da-tarefa]: descrição em inglês`, substituindo os commits convencionais
 - Spec Kit 1.4 com a integração do Claude Code: skills `/speckit-*`, scripts PowerShell e templates; `/speckit-issue` passa a ser uma skill versionada em `.claude/skills/`

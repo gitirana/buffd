@@ -129,6 +129,7 @@ Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nome
 | [0009](docs/adr/0009-design-system-figma-como-fonte.md) | Figma como fonte de tokens e componentes |
 | [0010](docs/adr/0010-figma-temas-como-modos.md) | Temas como modos e uma página por componente no Figma |
 | [0011](docs/adr/0011-tipografia-e-icones-por-tema.md) | Tipografia por tema e ícones da Tabler |
+| [0012](docs/adr/0012-interface-minimalista.md) | Interface minimalista |
 
 ## Créditos
 

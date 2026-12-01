@@ -54,3 +54,5 @@ Componente que não existe no design system não é desenhado solto dentro da te
 ## Ligação com o Spec Kit
 
 Aprovado o design, a `spec.md` da feature recebe a seção "Design" ([modelo](secao-design-spec.md)) e o `/speckit-plan` é executado. O plano técnico lista os widgets do design system que a feature usa e os que precisam ser criados.
+
+Antes da aprovação, toda tela passa pelo [checklist de minimalismo](style-guide.md#minimalismo).
