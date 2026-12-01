@@ -71,6 +71,7 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 - **Decision**: `flutter gen-l10n` com ARB em `lib/l10n/app_pt.arb`, `pt_BR` como único locale suportado.
 - **Rationale**: Ferramenta oficial; o caminho `lib/l10n` segue o `CLAUDE.md` (o `estrutura-de-pastas.md` dizia `core/l10n` e será corrigido).
+- **Ajuste na implementação**: o `gen-l10n` exige que o nome do ARB e o `@@locale` coincidam e não aceita `pt_BR` sem o arquivo base `pt`. O ARB é `app_pt.arb` com `@@locale: pt`, que no Flutter é o português do Brasil (a variante europeia é `pt_PT`), e o app fixa `Locale('pt', 'BR')` em `lib/l10n/l10n.dart` (`appLocale`, `appSupportedLocales`). Os arquivos gerados (`app_localizations*.dart`) são versionados e ficam fora da análise, como os `*.g.dart`.
 
 ## R13. Tema inicial e troca
 

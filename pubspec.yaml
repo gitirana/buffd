@@ -16,8 +16,11 @@ dev_dependencies:
 melos:
   scripts:
     analyze:
-      description: Static analysis with fatal infos in every package
-      run: melos exec -- flutter analyze --fatal-infos
+      description: Static analysis with fatal infos and the app conventions check
+      run: melos exec -- flutter analyze --fatal-infos && melos run check:conventions
+    check:conventions:
+      description: Feature imports, literal text and literal visual values in the app
+      run: melos exec --scope=buffd_flutter -- dart run tool/check_conventions.dart
     format:
       description: Fails when any file is not formatted
       run: melos exec --ignore=buffd_client -- dart format --output=none --set-exit-if-changed .
