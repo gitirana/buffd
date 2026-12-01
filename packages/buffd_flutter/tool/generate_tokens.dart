@@ -338,6 +338,14 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   ${fields.map((field) => 'final ${field.$2} ${field.$1};').join('\n')}
 
+  Map<String, Color> get colors => {
+    ${_entries(tokens.where((token) => token.kind == _Kind.color).map((token) => token.path))}
+  };
+
+  Map<String, double> get radii => {
+    ${_entries(tokens.where((token) => token.path.startsWith('radius/')).map((token) => token.path))}
+  };
+
   @override
   AppTokens copyWith({
     ${fields.map((field) => '${field.$2}? ${field.$1},').join('\n')}
@@ -374,6 +382,10 @@ String _renderSpacing(Map<String, num> spacing) =>
     '''
 abstract final class AppSpacing {
   ${spacing.entries.map((entry) => 'static const double ${tokenName(entry.key)} = ${_number(entry.value)};').join('\n')}
+
+  static const Map<String, double> values = {
+    ${_entries(spacing.keys)}
+  };
 }
 ''';
 
@@ -385,8 +397,15 @@ import 'app_tokens.g.dart';
 
 abstract final class AppTypography {
   ${styles.map(_renderStyle).join('\n\n')}
+
+  static const Map<String, TextStyle Function(AppTokens)> styles = {
+    ${_entries(styles.map((style) => 'typography/${style.name}'))}
+  };
 }
 ''';
+
+String _entries(Iterable<String> paths) =>
+    paths.map((path) => "'$path': ${tokenName(path)},").join('\n');
 
 String _renderStyle(_TextStyleToken style) {
   final family = tokenName('font/family/${style.role}');

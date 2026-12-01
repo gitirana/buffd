@@ -35,7 +35,7 @@ Todo componente usa só tokens semânticos e é testado nos dois temas: cada gol
 
 Status: Planejado → No Figma → Implementado → Vinculado.
 
-Os use cases no Widgetbook entram com o catálogo (T033, #9). Os goldens versionados são os de CI do alchemist (`goldens/ci/`, texto em blocos); os goldens com texto real de cada sistema (`goldens/windows/`, `macos/`, `linux/`) servem para conferência local e ficam fora do git.
+Os use cases ficam no catálogo em `packages/buffd_flutter/widgetbook/lib/components/`, com o link do componente no Figma (`designLink`); a página de fundamentos fica em `lib/foundations/`. Para abrir: `cd packages/buffd_flutter/widgetbook` e `flutter run -d chrome`. Depois de mudar um use case, rode `dart run build_runner build` na mesma pasta. Os goldens versionados são os de CI do alchemist (`goldens/ci/`, texto em blocos); os goldens com texto real de cada sistema (`goldens/windows/`, `macos/`, `linux/`) servem para conferência local e ficam fora do git.
 
 ## Modelo de descrição no Figma
 

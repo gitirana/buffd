@@ -72,4 +72,17 @@ abstract final class AppTypography {
     height: 24 / 20,
     fontWeight: tokens.fontWeightDisplayBold,
   );
+
+  static const Map<String, TextStyle Function(AppTokens)> styles = {
+    'typography/display': typographyDisplay,
+    'typography/heading-h1': typographyHeadingH1,
+    'typography/heading-h2': typographyHeadingH2,
+    'typography/heading-h3': typographyHeadingH3,
+    'typography/body-large': typographyBodyLarge,
+    'typography/body-default': typographyBodyDefault,
+    'typography/body-strong': typographyBodyStrong,
+    'typography/label': typographyLabel,
+    'typography/caption': typographyCaption,
+    'typography/numeric-stat': typographyNumericStat,
+  };
 }

@@ -230,6 +230,56 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final FontWeight fontWeightBodyMedium;
   final FontWeight fontWeightBodySemibold;
 
+  Map<String, Color> get colors => {
+    'color/bg/canvas': colorBgCanvas,
+    'color/bg/surface': colorBgSurface,
+    'color/bg/surface-alt': colorBgSurfaceAlt,
+    'color/border/default': colorBorderDefault,
+    'color/border/strong': colorBorderStrong,
+    'color/text/primary': colorTextPrimary,
+    'color/text/secondary': colorTextSecondary,
+    'color/text/disabled': colorTextDisabled,
+    'color/primary/default': colorPrimaryDefault,
+    'color/primary/hover': colorPrimaryHover,
+    'color/primary/subtle': colorPrimarySubtle,
+    'color/primary/on': colorPrimaryOn,
+    'color/primary/text': colorPrimaryText,
+    'color/secondary/default': colorSecondaryDefault,
+    'color/secondary/on': colorSecondaryOn,
+    'color/accent/default': colorAccentDefault,
+    'color/accent/on': colorAccentOn,
+    'color/status/success': colorStatusSuccess,
+    'color/status/on-success': colorStatusOnSuccess,
+    'color/status/success-text': colorStatusSuccessText,
+    'color/status/danger': colorStatusDanger,
+    'color/status/on-danger': colorStatusOnDanger,
+    'color/status/danger-text': colorStatusDangerText,
+    'color/status/warning': colorStatusWarning,
+    'color/status/on-warning': colorStatusOnWarning,
+    'color/game/xp': colorGameXp,
+    'color/game/streak': colorGameStreak,
+    'color/game/on': colorGameOn,
+    'color/tint/primary/bg': colorTintPrimaryBg,
+    'color/tint/primary/text': colorTintPrimaryText,
+    'color/tint/secondary/bg': colorTintSecondaryBg,
+    'color/tint/secondary/text': colorTintSecondaryText,
+    'color/tint/success/bg': colorTintSuccessBg,
+    'color/tint/success/text': colorTintSuccessText,
+    'color/tint/xp/bg': colorTintXpBg,
+    'color/tint/xp/text': colorTintXpText,
+    'color/tint/warning/bg': colorTintWarningBg,
+    'color/tint/warning/text': colorTintWarningText,
+    'color/tint/danger/bg': colorTintDangerBg,
+    'color/tint/danger/text': colorTintDangerText,
+  };
+
+  Map<String, double> get radii => {
+    'radius/sm': radiusSm,
+    'radius/md': radiusMd,
+    'radius/lg': radiusLg,
+    'radius/full': radiusFull,
+  };
+
   @override
   AppTokens copyWith({
     String? name,

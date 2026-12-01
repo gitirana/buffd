@@ -98,7 +98,7 @@ description: "Task list for 001-fundacao"
 - [X] T030 [P] [US2] Escrever `app/test/core/design_system/theme/theme_preference_test.dart` com os valores de data-model.md `ThemePreference` (`system`, `gamer`, `cozy`), a resolução pelo brilho do sistema e a persistência da troca; devem falhar · #7
 - [ ] T031 [US2] Implementar `app/lib/core/design_system/theme/app_theme.dart` e `theme_preference.dart` (controller Riverpod com `shared_preferences`, valores e chave de data-model.md `ThemePreference`) até T030 passar e aplicar o tema em `app/lib/app/app.dart` (FR-010, research.md R13); tema e controller prontos, a aplicação no `app.dart` entra com a T012 · #7
 - [X] T032 [P] [US2] Implementar `app/lib/core/design_system/icons/app_icons.dart` com os 27 ícones da Tabler de docs/design/componentes.md e o golden em `app/test/goldens/design_system/icon_test.dart` · #8
-- [ ] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy), com a página de fundamentos gerada dos tokens de T029 (cores com as tintas, tipografia, raios e espaçamento), e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10, FR-039) · #9
+- [X] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy), com a página de fundamentos gerada dos tokens de T029 (cores com as tintas, tipografia, raios e espaçamento), e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10, FR-039) · #9
 
 ### Componentes
 
