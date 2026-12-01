@@ -15,7 +15,7 @@ Construir um backend próprio em Dart com Serverpod, PostgreSQL e Redis.
 
 - Positivas: mesma linguagem no app e no servidor; modelos e cliente RPC gerados e tipados dos dois lados; ORM e migrações integrados; tarefas agendadas (future calls) para os jobs; framework de testes de integração com banco real.
 - Negativas: comunidade menor que Node ou Spring; mais responsabilidade de infraestrutura (deploy, banco, backups) do que num BaaS.
-- Obrigatório: o pacote `games_app_client` é sempre gerado (`serverpod generate`) e nunca editado à mão; todo endpoint tem teste de integração.
+- Obrigatório: o pacote `buffd_client` é sempre gerado (`serverpod generate`) e nunca editado à mão; todo endpoint tem teste de integração.
 
 ## Alternativas consideradas
 

@@ -17,7 +17,7 @@ Vale para cada componente e padrão do FR-011.
 
 ## Catálogo
 
-- Use cases em `packages/games_app_flutter/widgetbook/`, um por variante, com o add-on de tema Gamer e Cozy.
+- Use cases em `packages/buffd_flutter/widgetbook/`, um por variante, com o add-on de tema Gamer e Cozy.
 - Descrição com o link do frame do Figma.
 
 ## Pronto quando

@@ -83,7 +83,7 @@ Os estilos de texto têm a família e o peso ligados às variáveis `font/family
 | `spacing/md` | `AppSpacing.md` (igual em todos os temas) |
 | Estilo `Heading/H1` | `context.tokens.text.headingH1` |
 
-`AppTokens` é uma `ThemeExtension` gerada a partir de [tokens/temas.json](tokens/temas.json). Adicionar um tema é adicionar uma entrada no JSON: nenhum widget muda. As classes ficam em `packages/games_app_flutter/lib/core/design_system/tokens/`.
+`AppTokens` é uma `ThemeExtension` gerada a partir de [tokens/temas.json](tokens/temas.json). Adicionar um tema é adicionar uma entrada no JSON: nenhum widget muda. As classes ficam em `packages/buffd_flutter/lib/core/design_system/tokens/`.
 
 ## Componentes
 

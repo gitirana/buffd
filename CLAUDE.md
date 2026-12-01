@@ -39,9 +39,9 @@ Ao concluir uma spec, um marco de design ou uma decisão relevante:
 
 ```
 packages/
-  games_app_server/    backend Serverpod
-  games_app_client/    cliente gerado pelo Serverpod (não editar à mão)
-  games_app_flutter/   app Flutter
+  buffd_server/        backend Serverpod
+  buffd_client/        cliente gerado pelo Serverpod (não editar à mão)
+  buffd_flutter/       app Flutter
 specs/                 especificações do Spec Kit (uma pasta por feature)
 docs/adr/              decisões de arquitetura
 docs/architecture/     C4, modelo de dados, estrutura de pastas
@@ -64,7 +64,7 @@ melos run coverage
 ```
 
 ```bash
-cd packages/games_app_server
+cd packages/buffd_server
 docker compose up -d
 serverpod generate
 serverpod create-migration
@@ -72,7 +72,7 @@ dart bin/main.dart --apply-migrations
 ```
 
 ```bash
-cd packages/games_app_flutter
+cd packages/buffd_flutter
 dart run build_runner build --delete-conflicting-outputs
 flutter run -d chrome
 ```

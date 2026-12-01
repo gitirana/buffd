@@ -5,7 +5,7 @@ analyzer:
     - "**/*.g.dart"
     - "**/lib/src/generated/**"
     - "**/test/integration/test_tools/**"
-    - "packages/games_app_client/lib/src/protocol/**"
+    - "packages/buffd_client/lib/src/protocol/**"
     - "**/build/**"
 
 linter:

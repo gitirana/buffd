@@ -4,7 +4,7 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 ## R1. Hospedagem do servidor de homologação
 
-- **Decision**: Render, plano gratuito de Web Service com imagem Docker do servidor (`packages/games_app_server/Dockerfile`), auto-deploy da `main` só depois do CI verde ("After CI checks pass") e health check do Render apontando para a raiz da API.
+- **Decision**: Render, plano gratuito de Web Service com imagem Docker do servidor (`packages/buffd_server/Dockerfile`), auto-deploy da `main` só depois do CI verde ("After CI checks pass") e health check do Render apontando para a raiz da API.
 - **Rationale**: Gratuito sem cartão; expõe uma única porta por HTTPS (atende FR-031 sem regra de firewall); segredos em variáveis de ambiente do serviço; o auto-deploy pelo app do GitHub dispensa token de deploy no CI (FR-033); se o health check da versão nova falhar, a anterior continua no ar (edge case de migração).
 - **Limitações aceitas**: o serviço dorme após 15 minutos sem tráfego (primeira requisição lenta, coberta pelo estado "verificando" e pelo tempo limite do FR-006); cota mensal de horas; sem rede privada de entrada.
 - **Alternatives considered**: Oracle Always Free (rede privada real, mas pede cartão, VM ociosa pode ser recuperada em 7 dias e exige manutenção do SO); Serverpod Cloud (oficial, mas sem plano gratuito, a partir de US$ 5/mês); Koyeb (cota gratuita de 5 h/mês, insuficiente); Google Cloud Run (exige conta de faturamento com cartão e não tem teto de gasto rígido, viola FR-030).
@@ -47,7 +47,7 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 ## R8. Geração dos tokens
 
-- **Decision**: Script Dart em `packages/games_app_flutter/tool/generate_tokens.dart`. Ele lê `docs/design/tokens/temas.json` e gera `lib/core/design_system/tokens/` (cores, tipografia, espaçamento, raio, famílias de fonte) como uma `ThemeExtension` por tema (Gamer e Cozy), com nomes em camelCase derivados do caminho da variável (`color/bg/canvas` → `colorBgCanvas`). O CI roda o script e falha se `git diff --exit-code` acusar diferença (FR-009). Elevação: o gerador aceita o grupo quando ele existir; a versão 1.2.0 do arquivo não tem elevação.
+- **Decision**: Script Dart em `packages/buffd_flutter/tool/generate_tokens.dart`. Ele lê `docs/design/tokens/temas.json` e gera `lib/core/design_system/tokens/` (cores, tipografia, espaçamento, raio, famílias de fonte) como uma `ThemeExtension` por tema (Gamer e Cozy), com nomes em camelCase derivados do caminho da variável (`color/bg/canvas` → `colorBgCanvas`). O CI roda o script e falha se `git diff --exit-code` acusar diferença (FR-009). Elevação: o gerador aceita o grupo quando ele existir; a versão 1.2.0 do arquivo não tem elevação.
 - **Rationale**: Sem dependência nova; o arquivo exportado é a fonte (ADR 0009). Teste unitário do gerador escrito antes (princípio II).
 - **Alternatives considered**: Style Dictionary (adiciona Node ao monorepo só para isso).
 

@@ -1,6 +1,6 @@
 # Contrato: endpoint `health`
 
-Endpoint Serverpod da feature `health` (`packages/games_app_server/lib/src/features/health/endpoints/health_endpoint.dart`). O cliente é gerado em `games_app_client`.
+Endpoint Serverpod da feature `health` (`packages/buffd_server/lib/src/features/health/endpoints/health_endpoint.dart`). O cliente é gerado em `buffd_client`.
 
 ## `health.check() → HealthCheckResult`
 

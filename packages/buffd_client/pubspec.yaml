@@ -1,0 +1,11 @@
+name: buffd_client
+description: Cliente gerado do servidor do Buffd.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dependencies:
+  serverpod_client: 4.1.2

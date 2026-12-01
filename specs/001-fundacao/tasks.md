@@ -17,7 +17,7 @@ description: "Task list for 001-fundacao"
 
 - **[P]**: Pode rodar em paralelo (arquivos diferentes, sem dependência pendente)
 - **[Story]**: História da spec (US1–US5)
-- Caminhos relativos à raiz do repositório; `app/` = `packages/games_app_flutter/`, `server/` = `packages/games_app_server/`
+- Caminhos relativos à raiz do repositório; `app/` = `packages/buffd_flutter/`, `server/` = `packages/buffd_server/`
 - Tarefas marcadas **(manual)** exigem acesso às contas do autor e são feitas fora do código, seguindo o checklist da própria tarefa
 
 ---
@@ -28,7 +28,7 @@ description: "Task list for 001-fundacao"
 
 - [X] T001 Criar o workspace na raiz em `pubspec.yaml` (pub workspaces com `packages/*`) e os scripts do Melos `analyze`, `format`, `test`, `test:golden`, `coverage` e `tokens`, com as versões de Dart e Flutter fixadas (plan.md, Technical Context) · #6
 - [X] T002 [P] Criar `analysis_options.yaml` na raiz com `very_good_analysis` e incluí-lo nos três pacotes · #6
-- [X] T003 Gerar `packages/games_app_server`, `packages/games_app_client` e `packages/games_app_flutter` com `serverpod create`, remover o código de exemplo e registrar os pacotes no workspace · #6
+- [X] T003 Gerar `packages/buffd_server`, `packages/buffd_client` e `packages/buffd_flutter` com `serverpod create`, remover o código de exemplo e registrar os pacotes no workspace · #6
 - [X] T004 Configurar `app/` para web, Android e iOS e criar o esqueleto de pastas do plan.md (`lib/app`, `lib/core/{design_system/{tokens,theme,icons,components,patterns},network,errors}`, `lib/features`, `lib/l10n`, `test/goldens`, `tool/`) · #6
 - [X] T005 [P] Configurar `server/config/development.yaml` e `server/config/test.yaml` com `redis.enabled: false` explícito e `server/docker-compose.yaml` só com o Postgres de teste, senha lida do `.env`; o desenvolvimento usa o Postgres embutido do Serverpod 4 (research.md R3, R16) · #6
 - [X] T006 [P] Atualizar `.gitignore` para ignorar `server/config/passwords.yaml`, arquivos `.env`, `build/`, `coverage/` e goldens de falha · #6
@@ -72,7 +72,7 @@ description: "Task list for 001-fundacao"
 
 ### Implementation for User Story 1
 
-- [X] T020 [US1] Criar `server/lib/src/features/health/models/health_check_result.spy.yaml` com os campos de data-model.md `HealthCheckResult.status`, `HealthCheckResult.serverVersion`, `HealthCheckResult.apiVersion` e `HealthCheckResult.checkedAt` e rodar `serverpod generate` para atualizar `packages/games_app_client` · #6
+- [X] T020 [US1] Criar `server/lib/src/features/health/models/health_check_result.spy.yaml` com os campos de data-model.md `HealthCheckResult.status`, `HealthCheckResult.serverVersion`, `HealthCheckResult.apiVersion` e `HealthCheckResult.checkedAt` e rodar `serverpod generate` para atualizar `packages/buffd_client` · #6
 - [X] T021 [US1] Implementar o domínio e os dados do servidor em `server/lib/src/features/health/domain/health_service.dart` e `server/lib/src/features/health/domain/database_probe.dart` (tipo da sonda) e `server/lib/src/features/health/data/session_database_probe.dart` (`SELECT 1`) até T015 passar · #6
 - [X] T022 [US1] Implementar `server/lib/src/features/health/endpoints/health_endpoint.dart` com `check()` até T016 passar, sem expor dados de infraestrutura (FR-037) · #6
 - [X] T023 [US1] Implementar o domínio do app em `app/lib/features/health/domain/` (entidade `ServerHealth` com os estados e transições de data-model.md `ServerHealth`, `HealthRepository`, caso de uso `CheckServerHealth` e `kApiVersion = 1`) até T017 passar · #6
