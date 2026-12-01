@@ -112,6 +112,8 @@ Componentes compostos na página Padrões, usados direto nas telas.
 ### TopBar
 
 - **Variantes:** Kind = Main (título grande, trocar tema, notificações e avatar) | Back (voltar, título e mais opções)
+- **Propriedades:** Título, Mostrar trocar tema, Mostrar notificações, Mostrar avatar (as três booleanas começam ligadas; telas sem conta, como a de status da 001, desligam notificações e avatar)
+- **Trocar tema:** mostra o ícone do tema ativo: lua no Gamer (escuro) e sol no Cozy (claro). No Figma, a visibilidade dos ícones usa as variáveis booleanas `theme/is-dark` e `theme/is-light` da coleção Tema; no código, vem do brilho do tema ativo.
 - **Tokens:** fundo `bg/canvas`, título `Heading/H2` em `text/primary`, ícones em `text/primary`.
 
 ### Toast
