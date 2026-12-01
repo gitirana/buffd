@@ -18,19 +18,52 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   intl: ^0.20.3
+  material_ui: ^1.12.0
   meta: ^1.19.0
   riverpod_annotation: ^4.0.8
   serverpod_flutter: 4.1.2
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   analyzer: ^14.7.0
   build_runner: ^2.17.1
+  dart_style: ^3.1.14
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
   path: ^1.9.1
+  pub_semver: ^2.2.1
   riverpod_generator: ^4.0.10
 
 flutter:
   generate: true
   uses-material-design: true
+  fonts:
+    - family: Chakra Petch
+      fonts:
+        - asset: assets/fonts/chakrapetch/ChakraPetch-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/chakrapetch/ChakraPetch-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/fredoka/Fredoka-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/fredoka/Fredoka-SemiBold.ttf
+          weight: 600
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/nunito/Nunito-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/nunito/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/nunito/Nunito-Bold.ttf
+          weight: 700

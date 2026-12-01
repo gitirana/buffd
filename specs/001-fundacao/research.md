@@ -55,6 +55,7 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 - **Decision**: As fontes Chakra Petch, Inter, Fredoka e Nunito (licença OFL) ficam como assets do app; ícones com o pacote `flutter_tabler_icons`.
 - **Rationale**: Fontes embarcadas deixam os goldens determinísticos e funcionam sem internet; `google_fonts` baixaria em tempo de execução. Os ícones seguem o ADR 0011.
+- **Ajuste na implementação**: só os pesos usados pelas variáveis `font/weight/*`, em TTF estático por peso, baixados do Google Fonts e com o `OFL.txt` de cada família ao lado (`assets/fonts/<família>/`). O `test/flutter_test_config.dart` carrega todas as famílias do `FontManifest.json`. O tema usa `material_ui` no lugar do `package:flutter/material.dart`, depreciado no Flutter 3.47, e a preferência fica num `SharedPreferences` injetado por `core/storage/shared_preferences_provider.dart`, que o `bootstrap.dart` (T012) sobrescreve com a instância carregada antes do `runApp`.
 
 ## R10. Golden tests e catálogo
 

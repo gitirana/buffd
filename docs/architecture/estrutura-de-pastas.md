@@ -56,6 +56,7 @@ lib/
 │   │   ├── components/
 │   │   └── patterns/
 │   ├── network/
+│   ├── storage/
 │   ├── offline_queue/
 │   └── errors/
 ├── l10n/

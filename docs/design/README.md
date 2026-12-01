@@ -76,12 +76,12 @@ Os estilos de texto têm a família e o peso ligados às variáveis `font/family
 
 | Figma | Flutter |
 | --- | --- |
-| Modo `Gamer` da coleção Tema | `AppTheme.escuroGamer` (uma instância de `AppTokens`) |
-| `color/bg/canvas` | `context.tokens.color.bgCanvas` |
-| `color/primary/on` | `context.tokens.color.primaryOn` |
-| `radius/md` | `context.tokens.radius.md` (varia por tema) |
-| `spacing/md` | `AppSpacing.md` (igual em todos os temas) |
-| Estilo `Heading/H1` | `context.tokens.text.headingH1` |
+| Modo `Gamer` da coleção Tema | `AppTokens.gamer` (uma instância de `AppTokens`) |
+| `color/bg/canvas` | `context.tokens.colorBgCanvas` |
+| `color/primary/on` | `context.tokens.colorPrimaryOn` |
+| `radius/md` | `context.tokens.radiusMd` (varia por tema) |
+| `spacing/md` | `AppSpacing.spacingMd` (igual em todos os temas) |
+| Estilo `Heading/H1` | `AppTypography.typographyHeadingH1(context.tokens)` |
 
 `AppTokens` é uma `ThemeExtension` gerada a partir de [tokens/temas.json](tokens/temas.json). Adicionar um tema é adicionar uma entrada no JSON: nenhum widget muda. As classes ficam em `packages/buffd_flutter/lib/core/design_system/tokens/`.
 
