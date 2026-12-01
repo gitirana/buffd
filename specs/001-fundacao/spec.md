@@ -13,6 +13,7 @@
 ### Session 2026-12-01
 
 - Q: A 001 deve publicar o servidor num ambiente de homologação a cada merge na `main`? → A: Sim. Homologação com servidor, banco e cache publicados a cada merge, com os requisitos de segurança de mercado aplicados (FR-029 a FR-038) e tudo dentro de planos gratuitos.
+- Q: Qual o tema inicial do app e onde a pessoa troca entre Gamer e Cozy? → A: O tema inicial segue o sistema (escuro → Gamer, claro → Cozy); a troca é feita pelo botão de tema no TopBar.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -51,6 +52,8 @@ A pessoa desenvolvedora usa tokens, componentes e padrões com os mesmos nomes d
 3. **Given** cada componente e padrão, **When** os golden tests rodam, **Then** existe um golden por variante e por tema e todos passam.
 4. **Given** o catálogo publicado, **When** alguém abre um componente, **Then** vê as variantes, alterna o tema e encontra o link para o frame do Figma.
 5. **Given** a tabela de vínculo Figma ↔ código, **When** um componente é entregue, **Then** a linha dele aponta para o widget e o golden test, com status "Implementado".
+6. **Given** o sistema em modo escuro e nenhuma escolha salva, **When** o app abre, **Then** ele usa o tema Gamer; com o sistema em modo claro, usa o Cozy.
+7. **Given** o app aberto, **When** a pessoa toca no botão de tema do TopBar, **Then** o tema alterna entre Gamer e Cozy e a escolha continua valendo depois de fechar e abrir o app.
 
 ---
 
@@ -138,7 +141,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 - **FR-008**: Os tokens de cor, tipografia, espaçamento, raio e elevação MUST ser gerados a partir do arquivo exportado das variáveis do Figma (`docs/design/tokens/temas.json`), com os mesmos nomes, para os temas Gamer e Cozy.
 - **FR-009**: O CI MUST falhar se os tokens gerados estiverem desatualizados em relação ao arquivo exportado.
-- **FR-010**: O app MUST permitir alternar entre os temas Gamer e Cozy.
+- **FR-010**: Na primeira abertura, o app MUST usar o tema que corresponde ao modo do sistema: escuro → Gamer, claro → Cozy. O TopBar MUST ter um botão de tema que alterna entre Gamer e Cozy; a escolha manual fica salva no aparelho e passa a valer no lugar do modo do sistema.
 - **FR-011**: O design system MUST entregar todos os componentes e padrões que existem no Figma (`docs/design/componentes.md`), com os mesmos nomes, variantes e propriedades:
   - Componentes: Icon, Button, TextField, StatusChip, GameBadge (XP, Streak, Coins), Avatar, Star e RatingStars, ProgressBar, GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, TopBar, Toast e Sheet.
   - Padrões: SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton, FilterChip, SelectionRow, Stepper, Tooltip, FavoriteToggle e AchievementBadge.
@@ -217,7 +220,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 | ProgressBar | Sim | 5 variantes |
 | GameCover e GameCard | Sim | GameCard usa GameCover |
 | NavItem, BottomNavigation, SideNavigation | Sim | Celular e web |
-| TopBar | Sim | 2 variantes |
+| TopBar | Ajuste pendente | 2 variantes (Main, Back); falta o botão de tema (ícones `sun`/`moon`) no Figma, etapa D0, antes da implementação do TopBar |
 | Toast | Sim | 4 variantes |
 | Sheet | Sim | 1 variante |
 | SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton | Sim | Padrões (página Padrões) |
@@ -253,7 +256,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 
 - As restrições técnicas da constitution (Flutter, Serverpod, Melos, Riverpod, go_router, Widgetbook) valem e serão detalhadas no plano.
 - O arquivo `docs/design/tokens/temas.json` é a exportação atual e aprovada das variáveis do Figma; a exportação automática direto do Figma fica para depois (roadmap).
-- Os componentes e padrões do Figma estão aprovados; a 001 não cria componente novo no Figma.
+- Os componentes e padrões do Figma estão aprovados; a 001 não cria componente novo no Figma. A única mudança de design é o botão de tema no TopBar, feita no Figma (D0) antes de o TopBar ser implementado.
 - iOS é suportado pela base de código e testado localmente; o build automático no CI é só da web e do Android, como diz a RNF16.
 - O monitoramento usa um plano gratuito, com envio desligado no ambiente local.
 - As plataformas de hospedagem do servidor, do banco, do cache e da web são escolhidas no plano, com ADR, entre as que têm plano gratuito com rede privada ou restrição de acesso, HTTPS e cofre de segredos. Limitações do plano gratuito (servidor que dorme, cotas mensais, banco com prazo de expiração) são aceitas na homologação e registradas no ADR.
