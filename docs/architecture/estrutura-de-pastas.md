@@ -51,11 +51,14 @@ lib/
 ├── core/
 │   ├── design_system/
 │   │   ├── tokens/
-│   │   └── components/
+│   │   ├── theme/
+│   │   ├── icons/
+│   │   ├── components/
+│   │   └── patterns/
 │   ├── network/
 │   ├── offline_queue/
-│   ├── l10n/
 │   └── errors/
+├── l10n/
 ├── features/
 │   ├── auth/
 │   ├── catalog/
@@ -137,9 +140,15 @@ test/
 │   ├── domain/
 │   ├── data/
 │   └── presentation/
+├── core/
+├── tool/
 └── goldens/
 integration_test/
 └── flows/
+tool/
+├── generate_tokens.dart
+└── check_conventions.dart
+widgetbook/
 ```
 
-Os testes espelham a pasta da feature testada.
+Os testes espelham a pasta da feature testada. `widgetbook/` é o app do catálogo de componentes, membro do workspace.
