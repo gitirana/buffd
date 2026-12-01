@@ -33,9 +33,35 @@ Todo componente usa só tokens semânticos e é testado nos dois temas: cada gol
 | Toast | Página Toast | `lib/core/design_system/components/app_toast.dart` (`AppToast`, `AppToast.show`) | `test/goldens/design_system/app_toast_test.dart` | Implementado |
 | Sheet | Página Sheet | `lib/core/design_system/components/app_sheet.dart` (`AppSheet`, `AppSheet.show`) | `test/goldens/design_system/app_sheet_test.dart` | Implementado |
 
+## Padrões
+
+Os padrões combinam componentes e seguem as mesmas regras: só tokens, golden nos dois temas e use case no catálogo, na pasta Padrões. Os widgets que colidem com nomes do Material levam o prefixo `App` (`AppFilterChip`, `AppStepper`, `AppTooltip`).
+
+| Padrão | Figma | Widget Flutter | Golden test | Status |
+| --- | --- | --- | --- | --- |
+| SectionHeader | Página Padrões | `lib/core/design_system/patterns/section_header.dart` (`SectionHeader`) | `test/goldens/design_system/section_header_test.dart` | Implementado |
+| AchievementBadge (Icon, Count, Total) | Página Padrões | `lib/core/design_system/patterns/achievement_badge.dart` (`AchievementBadge.icon`, `.count`, `.total`) | `test/goldens/design_system/achievement_badge_test.dart` | Implementado |
+| NowPlayingCard | Página Padrões | `lib/core/design_system/patterns/now_playing_card.dart` (`NowPlayingCard`) | `test/goldens/design_system/now_playing_card_test.dart` | Implementado |
+| ActivityItem | Página Padrões | `lib/core/design_system/patterns/activity_item.dart` (`ActivityItem`) | `test/goldens/design_system/activity_item_test.dart` | Implementado |
+| EmptyState | Página Padrões | `lib/core/design_system/patterns/empty_state.dart` (`EmptyState`) | `test/goldens/design_system/empty_state_test.dart` | Implementado |
+| Skeleton (Line, Block, Circle, Cover) | Página Padrões | `lib/core/design_system/patterns/skeleton.dart` (`Skeleton`, `SkeletonShape`) | `test/goldens/design_system/skeleton_test.dart` | Implementado |
+| FilterChip | Página Padrões | `lib/core/design_system/patterns/app_filter_chip.dart` (`AppFilterChip`) | `test/goldens/design_system/app_filter_chip_test.dart` | Implementado |
+| SelectionRow | Página Padrões | `lib/core/design_system/patterns/selection_row.dart` (`SelectionRow`) | `test/goldens/design_system/selection_row_test.dart` | Implementado |
+| Stepper | Página Padrões | `lib/core/design_system/patterns/app_stepper.dart` (`AppStepper`) | `test/goldens/design_system/app_stepper_test.dart` | Implementado |
+| Tooltip | Página Padrões | `lib/core/design_system/patterns/app_tooltip.dart` (`AppTooltip`, `AppTooltipView`) | `test/goldens/design_system/app_tooltip_test.dart` | Implementado |
+| FavoriteToggle | Página Padrões | `lib/core/design_system/patterns/favorite_toggle.dart` (`FavoriteToggle`) | `test/goldens/design_system/favorite_toggle_test.dart` | Implementado |
+
+## Acessibilidade
+
+`test/core/design_system/accessibility_test.dart` passa por todos os componentes e padrões e confere: rótulo em todo elemento tocável, área de toque de pelo menos 48 px, layout sem estouro com o texto em 200%, nenhuma animação com "reduzir animações" ligado e contraste AA (4,5:1) dos pares de tokens de texto nos dois temas. O contraste é calculado dos tokens, porque a verificação por pixels do Flutter confunde ícones e serrilhado com texto.
+
+Elementos menores que 48 px usam `TapTarget` (`lib/core/design_system/components/tap_target.dart`), que reserva a área de toque em volta do desenho sem mudar o tamanho visual. Não é um componente do Figma: é a regra de toque mínimo aplicada no código.
+
+Pendente no Figma: `text/secondary` sobre `primary/subtle` no Cozy dá 4,498:1, logo abaixo de AA. Aparece na descrição do SelectionRow selecionado; o teste desse par fica pulado até o ajuste do token.
+
 Status: Planejado → No Figma → Implementado → Vinculado.
 
-Os use cases ficam no catálogo em `packages/buffd_flutter/widgetbook/lib/components/`, com o link do componente no Figma (`designLink`); a página de fundamentos fica em `lib/foundations/`. Para abrir: `cd packages/buffd_flutter/widgetbook` e `flutter run -d chrome`. Depois de mudar um use case, rode `dart run build_runner build` na mesma pasta. Os goldens versionados são os de CI do alchemist (`goldens/ci/`, texto em blocos); os goldens com texto real de cada sistema (`goldens/windows/`, `macos/`, `linux/`) servem para conferência local e ficam fora do git.
+Os use cases ficam no catálogo em `packages/buffd_flutter/widgetbook/lib/components/` e `lib/patterns/`, com o link do componente no Figma (`designLink`); a página de fundamentos fica em `lib/foundations/`. Para abrir: `cd packages/buffd_flutter/widgetbook` e `flutter run -d chrome`. Depois de mudar um use case, rode `dart run build_runner build` na mesma pasta. Os goldens versionados são os de CI do alchemist (`goldens/ci/`, texto em blocos); os goldens com texto real de cada sistema (`goldens/windows/`, `macos/`, `linux/`) servem para conferência local e ficam fora do git.
 
 ## Modelo de descrição no Figma
 
