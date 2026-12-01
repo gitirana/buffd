@@ -61,6 +61,7 @@ Decisões técnicas da 001. As escolhas de stack já fixadas na constitution nã
 
 - **Decision**: `alchemist` (ADR 0007) com goldens de CI gerados no Ubuntu do GitHub Actions, um cenário por variante em cada tema. Widgetbook com `widgetbook_generator`: um use case por componente e variante, add-on de tema (Gamer e Cozy) e o link do frame do Figma na descrição de cada componente.
 - **Rationale**: O alchemist separa goldens de CI (texto em blocos, estáveis entre máquinas) de goldens locais, o que resolve o edge case de diferença entre sistemas.
+- **Ajuste na implementação**: o `widgetbook_generator` 3.24 exige `build ^4` e `analyzer <14`, então o workspace usa `build_runner ^2.16.1` (o 2.17.1 exige `build 5`) e o `analyzer` 13; o código gerado do Riverpod não muda. Como o `material_ui` tem um `ThemeData` próprio, o catálogo usa o `ThemeAddon<AppTokens>` genérico e monta o tema com `buildAppTheme` dentro de um `MaterialApp` do `material_ui`, no lugar do `MaterialThemeAddon`. As fontes do app vêm do `FontManifest.json` do pacote `buffd_flutter` e são registradas com o nome de família dos tokens. A página de fundamentos lê os mapas `colors`, `radii`, `AppSpacing.values` e `AppTypography.styles`, emitidos pelo gerador de tokens. A telemetria do gerador, que envia um hash do e-mail do git e a URL do repositório, fica desligada no `build.yaml` do catálogo.
 
 ## R11. Verificações customizadas de análise
 

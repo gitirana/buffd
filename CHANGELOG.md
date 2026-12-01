@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Catálogo do design system no Widgetbook (`packages/buffd_flutter/widgetbook/`): use cases de todos os componentes com o link do Figma, troca entre Gamer e Cozy, escala de texto e página de fundamentos (cores e tintas, tipografia, raios, espaçamento e ícones) gerada dos tokens
 - Componentes do design system no Flutter com golden tests nos temas Gamer e Cozy: TextField, StatusChip, GameBadge, Star e RatingStars, ProgressBar, GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, Toast e Sheet, além de Icon, Button, Avatar e TopBar
 - Spec 001 (fundação) com plano, pesquisa, modelo de dados, contratos, quickstart e 90 tarefas ligadas às issues; homologação gratuita com Render, Neon e GitHub Pages
 - Tela de status do servidor no Figma (4 estados, celular e web, Gamer e Cozy); TopBar com "Mostrar notificações", "Mostrar avatar" e ícone de tema por modo

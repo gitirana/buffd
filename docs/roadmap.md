@@ -90,12 +90,12 @@ Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), 
 | `specify init --here --force --integration claude --script ps`, constitution e seção "Design" no modelo | — | Feito (#2) |
 | Spec 001 fundação: spec, plano e tarefas | `specify init` | Feito (#5) |
 | Spec 001 fundação: monorepo, Serverpod, tokens e componentes no código | Spec 001 planejada | Pendente (#6–#11, #37–#40) |
-| Componentes do design system no Flutter (Icon e 14 componentes do Figma) com golden tests nos dois temas | Tokens no código | Feito (#8); use cases no Widgetbook ficam para o #9 |
+| Componentes do design system no Flutter (Icon e 14 componentes do Figma) com golden tests nos dois temas | Tokens no código | Feito (#8); use cases no Widgetbook no #9 |
 | Homologação gratuita (Render, Neon, GitHub Pages) com segurança de mercado | Spec 001 | Pendente (#39) |
 | Classes de tokens do Flutter geradas a partir de `design/tokens/temas.json` | Spec 001 | Pendente |
 | CI (análise, formatação, testes, cobertura) e deploy da web a cada merge | Spec 001 | Pendente |
 | Template de PR em `.github/` | Spec 001 | Pendente |
-| Storybook do design system (Widgetbook) publicado na web | Componentes no código | Pendente |
+| Storybook do design system (Widgetbook) publicado na web | Componentes no código | Catálogo feito (#9), com use cases de todos os componentes e página de fundamentos; publicação em `/catalogo/` fica para o #10 |
 
 ### 5. Desenvolvimento do MVP — pendente
 
