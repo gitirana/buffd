@@ -24,3 +24,20 @@ Future<void> pumpComponent(
   );
   await tester.pumpAndSettle();
 }
+
+Future<void> pumpComponentInPortuguese(
+  WidgetTester tester,
+  Widget child, {
+  AppTokens tokens = AppTokens.gamer,
+}) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: buildAppTheme(tokens),
+      home: Scaffold(body: Center(child: child)),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
