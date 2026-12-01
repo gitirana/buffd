@@ -7,20 +7,19 @@
 3. Crie a branch com o mesmo nome da pasta da spec: `NNN-nome`.
 4. Implemente seguindo `tasks.md`, com testes antes do código na camada de domínio.
 5. Abra um PR para a `main` usando o template. O CI precisa passar.
-6. Merge com squash; a mensagem final segue os commits convencionais.
+6. Merge com squash; a mensagem final segue o padrão de commits.
 
-## Commits convencionais
+## Padrão de commits
 
-| Tipo | Uso |
+`[nome-da-feature][id-da-tarefa]: descrição em inglês`
+
+| Caso | Exemplo |
 | --- | --- |
-| `feat` | Nova funcionalidade |
-| `fix` | Correção de bug |
-| `test` | Testes novos ou ajustados |
-| `refactor` | Mudança interna sem alterar comportamento |
-| `docs` | Documentação, specs e ADRs |
-| `chore` | Build, dependências, CI |
+| Tarefa com issue | `[biblioteca-diario][T012 #34]: add quick log sheet` |
+| Tarefa sem issue | `[biblioteca-diario][T012]: add quick log sheet` |
+| Fora de uma spec | `[setup][-]: add commit convention` |
 
-O escopo é o nome da feature: `feat(diary): registro rápido em 3 toques`.
+O nome da feature é o da pasta da spec sem o número. O ID da tarefa vem do `tasks.md`, seguido do número da issue no GitHub.
 
 ## Definição de pronto
 

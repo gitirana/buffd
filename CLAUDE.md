@@ -83,15 +83,21 @@ flutter run -d chrome
 2. `/speckit-clarify` para resolver ambiguidades
 3. Fluxo de design (D1–D5) e seção "Design" da spec preenchida
 4. `/speckit-plan` com as restrições técnicas da constitution
-5. `/speckit-tasks`
-6. `/speckit-analyze` para checar consistência entre spec, plano e tarefas
-7. `/speckit-implement`
-8. Documentação do projeto (seção abaixo)
+5. `/speckit-checklist` (opcional) para revisar a qualidade dos requisitos
+6. `/speckit-tasks`
+7. `/speckit-analyze` para checar consistência entre spec, plano e tarefas
+8. `/speckit-implement`, depois `/speckit-converge` até reportar convergência
+9. Documentação do projeto (seção abaixo)
+
+Roteiro completo, com entradas, saídas e gates de cada etapa: `docs/interno/speckit/README.md`.
 
 ## Convenções
 
 - Branch por feature: `NNN-nome-da-feature`, igual à pasta em `specs/`.
-- Commits convencionais: `feat(diary): ...`, `fix(gamification): ...`, `test(catalog): ...`.
+- Todo commit segue `[nome-da-feature][id-da-tarefa]: descrição em inglês`, inclusive a mensagem do squash:
+  - Nome da feature sem o número da spec; ID da tarefa do `tasks.md` seguido do número da issue: `[biblioteca-diario][T012 #34]: add quick log sheet`.
+  - Tarefa sem issue: `[biblioteca-diario][T012]: ...`.
+  - Fora de uma spec (setup, docs, ferramentas): `[setup][-]: ...`.
 - Toda mudança de arquitetura relevante gera um ADR novo em `docs/adr/`.
 
 ## Trabalhar a partir de uma issue
