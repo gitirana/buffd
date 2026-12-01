@@ -98,7 +98,7 @@ description: "Task list for 001-fundacao"
 - [ ] T030 [P] [US2] Escrever `app/test/core/design_system/theme/theme_preference_test.dart` com os valores de data-model.md `ThemePreference` (`system`, `gamer`, `cozy`), a resolução pelo brilho do sistema e a persistência da troca; devem falhar · #7
 - [ ] T031 [US2] Implementar `app/lib/core/design_system/theme/app_theme.dart` e `theme_preference.dart` (controller Riverpod com `shared_preferences`, valores e chave de data-model.md `ThemePreference`) até T030 passar e aplicar o tema em `app/lib/app/app.dart` (FR-010, research.md R13) · #7
 - [ ] T032 [P] [US2] Implementar `app/lib/core/design_system/icons/app_icons.dart` com os 27 ícones da Tabler de docs/design/componentes.md e o golden em `app/test/goldens/design_system/icon_test.dart` · #8
-- [ ] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy) e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10) · #9
+- [ ] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy), com a página de fundamentos gerada dos tokens de T029 (cores com as tintas, tipografia, raios e espaçamento), e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10, FR-039) · #9
 
 ### Componentes
 
@@ -160,7 +160,7 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
 - [ ] T064 [US3] Implementar `server/lib/src/core/rate_limit/` e aplicá-lo a todos os endpoints até T062 passar (FR-036) · #39
 - [ ] T065 [US3] Configurar o modo `staging` do servidor para que exceções não tratadas devolvam só o erro genérico do Serverpod, sem mensagem nem pilha, enviando o detalhe ao log, até T063 passar · #39
-- [ ] T066 [US3] Completar `.github/workflows/ci.yml` com os jobs `tokens` (gerador + `git diff --exit-code`), golden e `coverage` (lcov de `lib/**/domain/**` do app e do servidor ≥ 80%) (FR-009, FR-019, FR-020) · #10
+- [ ] T066 [US3] Completar `.github/workflows/ci.yml` com os jobs `tokens` (gerador + `git diff --exit-code`), golden e `coverage` (lcov de `lib/**/domain/**` do app e do servidor ≥ 80%), e adicionar ao `README.md` o badge de status do `ci.yml` na `main` (FR-009, FR-019, FR-020, FR-040) · #10
 - [ ] T067 [P] [US3] Criar `server/Dockerfile` (build AOT, porta `PORT`, `--mode staging --apply-migrations`) e `server/config/staging.yaml` com host, banco e usuário do Neon, `sslmode` obrigatório, `redis.enabled: false` e sem senhas (contracts/ci-deploy.md, FR-031, FR-032) · #39
 - [ ] T068 [US3] Criar `.github/workflows/deploy.yml` disparado pelo `ci.yml` verde na `main`: job `web` (app em `/` com `--base-href /buffd/`, `API_URL` e `SENTRY_DSN` de variáveis do repositório, Widgetbook em `/catalogo/`, publicação com `actions/deploy-pages` via OIDC) e job `android` (artefato `app-release.apk`, 30 dias), com permissões mínimas e actions fixadas por SHA (FR-021, FR-022, FR-035) · #10
 - [ ] T069 [P] [US3] Criar `.github/dependabot.yml` para `pub` (cada pacote) e `github-actions` (FR-034) · #39

@@ -14,6 +14,7 @@
 
 - Q: A 001 deve publicar o servidor num ambiente de homologação a cada merge na `main`? → A: Sim. Homologação com servidor e banco publicados a cada merge, com os requisitos de segurança de mercado aplicados (FR-029 a FR-038) e tudo dentro de planos gratuitos.
 - Q: Nenhuma hospedagem gratuita deixa o banco totalmente fora da internet; qual caminho seguir? → A: Servidor e banco em plataformas gerenciadas gratuitas (decidido no plano: Render + Neon). O banco aceita só conexões com TLS e credencial forte de um usuário sem privilégios de administração, com restrição por origem quando o plano permitir; sem cache na 001 (FR-032 ajustado).
+- Q: Os itens das issues antigas #9 e #10 (página de fundamentos no Widgetbook e badge de CI no README) entram na 001? → A: Sim (FR-039 e FR-040).
 - Q: Qual o tema inicial do app e onde a pessoa troca entre Gamer e Cozy? → A: O tema inicial segue o sistema (escuro → Gamer, claro → Cozy); a troca é feita pelo botão de tema no TopBar.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -55,6 +56,7 @@ A pessoa desenvolvedora usa tokens, componentes e padrões com os mesmos nomes d
 5. **Given** a tabela de vínculo Figma ↔ código, **When** um componente é entregue, **Then** a linha dele aponta para o widget e o golden test, com status "Implementado".
 6. **Given** o sistema em modo escuro e nenhuma escolha salva, **When** o app abre, **Then** ele usa o tema Gamer; com o sistema em modo claro, usa o Cozy.
 7. **Given** o app aberto, **When** a pessoa toca no botão de tema do TopBar, **Then** o tema alterna entre Gamer e Cozy e a escolha continua valendo depois de fechar e abrir o app.
+8. **Given** o catálogo publicado, **When** alguém abre a página de fundamentos, **Then** vê cores, tintas, tipografia, raios e espaçamento do tema ativo, com os mesmos nomes dos tokens.
 
 ---
 
@@ -148,6 +150,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
   - Padrões: SectionHeader, NowPlayingCard, ActivityItem, EmptyState, Skeleton, FilterChip, SelectionRow, Stepper, Tooltip, FavoriteToggle e AchievementBadge.
 - **FR-012**: Cada componente e padrão MUST ter golden test de cada variante nos dois temas.
 - **FR-013**: Cada componente e padrão MUST aparecer num catálogo navegável publicado, com as variantes, a troca de tema e o link para o frame do Figma.
+- **FR-039**: O catálogo MUST ter uma página de fundamentos com as cores (incluindo as tintas), a tipografia, os raios e o espaçamento de cada tema, gerada dos mesmos tokens do app, com a troca entre Gamer e Cozy.
 - **FR-014**: Componentes e padrões MUST usar só tokens; nenhum valor visual literal fora dos tokens.
 - **FR-015**: Componentes e padrões MUST respeitar contraste AA, semântica para leitores de tela, texto dinâmico e a opção de reduzir animações.
 - **FR-016**: `docs/design/code-connect.md` MUST ter a linha de cada componente e padrão entregue, com widget, golden test e status atualizados.
@@ -174,6 +177,7 @@ Todo texto visível ao usuário vem de arquivos de tradução em pt-BR, de modo 
 **Documentação (RNF17, RNF18)**
 
 - **FR-027**: O README MUST explicar como preparar o ambiente, rodar o app e o servidor, rodar os testes e acessar o catálogo e a versão web publicados.
+- **FR-040**: O README MUST exibir o badge de status do workflow de CI da `main`.
 - **FR-028**: Cada escolha técnica nova relevante feita no plano MUST gerar um ADR.
 
 **Homologação e segurança (RNF12, RNF16)**
