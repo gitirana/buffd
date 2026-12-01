@@ -42,9 +42,9 @@ description: "Task list for 001-fundacao"
 
 **⚠️ CRITICAL**: Nenhuma história começa antes desta fase
 
-- [ ] T008 Escrever os testes de `tool/check_conventions.dart` em `app/test/tool/check_conventions_test.dart`: import de arquivo interno de outra feature, texto literal visível em widget e valor visual literal fora de `lib/core/design_system/tokens` (research.md R11); devem falhar · #37
-- [ ] T009 Implementar `app/tool/check_conventions.dart` até T008 passar e incluí-lo no script `analyze` do Melos (FR-004, FR-014, FR-018) · #37
-- [ ] T010 [P] Configurar i18n com `app/l10n.yaml`, `app/lib/l10n/app_pt.arb` e `flutter_localizations`, com `pt_BR` como único locale (research.md R12, FR-017) · #37
+- [X] T008 Escrever os testes de `tool/check_conventions.dart` em `app/test/tool/check_conventions_test.dart`: import de arquivo interno de outra feature, texto literal visível em widget e valor visual literal fora de `lib/core/design_system/tokens` (research.md R11); devem falhar · #37
+- [X] T009 Implementar `app/tool/check_conventions.dart` até T008 passar e incluí-lo no script `analyze` do Melos (FR-004, FR-014, FR-018) · #37
+- [X] T010 [P] Configurar i18n com `app/l10n.yaml`, `app/lib/l10n/app_pt.arb` e `flutter_localizations`, com `pt_BR` como único locale (research.md R12, FR-017) · #37
 - [ ] T011 [P] Adicionar as fontes Chakra Petch, Inter, Fredoka e Nunito em `app/assets/fonts/` com as licenças OFL, registrá-las em `app/pubspec.yaml` e carregá-las nos testes em `app/test/flutter_test_config.dart` (research.md R9) · #7
 - [ ] T012 Criar `app/lib/main.dart`, `app/lib/app/bootstrap.dart`, `app/lib/app/app.dart` e `app/lib/app/router.dart` com `ProviderScope`, `go_router`, localizações e rota inicial · #6
 - [X] T013 [P] Criar `app/lib/core/network/api_client_provider.dart` com o cliente do Serverpod usando `API_URL` de `--dart-define` (padrão `http://localhost:8080/`) · #6
