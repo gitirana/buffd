@@ -1,0 +1,7 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Buffd",
+  "@appTitle": {
+    "description": "Nome do app no título da janela e no seletor de apps"
+  }
+}
