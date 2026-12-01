@@ -10,20 +10,20 @@ Status: **No Figma** (criado) · **Implementado** (widget no código) · **Vincu
 | --- | --- | --- |
 | Icon | 27 ícones | Implementado |
 | Button | 18 | Implementado |
-| TextField | 8 | No Figma |
-| StatusChip | 6 | No Figma |
-| GameBadge | 3 | No Figma |
+| TextField | 8 | Implementado |
+| StatusChip | 6 | Implementado |
+| GameBadge | 3 | Implementado |
 | Avatar | 6 | Implementado |
-| Star e RatingStars | 3 + 1 | No Figma |
-| ProgressBar | 5 | No Figma |
-| GameCover | 3 | No Figma |
-| GameCard | 2 | No Figma |
-| NavItem | 4 | No Figma |
-| BottomNavigation | 1 | No Figma |
-| SideNavigation | 1 | No Figma |
+| Star e RatingStars | 3 + 1 | Implementado |
+| ProgressBar | 5 | Implementado |
+| GameCover | 3 | Implementado |
+| GameCard | 2 | Implementado |
+| NavItem | 4 | Implementado |
+| BottomNavigation | 1 | Implementado |
+| SideNavigation | 1 | Implementado |
 | TopBar | 2 | Implementado |
-| Toast | 4 | No Figma |
-| Sheet | 1 | No Figma |
+| Toast | 4 | Implementado |
+| Sheet | 1 | Implementado |
 | Logo | 6 | No Figma |
 | App Icon | 2 | No Figma |
 
