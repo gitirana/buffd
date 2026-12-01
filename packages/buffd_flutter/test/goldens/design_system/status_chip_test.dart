@@ -3,7 +3,7 @@ import 'package:buffd_flutter/core/design_system/components/status_chip.dart';
 
 import '../themed_golden.dart';
 
-const _labels = {
+const Map<GameStatus, String> _labels = {
   GameStatus.wantToPlay: 'Quero jogar',
   GameStatus.playing: 'Jogando',
   GameStatus.beaten: 'Zerado',

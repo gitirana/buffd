@@ -35,7 +35,6 @@ class GameCover extends StatelessWidget {
           borderRadius: radius,
           border: Border.all(
             color: tokens.colorBorderDefault,
-            width: AppSizes.borderDefault,
           ),
         ),
         decoration: BoxDecoration(

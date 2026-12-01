@@ -84,7 +84,6 @@ class AppToast extends StatelessWidget {
               ? null
               : Border.all(
                   color: tokens.colorBorderDefault,
-                  width: AppSizes.borderDefault,
                 ),
         ),
         child: Row(

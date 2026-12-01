@@ -118,7 +118,6 @@ class AppBottomNavigation extends StatelessWidget {
         border: Border(
           top: BorderSide(
             color: tokens.colorBorderDefault,
-            width: AppSizes.borderDefault,
           ),
         ),
       ),
@@ -172,7 +171,6 @@ class AppSideNavigation extends StatelessWidget {
         border: Border(
           right: BorderSide(
             color: tokens.colorBorderDefault,
-            width: AppSizes.borderDefault,
           ),
         ),
       ),

@@ -50,13 +50,13 @@ void main() {
       children: [
         GoldenTestScenario(
           name: 'side navigation',
-          child: SizedBox(
+          child: const SizedBox(
             height: _sideHeight,
             child: AppSideNavigation(
               destinations: _destinations,
               currentIndex: 0,
-              header: const Icon(AppIcons.gamepad),
-              footer: const NavItem(
+              header: Icon(AppIcons.gamepad),
+              footer: NavItem(
                 icon: AppIcons.settings,
                 label: 'Configurações',
                 layout: NavItemLayout.inline,

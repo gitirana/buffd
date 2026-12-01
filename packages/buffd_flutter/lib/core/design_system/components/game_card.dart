@@ -20,7 +20,10 @@ class GameCard extends StatelessWidget {
     super.key,
   });
 
-  static const _platformStatuses = {GameStatus.beaten, GameStatus.completed};
+  static const Set<GameStatus> _platformStatuses = {
+    GameStatus.beaten,
+    GameStatus.completed,
+  };
 
   final String title;
   final String meta;
