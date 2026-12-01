@@ -17,7 +17,7 @@ description: "Task list for 001-fundacao"
 
 - **[P]**: Pode rodar em paralelo (arquivos diferentes, sem dependência pendente)
 - **[Story]**: História da spec (US1–US5)
-- Caminhos relativos à raiz do repositório; `app/` = `packages/games_app_flutter/`, `server/` = `packages/games_app_server/`
+- Caminhos relativos à raiz do repositório; `app/` = `packages/buffd_flutter/`, `server/` = `packages/buffd_server/`
 - Tarefas marcadas **(manual)** exigem acesso às contas do autor e são feitas fora do código, seguindo o checklist da própria tarefa
 
 ---
@@ -26,13 +26,13 @@ description: "Task list for 001-fundacao"
 
 **Purpose**: Criar o monorepo e os pacotes
 
-- [ ] T001 Criar o workspace na raiz em `pubspec.yaml` (pub workspaces com `packages/*`) e os scripts do Melos `analyze`, `format`, `test`, `test:golden`, `coverage` e `tokens`, com as versões de Dart e Flutter fixadas (plan.md, Technical Context) · #6
-- [ ] T002 [P] Criar `analysis_options.yaml` na raiz com `very_good_analysis` e incluí-lo nos três pacotes · #6
-- [ ] T003 Gerar `packages/games_app_server`, `packages/games_app_client` e `packages/games_app_flutter` com `serverpod create`, remover o código de exemplo e registrar os pacotes no workspace · #6
-- [ ] T004 Configurar `app/` para web, Android e iOS e criar o esqueleto de pastas do plan.md (`lib/app`, `lib/core/{design_system/{tokens,theme,icons,components,patterns},network,errors}`, `lib/features`, `lib/l10n`, `test/goldens`, `tool/`) · #6
-- [ ] T005 [P] Configurar `server/config/development.yaml` e `server/config/test.yaml` com `redis.enabled: false` explícito e `server/docker-compose.yaml` só com Postgres de desenvolvimento e de teste (research.md R3, R16) · #6
-- [ ] T006 [P] Atualizar `.gitignore` para ignorar `server/config/passwords.yaml`, arquivos `.env`, `build/`, `coverage/` e goldens de falha · #6
-- [ ] T007 [P] Atualizar `docs/architecture/estrutura-de-pastas.md` com `lib/l10n`, `core/design_system/{theme,icons,patterns}` e `app/widgetbook/` (plan.md, Structure Decision) · #6
+- [X] T001 Criar o workspace na raiz em `pubspec.yaml` (pub workspaces com `packages/*`) e os scripts do Melos `analyze`, `format`, `test`, `test:golden`, `coverage` e `tokens`, com as versões de Dart e Flutter fixadas (plan.md, Technical Context) · #6
+- [X] T002 [P] Criar `analysis_options.yaml` na raiz com `very_good_analysis` e incluí-lo nos três pacotes · #6
+- [X] T003 Gerar `packages/buffd_server`, `packages/buffd_client` e `packages/buffd_flutter` com `serverpod create`, remover o código de exemplo e registrar os pacotes no workspace · #6
+- [X] T004 Configurar `app/` para web, Android e iOS e criar o esqueleto de pastas do plan.md (`lib/app`, `lib/core/{design_system/{tokens,theme,icons,components,patterns},network,errors}`, `lib/features`, `lib/l10n`, `test/goldens`, `tool/`) · #6
+- [X] T005 [P] Configurar `server/config/development.yaml` e `server/config/test.yaml` com `redis.enabled: false` explícito e `server/docker-compose.yaml` só com o Postgres de teste, senha lida do `.env`; o desenvolvimento usa o Postgres embutido do Serverpod 4 (research.md R3, R16) · #6
+- [X] T006 [P] Atualizar `.gitignore` para ignorar `server/config/passwords.yaml`, arquivos `.env`, `build/`, `coverage/` e goldens de falha · #6
+- [X] T007 [P] Atualizar `docs/architecture/estrutura-de-pastas.md` com `lib/l10n`, `core/design_system/{theme,icons,patterns}` e `app/widgetbook/` (plan.md, Structure Decision) · #6
 
 ---
 
@@ -47,7 +47,7 @@ description: "Task list for 001-fundacao"
 - [ ] T010 [P] Configurar i18n com `app/l10n.yaml`, `app/lib/l10n/app_pt.arb` e `flutter_localizations`, com `pt_BR` como único locale (research.md R12, FR-017) · #37
 - [ ] T011 [P] Adicionar as fontes Chakra Petch, Inter, Fredoka e Nunito em `app/assets/fonts/` com as licenças OFL, registrá-las em `app/pubspec.yaml` e carregá-las nos testes em `app/test/flutter_test_config.dart` (research.md R9) · #7
 - [ ] T012 Criar `app/lib/main.dart`, `app/lib/app/bootstrap.dart`, `app/lib/app/app.dart` e `app/lib/app/router.dart` com `ProviderScope`, `go_router`, localizações e rota inicial · #6
-- [ ] T013 [P] Criar `app/lib/core/network/api_client_provider.dart` com o cliente do Serverpod usando `API_URL` de `--dart-define` (padrão `http://localhost:8080/`) · #6
+- [X] T013 [P] Criar `app/lib/core/network/api_client_provider.dart` com o cliente do Serverpod usando `API_URL` de `--dart-define` (padrão `http://localhost:8080/`) · #6
 - [ ] T014 Criar `.github/workflows/ci.yml` com os jobs `analyze`, `format`, `test-app` e `test-server` (container `postgres`), `permissions: contents: read`, actions fixadas por SHA e sem segredos (contracts/ci-deploy.md) · #10
 
 **Checkpoint**: Base pronta; as histórias podem começar
@@ -64,19 +64,19 @@ description: "Task list for 001-fundacao"
 
 > Escrever antes e garantir que falham
 
-- [ ] T015 [P] [US1] Teste unitário do domínio do servidor em `server/test/unit/features/health/health_service_test.dart`: `ok` com banco respondendo e `degraded` com banco falhando (data-model.md `HealthStatus.status`) · #6
-- [ ] T016 [P] [US1] Teste de integração com Postgres real em `server/test/integration/features/health/health_endpoint_test.dart` cobrindo os cenários de contracts/health-endpoint.md (data-model.md `HealthStatus.serverVersion`, `HealthStatus.apiVersion`, `HealthStatus.checkedAt`) · #6
-- [ ] T017 [P] [US1] Teste unitário do domínio do app em `app/test/features/health/domain/check_server_health_test.dart`: transições e regras de data-model.md `ServerHealth` (`checking`, `available`, `unavailable`, `incompatible`), incluindo tempo limite de 30 s e comparação de `HealthStatus.apiVersion` · #6
-- [ ] T018 [P] [US1] Teste da camada de dados em `app/test/features/health/data/health_repository_impl_test.dart`: tempo limite, erro de rede, HTTP 5xx e HTTP 429 viram `ServerHealth.unavailable` · #6
+- [X] T015 [P] [US1] Teste unitário do domínio do servidor em `server/test/unit/features/health/health_service_test.dart`: `ok` com banco respondendo e `degraded` com banco falhando (data-model.md `HealthCheckResult.status`) · #6
+- [X] T016 [P] [US1] Teste de integração com Postgres real em `server/test/integration/features/health/health_endpoint_test.dart` cobrindo os cenários de contracts/health-endpoint.md (data-model.md `HealthCheckResult.serverVersion`, `HealthCheckResult.apiVersion`, `HealthCheckResult.checkedAt`) · #6
+- [X] T017 [P] [US1] Teste unitário do domínio do app em `app/test/features/health/domain/check_server_health_test.dart`: transições e regras de data-model.md `ServerHealth` (`checking`, `available`, `unavailable`, `incompatible`), incluindo tempo limite de 30 s e comparação de `HealthCheckResult.apiVersion` · #6
+- [X] T018 [P] [US1] Teste da camada de dados em `app/test/features/health/data/health_repository_impl_test.dart`: tempo limite, erro de rede, HTTP 5xx e HTTP 429 viram `ServerHealth.unavailable` · #6
 - [ ] T019 [US1] Teste de widget em `app/test/features/health/presentation/health_screen_test.dart`: cada valor de data-model.md `ServerHealth` mostra o conteúdo dos frames da seção Design da spec, e "Tentar de novo" e "Recarregar" voltam a `checking` (depois de T034, T045, T051 e T052) · #6
 
 ### Implementation for User Story 1
 
-- [ ] T020 [US1] Criar `server/lib/src/features/health/models/health_status.spy.yaml` com os campos de data-model.md `HealthStatus.status`, `HealthStatus.serverVersion`, `HealthStatus.apiVersion` e `HealthStatus.checkedAt` e rodar `serverpod generate` para atualizar `packages/games_app_client` · #6
-- [ ] T021 [US1] Implementar o domínio e os dados do servidor em `server/lib/src/features/health/domain/health_service.dart` e `server/lib/src/features/health/data/database_probe.dart` (`SELECT 1`) até T015 passar · #6
-- [ ] T022 [US1] Implementar `server/lib/src/features/health/endpoints/health_endpoint.dart` com `check()` até T016 passar, sem expor dados de infraestrutura (FR-037) · #6
-- [ ] T023 [US1] Implementar o domínio do app em `app/lib/features/health/domain/` (entidade `ServerHealth` com os estados e transições de data-model.md `ServerHealth`, `HealthRepository`, caso de uso `CheckServerHealth` e `kApiVersion = 1`) até T017 passar · #6
-- [ ] T024 [US1] Implementar `app/lib/features/health/data/health_repository_impl.dart` com o cliente gerado e o tempo limite até T018 passar · #6
+- [X] T020 [US1] Criar `server/lib/src/features/health/models/health_check_result.spy.yaml` com os campos de data-model.md `HealthCheckResult.status`, `HealthCheckResult.serverVersion`, `HealthCheckResult.apiVersion` e `HealthCheckResult.checkedAt` e rodar `serverpod generate` para atualizar `packages/buffd_client` · #6
+- [X] T021 [US1] Implementar o domínio e os dados do servidor em `server/lib/src/features/health/domain/health_service.dart` e `server/lib/src/features/health/domain/database_probe.dart` (tipo da sonda) e `server/lib/src/features/health/data/session_database_probe.dart` (`SELECT 1`) até T015 passar · #6
+- [X] T022 [US1] Implementar `server/lib/src/features/health/endpoints/health_endpoint.dart` com `check()` até T016 passar, sem expor dados de infraestrutura (FR-037) · #6
+- [X] T023 [US1] Implementar o domínio do app em `app/lib/features/health/domain/` (entidade `ServerHealth` com os estados e transições de data-model.md `ServerHealth`, `HealthRepository`, caso de uso `CheckServerHealth` e `kApiVersion = 1`) até T017 passar · #6
+- [X] T024 [US1] Implementar `app/lib/features/health/data/health_repository_impl.dart` com o cliente gerado e o tempo limite até T018 passar · #6
 - [ ] T025 [US1] Implementar `app/lib/features/health/presentation/` (provider e `HealthScreen`) conforme os frames `001/Fundacao/Status/*` da seção Design da spec: TopBar Main sem notificações e avatar, com "Trocar tema" ligado ao controller de T031; Skeleton em `checking`; EmptyState com ícones `check`, `x` e `link` nos demais estados; textos do `app_pt.arb`. Depende de T031, T032, T034, T045, T051 e T052; até T019 passar · #6
 - [ ] T026 [US1] Criar `app/lib/features/health/health.dart` exportando só a rota e o provider públicos e registrar a rota em `app/lib/app/router.dart` · #6
 

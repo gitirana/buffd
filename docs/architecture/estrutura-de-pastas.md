@@ -22,9 +22,9 @@ buffd/
 │   ├── requisitos-mvp.md
 │   └── roadmap.md
 ├── packages/
-│   ├── games_app_server/
-│   ├── games_app_client/
-│   └── games_app_flutter/
+│   ├── buffd_server/
+│   ├── buffd_client/
+│   └── buffd_flutter/
 ├── specs/
 │   ├── README.md
 │   └── 001-fundacao/
@@ -40,7 +40,7 @@ buffd/
 └── pubspec.yaml
 ```
 
-## App Flutter (`packages/games_app_flutter`)
+## App Flutter (`packages/buffd_flutter`)
 
 ```
 lib/
@@ -51,11 +51,14 @@ lib/
 ├── core/
 │   ├── design_system/
 │   │   ├── tokens/
-│   │   └── components/
+│   │   ├── theme/
+│   │   ├── icons/
+│   │   ├── components/
+│   │   └── patterns/
 │   ├── network/
 │   ├── offline_queue/
-│   ├── l10n/
 │   └── errors/
+├── l10n/
 ├── features/
 │   ├── auth/
 │   ├── catalog/
@@ -94,7 +97,7 @@ features/diary/
 
 `diary.dart` é o único arquivo que outras features podem importar. Ele exporta entidades, providers públicos e rotas.
 
-## Servidor Serverpod (`packages/games_app_server`)
+## Servidor Serverpod (`packages/buffd_server`)
 
 ```
 lib/
@@ -127,7 +130,7 @@ test/
 └── integration/features/<feature>/
 ```
 
-Os modelos `.spy.yaml` de cada feature geram as classes compartilhadas e o cliente em `games_app_client`.
+Os modelos `.spy.yaml` de cada feature geram as classes compartilhadas e o cliente em `buffd_client`.
 
 ## Testes do app
 
@@ -137,9 +140,15 @@ test/
 │   ├── domain/
 │   ├── data/
 │   └── presentation/
+├── core/
+├── tool/
 └── goldens/
 integration_test/
 └── flows/
+tool/
+├── generate_tokens.dart
+└── check_conventions.dart
+widgetbook/
 ```
 
-Os testes espelham a pasta da feature testada.
+Os testes espelham a pasta da feature testada. `widgetbook/` é o app do catálogo de componentes, membro do workspace.

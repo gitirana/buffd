@@ -2,7 +2,7 @@
 
 A 001 não cria tabelas de negócio. As entidades abaixo são modelos trocados entre app e servidor, estado local do app e artefatos gerados.
 
-## HealthStatus (modelo do Serverpod, `features/health/models/health_status.spy.yaml`)
+## HealthCheckResult (modelo do Serverpod, `features/health/models/health_check_result.spy.yaml`)
 
 Resposta do endpoint de health check. Gera a classe compartilhada no cliente.
 

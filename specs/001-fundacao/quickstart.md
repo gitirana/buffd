@@ -11,13 +11,15 @@ Roteiro para provar que a 001 funciona ponta a ponta. Detalhes dos contratos em 
 
 ```bash
 melos bootstrap
-cd packages/games_app_server && docker compose up -d && dart bin/main.dart --apply-migrations
-cd packages/games_app_flutter && flutter run -d chrome
+cd packages/buffd_server && dart bin/main.dart --apply-migrations
+cd packages/buffd_flutter && flutter run -d chrome
 ```
 
 Esperado: a tela de status mostra "Verificando o servidor…" e depois "Servidor disponível" com a versão, como nos frames da spec. Parar o servidor e tocar em "Tentar de novo": "Servidor indisponível".
 
 ## 2. Qualidade local
+
+Os testes de integração usam o Postgres em container: copiar `packages/buffd_server/.env.example` para `.env` com a senha de `test.database` do `config/passwords.yaml` e rodar `docker compose up -d` na pasta do servidor.
 
 ```bash
 melos run analyze
@@ -32,7 +34,7 @@ Esperado: tudo verde e cobertura do domínio ≥ 80%. Para provar as verificaç�
 ## 3. Tokens (US2, FR-008/009)
 
 ```bash
-cd packages/games_app_flutter && dart run tool/generate_tokens.dart && git diff --exit-code
+cd packages/buffd_flutter && dart run tool/generate_tokens.dart && git diff --exit-code
 ```
 
 Esperado: nenhuma diferença. Mudar uma cor em `docs/design/tokens/temas.json` e rodar de novo: o arquivo gerado muda e o job `tokens` do CI falharia sem o commit dele.
@@ -45,7 +47,7 @@ Esperado: nenhuma diferença. Mudar uma cor em `docs/design/tokens/temas.json` e
 ## 5. Catálogo (US2, SC-003, SC-008)
 
 ```bash
-cd packages/games_app_flutter/widgetbook && flutter run -d chrome
+cd packages/buffd_flutter/widgetbook && flutter run -d chrome
 ```
 
 Esperado: todos os componentes e padrões do FR-011, cada variante com o add-on de tema e o link do Figma.

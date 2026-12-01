@@ -1,6 +1,6 @@
 # Contrato: `docs/design/tokens/temas.json` → tokens do Flutter
 
-Entrada do gerador `packages/games_app_flutter/tool/generate_tokens.dart`.
+Entrada do gerador `packages/buffd_flutter/tool/generate_tokens.dart`.
 
 ## Entrada
 

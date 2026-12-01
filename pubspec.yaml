@@ -1,0 +1,41 @@
+name: buffd_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/buffd_client
+  - packages/buffd_server
+  - packages/buffd_flutter
+
+dev_dependencies:
+  melos: ^8.10.1
+  very_good_analysis: ^10.0.0
+
+melos:
+  scripts:
+    analyze:
+      description: Static analysis with fatal infos in every package
+      run: melos exec -- flutter analyze --fatal-infos
+    format:
+      description: Fails when any file is not formatted
+      run: melos exec --ignore=buffd_client -- dart format --output=none --set-exit-if-changed .
+    test:
+      description: Unit, widget and integration tests of every package
+      run: melos run test:server && melos run test:app
+    test:server:
+      description: Server unit and integration tests
+      run: melos exec --scope=buffd_server -- dart test
+    test:app:
+      description: App unit and widget tests, without goldens
+      run: melos exec --scope=buffd_flutter --dir-exists=test -- flutter test --exclude-tags golden
+    test:golden:
+      description: Golden tests of the design system
+      run: melos exec --scope=buffd_flutter -- flutter test --tags golden
+    coverage:
+      description: Coverage of the app and server tests
+      run: melos exec --scope=buffd_flutter -- flutter test --coverage && melos exec --scope=buffd_server -- dart test --coverage=coverage
+    tokens:
+      description: Generates the Flutter tokens from docs/design/tokens/temas.json
+      run: melos exec --scope=buffd_flutter -- dart run tool/generate_tokens.dart

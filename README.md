@@ -79,17 +79,17 @@ melos bootstrap
 ```
 
 ```bash
-cd packages/games_app_server
+cd packages/buffd_server
 docker compose up -d
 dart bin/main.dart --apply-migrations
 ```
 
 ```bash
-cd packages/games_app_flutter
+cd packages/buffd_flutter
 flutter run -d chrome
 ```
 
-Variáveis de ambiente necessárias estão em `packages/games_app_server/config/passwords.example.yaml`.
+Variáveis de ambiente necessárias estão em `packages/buffd_server/config/passwords.example.yaml`.
 
 ## Testes
 

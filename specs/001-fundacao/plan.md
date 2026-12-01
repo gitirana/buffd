@@ -12,7 +12,7 @@ Criar o monorepo do Buffd (app Flutter, servidor Serverpod e cliente gerado) com
 
 **Language/Version**: Dart 3 e Flutter stable (versão fixada no `pubspec.yaml` da raiz e no CI); Serverpod na última versão estável no início da implementação, fixada.
 
-**Primary Dependencies**: app: `flutter_riverpod` + `riverpod_annotation`/`riverpod_generator`, `go_router`, `shared_preferences`, `sentry_flutter`, `flutter_tabler_icons`, `flutter_localizations`/`intl`, `games_app_client`; servidor: `serverpod`, `sentry`; desenvolvimento: `melos`, `very_good_analysis`, `mocktail`, `alchemist`, `serverpod_test`, `widgetbook` + `widgetbook_annotation` + `widgetbook_generator`, `build_runner`.
+**Primary Dependencies**: app: `flutter_riverpod` + `riverpod_annotation`/`riverpod_generator`, `go_router`, `shared_preferences`, `sentry_flutter`, `flutter_tabler_icons`, `flutter_localizations`/`intl`, `buffd_client`; servidor: `serverpod`, `sentry`; desenvolvimento: `melos`, `very_good_analysis`, `mocktail`, `alchemist`, `serverpod_test`, `widgetbook` + `widgetbook_annotation` + `widgetbook_generator`, `build_runner`.
 
 **Storage**: PostgreSQL (Docker local, Neon na homologação); sem tabelas de negócio na 001. `shared_preferences` para a preferência de tema. Redis desligado (R3).
 
@@ -89,9 +89,9 @@ analysis_options.yaml                 very_good_analysis
 ├── workflows/deploy.yml
 └── dependabot.yml
 packages/
-├── games_app_server/
+├── buffd_server/
 │   ├── Dockerfile
-│   ├── docker-compose.yaml           postgres local e de teste
+│   ├── docker-compose.yaml           postgres de teste (desenvolvimento usa o embutido)
 │   ├── config/{development,test,staging}.yaml   redis.enabled: false
 │   ├── lib/server.dart
 │   ├── lib/src/core/
@@ -102,10 +102,10 @@ packages/
 │   │   ├── endpoints/health_endpoint.dart
 │   │   ├── domain/
 │   │   ├── data/
-│   │   └── models/health_status.spy.yaml
+│   │   └── models/health_check_result.spy.yaml
 │   └── test/{unit,integration}/features/health/
-├── games_app_client/                 gerado
-└── games_app_flutter/
+├── buffd_client/                     gerado
+└── buffd_flutter/
     ├── assets/fonts/                 Chakra Petch, Inter, Fredoka, Nunito
     ├── tool/generate_tokens.dart
     ├── tool/check_conventions.dart
@@ -139,7 +139,7 @@ docs/adr/
 └── 0015-tokens-e-verificacoes.md     gerador de tokens e check_conventions
 ```
 
-**Structure Decision**: Segue `docs/architecture/estrutura-de-pastas.md`, com dois ajustes que entram no mesmo PR da estrutura: i18n em `lib/l10n` (como no `CLAUDE.md`), e `patterns/`, `theme/` e `icons/` dentro de `core/design_system`. O catálogo é um app Flutter separado em `packages/games_app_flutter/widgetbook/`, membro do workspace.
+**Structure Decision**: Segue `docs/architecture/estrutura-de-pastas.md`, com dois ajustes que entram no mesmo PR da estrutura: i18n em `lib/l10n` (como no `CLAUDE.md`), e `patterns/`, `theme/` e `icons/` dentro de `core/design_system`. O catálogo é um app Flutter separado em `packages/buffd_flutter/widgetbook/`, membro do workspace.
 
 ## Ordem de implementação
 
