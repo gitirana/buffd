@@ -11,9 +11,9 @@
 
 ![CI](https://img.shields.io/badge/CI-pending-lightgrey) ![Flutter](https://img.shields.io/badge/Flutter-web%20%7C%20iOS%20%7C%20Android-02569B) ![Serverpod](https://img.shields.io/badge/backend-Serverpod-1F8FFF) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-![Demonstração: buscar jogo, registrar e ganhar XP](docs/assets/demo.gif)
+![Tela de Início no celular nos estados padrão, vazio, carregando e XP ganho](docs/assets/fase1-inicio-mobile.png)
 
-**[Demo web](#)** · **[APK Android](#)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
+**Demo web e APK Android:** em breve · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
 
 ---
 
@@ -117,9 +117,9 @@ O contexto que os agentes recebem está em [CLAUDE.md](CLAUDE.md). O planejament
 
 ## Do Figma ao código
 
-![Protótipo no Figma lado a lado com o app rodando](docs/assets/figma-to-code.gif)
+![Página de cores do catálogo do design system, gerada dos tokens do Figma](docs/assets/catalogo-cores-gamer.png)
 
-Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nomes. Cada componente do design system tem um widget correspondente e um golden test ([design system](docs/design/README.md), [vínculo Figma ↔ código](docs/design/code-connect.md)).
+Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nomes. O catálogo no Widgetbook mostra cada componente nos temas Gamer e Cozy, com o link para o Figma; o GIF do protótipo lado a lado com o app entra depois do M1. Cada componente do design system tem um widget correspondente e um golden test ([design system](docs/design/README.md), [vínculo Figma ↔ código](docs/design/code-connect.md)).
 
 ## Decisões de arquitetura
 

@@ -41,3 +41,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Requisitos do MVP, constitution do Spec Kit e roteiro de specs
 - ADRs 0001 a 0008
 - Diagramas C4, modelo de dados e estrutura de pastas por feature
+
+### Alterado
+
+- Modelo de PR movido para `.github/pull_request_template.md`, onde o GitHub o aplica; README sem links quebrados, com as telas de Início e a página de cores do catálogo no lugar dos GIFs que entram depois do M1
