@@ -43,7 +43,7 @@ Implemente o mínimo que atende aos critérios de aceite. Nada de abstrações p
 
 ### VIII. Design antes do plano
 
-- Nenhuma feature com interface passa para o `/speckit.plan` sem as telas aprovadas no Figma, incluindo os estados vazio, carregando, erro e sucesso, nos tamanhos celular (393 px) e web (1440 px).
+- Nenhuma feature com interface passa para o `/speckit-plan` sem as telas aprovadas no Figma, incluindo os estados vazio, carregando, erro e sucesso, nos tamanhos celular (393 px) e web (1440 px).
 - Toda `spec.md` com interface tem a seção "Design", com links diretos para os frames, os componentes usados e o fluxo do protótipo.
 - O design segue o fluxo próprio descrito em `docs/design/fluxo-de-design.md`, que roda antes e em paralelo ao Spec Kit.
 
@@ -78,9 +78,9 @@ Ao fim de cada spec, marco de design ou decisão relevante, o diário (`docs/int
 
 ## Fluxo de desenvolvimento
 
-1. `/speckit.specify` → `/speckit.clarify` → design aprovado no Figma (princípio VIII) → `/speckit.plan` → `/speckit.tasks` → `/speckit.analyze` → `/speckit.implement`.
+1. `/speckit-specify` → `/speckit-clarify` → design aprovado no Figma (princípio VIII) → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement`.
 2. Uma branch por feature com o nome da pasta da spec (`NNN-nome`).
-3. Commits convencionais com a feature como escopo.
+3. Commits no padrão `[nome-da-feature][id-da-tarefa]: descrição em inglês` (detalhes no `CONTRIBUTING.md`).
 4. PR com o template do repositório; o CI roda análise estática, formatação, testes e cobertura e bloqueia o merge se algo falhar.
 5. Decisões de arquitetura relevantes geram um ADR em `docs/adr/`.
 6. Agentes de IA podem implementar tarefas, mas todo PR tem revisão humana antes do merge.
@@ -90,9 +90,10 @@ Ao fim de cada spec, marco de design ou decisão relevante, o diário (`docs/int
 
 Esta constitution prevalece sobre qualquer outra prática do repositório. Alterações exigem um PR próprio, com justificativa, atualização da versão abaixo e, se mudar uma restrição técnica, um ADR. Todo `plan.md` contém a seção "Constitution Check" confirmando que o plano respeita estes princípios.
 
-**Versão**: 1.1.0 | **Ratificada**: 2026-11-30 | **Última alteração**: 2026-12-01
+**Versão**: 1.1.1 | **Ratificada**: 2026-11-30 | **Última alteração**: 2026-12-01
 
 | Versão | Mudança |
 | --- | --- |
+| 1.1.1 | Padrão de commits `[nome-da-feature][id-da-tarefa]: descrição em inglês` no lugar dos commits convencionais |
 | 1.1.0 | Princípios VIII (design antes do plano), IX (fonte única de tokens e componentes) e X (documentação contínua) |
 | 1.0.0 | Versão inicial |

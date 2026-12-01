@@ -40,7 +40,7 @@ Issue: $ARGUMENTS
 4. Mova a issue para **In progress** no projeto.
 5. Rode `/speckit-implement` limitado às tarefas desta issue. Testes primeiro quando o plano pedir, sem comentários no código e só com tokens e componentes do design system.
 6. Rode análise, formatação e testes. Corrija até passar.
-7. Commits no padrão Conventional Commits, referenciando `#N`.
+7. Commits no padrão `[nome-da-feature][TNNN #N]: descrição em inglês` (ver `CLAUDE.md`).
 8. Abra o PR com `gh pr create` usando o modelo do repositório, com `Closes #N`, o que mudou, como testar e prints quando houver interface.
 9. Mova a issue para **In review** e me mande o link do PR.
 

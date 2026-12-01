@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Padrão de commits `[nome-da-feature][id-da-tarefa]: descrição em inglês`, substituindo os commits convencionais
 - Spec Kit 1.4 com a integração do Claude Code: skills `/speckit-*`, scripts PowerShell e templates; `/speckit-issue` passa a ser uma skill versionada em `.claude/skills/`
 - Página de entrega no Figma com as seções Gamer e Cozy: fluxo animado, todas as telas da fase 1 e animações dos componentes em cada tema
 - Repositório gitirana/buffd e GitHub Projects com marcos, épicos por spec, campos, labels e views; temas renomeados para Gamer e Cozy

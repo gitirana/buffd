@@ -189,7 +189,7 @@ O processo de engenharia é requisito e não opcional: desenvolvimento guiado po
 | RNF15 | Testes obrigatórios: unitários, de widget e golden no app; unitários e de integração com banco real em container no backend; testes ponta a ponta dos fluxos críticos; cobertura mínima de 80% na camada domain |
 | RNF16 | CI no GitHub Actions bloqueia o merge se lint, formatação ou testes falharem; deploy automático da web e build do Android a cada merge na main |
 | RNF17 | Desenvolvimento guiado por especificação com GitHub SpecKit: cada feature tem spec, plan e tasks em specs/, seguindo a constitution do projeto |
-| RNF18 | Documentação: README de vitrine, ADRs, diagramas C4, modelo de dados, changelog e commits convencionais |
+| RNF18 | Documentação: README de vitrine, ADRs, diagramas C4, modelo de dados, changelog e commits padronizados |
 | RNF19 | Observabilidade: Sentry no app e no backend e logs estruturados |
 
 ## Fora do escopo do MVP
