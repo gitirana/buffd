@@ -31,11 +31,14 @@ Entrada do gerador `packages/buffd_flutter/tool/generate_tokens.dart`.
 3. Pesos de fonte nominais mapeiam para `FontWeight` (`Regular` 400, `Medium` 500, `SemiBold`/`Semi Bold` 600, `Bold` 700, `ExtraBold` 800).
 4. Nenhum nome repetido depois da conversão para camelCase.
 5. Exatamente um tema com `brilho: dark` (Gamer) e um com `brilho: light` (Cozy).
+6. Cada estilo de `typography` tem papel `display` (`display`, `heading-*`, `numeric-*`) ou `body` (`body-*`, `label`, `caption`), e o tema tem a variável de peso `font/weight/<papel>-<nome>`, com o nome tirado do peso numérico: 400 `regular`, 500 `medium`, 600 `semibold`, 700 ou mais `bold`. Assim o peso segue a variável do tema, como no Figma (no Cozy, `display-bold` é SemiBold). A entrada `typography.family`, que é texto, é ignorada: a família vem do tema.
 
 ## Saída
 
-- `lib/core/design_system/tokens/app_tokens.g.dart`: uma `ThemeExtension<AppTokens>` com uma instância por tema e a constante da `versao`.
-- `lib/core/design_system/tokens/app_spacing.g.dart`: espaçamentos compartilhados.
-- `lib/core/design_system/tokens/app_typography.g.dart`: estilos de texto que recebem a família do tema.
+- `lib/core/design_system/tokens/app_tokens.g.dart`: uma `ThemeExtension<AppTokens>` com uma instância por tema (`AppTokens.gamer`, `AppTokens.cozy`, lista `AppTokens.values`), a constante `tokensVersion` e a extensão `context.tokens`.
+- `lib/core/design_system/tokens/app_spacing.g.dart`: espaçamentos compartilhados em `AppSpacing` (`AppSpacing.spacingLg`).
+- `lib/core/design_system/tokens/app_typography.g.dart`: estilos de texto em `AppTypography`, que recebem a família e o peso do tema (`AppTypography.typographyHeadingH1(context.tokens)`).
+
+O código gerado já sai no formato do `dart format` e importa `package:material_ui/material_ui.dart`, porque o `package:flutter/material.dart` está depreciado desde o Flutter 3.47. O teste `test/tool/generate_tokens_test.dart` também compara os arquivos versionados com a saída do gerador.
 
 Os arquivos gerados são versionados. O CI roda o gerador e falha se houver diferença.

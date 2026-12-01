@@ -45,7 +45,7 @@ description: "Task list for 001-fundacao"
 - [X] T008 Escrever os testes de `tool/check_conventions.dart` em `app/test/tool/check_conventions_test.dart`: import de arquivo interno de outra feature, texto literal visível em widget e valor visual literal fora de `lib/core/design_system/tokens` (research.md R11); devem falhar · #37
 - [X] T009 Implementar `app/tool/check_conventions.dart` até T008 passar e incluí-lo no script `analyze` do Melos (FR-004, FR-014, FR-018) · #37
 - [X] T010 [P] Configurar i18n com `app/l10n.yaml`, `app/lib/l10n/app_pt.arb` e `flutter_localizations`, com `pt_BR` como único locale (research.md R12, FR-017) · #37
-- [ ] T011 [P] Adicionar as fontes Chakra Petch, Inter, Fredoka e Nunito em `app/assets/fonts/` com as licenças OFL, registrá-las em `app/pubspec.yaml` e carregá-las nos testes em `app/test/flutter_test_config.dart` (research.md R9) · #7
+- [X] T011 [P] Adicionar as fontes Chakra Petch, Inter, Fredoka e Nunito em `app/assets/fonts/` com as licenças OFL, registrá-las em `app/pubspec.yaml` e carregá-las nos testes em `app/test/flutter_test_config.dart` (research.md R9) · #7
 - [ ] T012 Criar `app/lib/main.dart`, `app/lib/app/bootstrap.dart`, `app/lib/app/app.dart` e `app/lib/app/router.dart` com `ProviderScope`, `go_router`, localizações e rota inicial · #6
 - [X] T013 [P] Criar `app/lib/core/network/api_client_provider.dart` com o cliente do Serverpod usando `API_URL` de `--dart-define` (padrão `http://localhost:8080/`) · #6
 - [ ] T014 Criar `.github/workflows/ci.yml` com os jobs `analyze`, `format`, `test-app` e `test-server` (container `postgres`), `permissions: contents: read`, actions fixadas por SHA e sem segredos (contracts/ci-deploy.md) · #10
@@ -92,11 +92,11 @@ description: "Task list for 001-fundacao"
 
 ### Tokens e tema
 
-- [ ] T027 [US2] Escrever `app/test/tool/generate_tokens_test.dart` com as regras de validação e a conversão de nomes de contracts/tokens-json.md; devem falhar · #7
-- [ ] T028 [US2] Implementar `app/tool/generate_tokens.dart` até T027 passar, seguindo as regras de data-model.md "Design tokens" e contracts/tokens-json.md (research.md R8) · #7
-- [ ] T029 [US2] Rodar o gerador e versionar `app/lib/core/design_system/tokens/app_tokens.g.dart`, `app_spacing.g.dart` e `app_typography.g.dart` (FR-008) · #7
-- [ ] T030 [P] [US2] Escrever `app/test/core/design_system/theme/theme_preference_test.dart` com os valores de data-model.md `ThemePreference` (`system`, `gamer`, `cozy`), a resolução pelo brilho do sistema e a persistência da troca; devem falhar · #7
-- [ ] T031 [US2] Implementar `app/lib/core/design_system/theme/app_theme.dart` e `theme_preference.dart` (controller Riverpod com `shared_preferences`, valores e chave de data-model.md `ThemePreference`) até T030 passar e aplicar o tema em `app/lib/app/app.dart` (FR-010, research.md R13) · #7
+- [X] T027 [US2] Escrever `app/test/tool/generate_tokens_test.dart` com as regras de validação e a conversão de nomes de contracts/tokens-json.md; devem falhar · #7
+- [X] T028 [US2] Implementar `app/tool/generate_tokens.dart` até T027 passar, seguindo as regras de data-model.md "Design tokens" e contracts/tokens-json.md (research.md R8) · #7
+- [X] T029 [US2] Rodar o gerador e versionar `app/lib/core/design_system/tokens/app_tokens.g.dart`, `app_spacing.g.dart` e `app_typography.g.dart` (FR-008) · #7
+- [X] T030 [P] [US2] Escrever `app/test/core/design_system/theme/theme_preference_test.dart` com os valores de data-model.md `ThemePreference` (`system`, `gamer`, `cozy`), a resolução pelo brilho do sistema e a persistência da troca; devem falhar · #7
+- [ ] T031 [US2] Implementar `app/lib/core/design_system/theme/app_theme.dart` e `theme_preference.dart` (controller Riverpod com `shared_preferences`, valores e chave de data-model.md `ThemePreference`) até T030 passar e aplicar o tema em `app/lib/app/app.dart` (FR-010, research.md R13); tema e controller prontos, a aplicação no `app.dart` entra com a T012 · #7
 - [ ] T032 [P] [US2] Implementar `app/lib/core/design_system/icons/app_icons.dart` com os 27 ícones da Tabler de docs/design/componentes.md e o golden em `app/test/goldens/design_system/icon_test.dart` · #8
 - [ ] T033 [US2] Criar o catálogo em `app/widgetbook/` (`pubspec.yaml`, `lib/main.dart` com `widgetbook_generator`, add-on de tema Gamer e Cozy), com a página de fundamentos gerada dos tokens de T029 (cores com as tintas, tipografia, raios e espaçamento), e registrá-lo como membro do workspace em `pubspec.yaml` (research.md R10, FR-039) · #9
 
