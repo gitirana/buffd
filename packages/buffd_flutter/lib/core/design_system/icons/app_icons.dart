@@ -10,6 +10,7 @@ abstract final class AppIcons {
   static const IconData users = TablerIcons.users;
   static const IconData plus = TablerIcons.plus;
   static const IconData star = TablerIcons.star;
+  static const IconData starFilled = TablerIcons.star_filled;
   static const IconData flame = TablerIcons.flame;
   static const IconData bolt = TablerIcons.bolt;
   static const IconData coin = TablerIcons.coin;
