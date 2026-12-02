@@ -91,6 +91,7 @@ Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), 
 | Spec 001 fundação: spec, plano e tarefas | `specify init` | Feito (#5) |
 | Spec 001 fundação: monorepo, Serverpod, tokens e componentes no código | Spec 001 planejada | Pendente (#6–#11, #37–#40) |
 | Componentes do design system no Flutter (Icon e 14 componentes do Figma) com golden tests nos dois temas | Tokens no código | Feito (#8); use cases no Widgetbook no #9 |
+| 11 padrões do Figma no Flutter, teste de acessibilidade de todos os widgets e `code-connect.md` completo | Componentes no código | Feito (#38); ajuste do contraste de `text/secondary` sobre `primary/subtle` no Cozy (4,498:1) pendente no Figma |
 | Homologação gratuita (Render, Neon, GitHub Pages) com segurança de mercado | Spec 001 | Pendente (#39) |
 | Classes de tokens do Flutter geradas a partir de `design/tokens/temas.json` | Spec 001 | Pendente |
 | CI (análise, formatação, testes, cobertura) e deploy da web a cada merge | Spec 001 | Pendente |

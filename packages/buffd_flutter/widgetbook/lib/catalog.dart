@@ -9,6 +9,8 @@ const String componentsPath = '[Componentes]';
 
 const String foundationsPath = '[Fundamentos]';
 
+const String patternsPath = '[Padrões]';
+
 const double mobileWidth = 393;
 
 const Map<GameStatus, String> statusLabels = {

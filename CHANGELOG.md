@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Os 11 padrões do Figma no Flutter (`lib/core/design_system/patterns/`): SectionHeader, AchievementBadge, NowPlayingCard, ActivityItem, EmptyState, Skeleton, AppFilterChip, SelectionRow, AppStepper, AppTooltip e FavoriteToggle, com golden nos dois temas e use cases no Widgetbook
+- Teste de acessibilidade de todos os componentes e padrões: rótulo em todo elemento tocável, área de toque de 48 px, texto em 200%, animações reduzidas e contraste AA dos pares de tokens de texto
 - Catálogo do design system no Widgetbook (`packages/buffd_flutter/widgetbook/`): use cases de todos os componentes com o link do Figma, troca entre Gamer e Cozy, escala de texto e página de fundamentos (cores e tintas, tipografia, raios, espaçamento e ícones) gerada dos tokens
 - Componentes do design system no Flutter com golden tests nos temas Gamer e Cozy: TextField, StatusChip, GameBadge, Star e RatingStars, ProgressBar, GameCover, GameCard, NavItem, BottomNavigation, SideNavigation, Toast e Sheet, além de Icon, Button, Avatar e TopBar
 - Spec 001 (fundação) com plano, pesquisa, modelo de dados, contratos, quickstart e 90 tarefas ligadas às issues; homologação gratuita com Render, Neon e GitHub Pages
@@ -44,4 +46,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Alterado
 
+- Área de toque mínima de 48 px no Button, no TextField, na ação do Toast e nos ícones e avatar da TopBar, sem mudar o desenho; a TopBar mantém 56 e 48 px de altura e ganhou `avatarLabel`
+- Rótulo do Button reduz com reticências quando falta espaço, em vez de estourar a linha
 - Modelo de PR movido para `.github/pull_request_template.md`, onde o GitHub o aplica; README sem links quebrados, com as telas de Início e a página de cores do catálogo no lugar dos GIFs que entram depois do M1

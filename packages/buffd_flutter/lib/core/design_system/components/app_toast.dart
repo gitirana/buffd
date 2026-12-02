@@ -1,3 +1,4 @@
+import 'package:buffd_flutter/core/design_system/components/tap_target.dart';
 import 'package:buffd_flutter/core/design_system/icons/app_icons.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_sizes.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_spacing.g.dart';
@@ -130,10 +131,12 @@ class AppToast extends StatelessWidget {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onAction,
-      child: Text(
-        actionLabel!,
-        style: AppTypography.typographyLabel(tokens).copyWith(
-          color: _isXp ? tokens.colorGameOn : tokens.colorPrimaryText,
+      child: TapTarget(
+        child: Text(
+          actionLabel!,
+          style: AppTypography.typographyLabel(tokens).copyWith(
+            color: _isXp ? tokens.colorGameOn : tokens.colorPrimaryText,
+          ),
         ),
       ),
     ),
