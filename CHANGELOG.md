@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- App Flutter com ponto de entrada, `ProviderScope`, `go_router`, localização `pt_BR` e tema Gamer ou Cozy pela preferência salva ou pelo brilho do sistema
+- Tela de status do servidor (`features/health`) com os estados Verificando, Disponível, Indisponível ("Tentar de novo") e Versão incompatível ("Recarregar", que recarrega a página na web), com TopBar e troca de tema
 - Os 11 padrões do Figma no Flutter (`lib/core/design_system/patterns/`): SectionHeader, AchievementBadge, NowPlayingCard, ActivityItem, EmptyState, Skeleton, AppFilterChip, SelectionRow, AppStepper, AppTooltip e FavoriteToggle, com golden nos dois temas e use cases no Widgetbook
 - Teste de acessibilidade de todos os componentes e padrões: rótulo em todo elemento tocável, área de toque de 48 px, texto em 200%, animações reduzidas e contraste AA dos pares de tokens de texto
 - Catálogo do design system no Widgetbook (`packages/buffd_flutter/widgetbook/`): use cases de todos os componentes com o link do Figma, troca entre Gamer e Cozy, escala de texto e página de fundamentos (cores e tintas, tipografia, raios, espaçamento e ícones) gerada dos tokens

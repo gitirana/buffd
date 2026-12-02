@@ -3,5 +3,55 @@
   "appTitle": "Buffd",
   "@appTitle": {
     "description": "Nome do app no título da janela e no seletor de apps"
+  },
+  "themeToggleLabel": "Trocar tema",
+  "@themeToggleLabel": {
+    "description": "Rótulo de acessibilidade do botão do TopBar que alterna entre os temas Gamer e Cozy"
+  },
+  "healthTitle": "Status do servidor",
+  "@healthTitle": {
+    "description": "Título do TopBar da tela de status do servidor"
+  },
+  "healthChecking": "Verificando o servidor…",
+  "@healthChecking": {
+    "description": "Legenda enquanto o app verifica se o servidor responde"
+  },
+  "healthAvailableTitle": "Servidor disponível",
+  "@healthAvailableTitle": {
+    "description": "Título quando o servidor responde e a versão da API é compatível"
+  },
+  "healthAvailableDescription": "Versão {version} do servidor.",
+  "@healthAvailableDescription": {
+    "description": "Descrição com a versão do servidor quando ele está disponível",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.1.0"
+      }
+    }
+  },
+  "healthUnavailableTitle": "Servidor indisponível",
+  "@healthUnavailableTitle": {
+    "description": "Título quando o servidor não responde ou o banco falha"
+  },
+  "healthUnavailableDescription": "Não foi possível conectar. Tente de novo em instantes.",
+  "@healthUnavailableDescription": {
+    "description": "Descrição quando o servidor está indisponível"
+  },
+  "healthRetry": "Tentar de novo",
+  "@healthRetry": {
+    "description": "Botão que refaz a verificação do servidor"
+  },
+  "healthIncompatibleTitle": "Versão incompatível",
+  "@healthIncompatibleTitle": {
+    "description": "Título quando a versão da API do servidor é diferente da do app"
+  },
+  "healthIncompatibleDescription": "O app e o servidor estão em versões diferentes. Atualize o app.",
+  "@healthIncompatibleDescription": {
+    "description": "Descrição quando app e servidor estão em versões diferentes"
+  },
+  "healthReload": "Recarregar",
+  "@healthReload": {
+    "description": "Botão que recarrega o app na web ou refaz a verificação no celular"
   }
 }
