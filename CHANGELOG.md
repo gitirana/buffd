@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- CI no GitHub Actions (`ci.yml`) com os jobs `analyze`, `format`, `tokens`, `test-app`, `golden`, `test-server` (Postgres em container) e `coverage` (domínio do app e do servidor ≥ 80%), actions fixadas por SHA e sem segredos; badge de status no README
+- Publicação a cada merge verde na `main` (`deploy.yml`): web em `/buffd/` e catálogo em `/buffd/catalogo/` no GitHub Pages via OIDC, e `app-release.apk` como artefato por 30 dias
 - App Flutter com ponto de entrada, `ProviderScope`, `go_router`, localização `pt_BR` e tema Gamer ou Cozy pela preferência salva ou pelo brilho do sistema
 - Tela de status do servidor (`features/health`) com os estados Verificando, Disponível, Indisponível ("Tentar de novo") e Versão incompatível ("Recarregar", que recarrega a página na web), com TopBar e troca de tema
 - Os 11 padrões do Figma no Flutter (`lib/core/design_system/patterns/`): SectionHeader, AchievementBadge, NowPlayingCard, ActivityItem, EmptyState, Skeleton, AppFilterChip, SelectionRow, AppStepper, AppTooltip e FavoriteToggle, com golden nos dois temas e use cases no Widgetbook

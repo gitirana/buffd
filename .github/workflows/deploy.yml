@@ -1,0 +1,91 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  web:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build the app
+        working-directory: packages/buffd_flutter
+        env:
+          API_URL: ${{ vars.API_URL }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: flutter build web --release --base-href /buffd/ ${API_URL:+--dart-define=API_URL=$API_URL} ${SENTRY_DSN:+--dart-define=SENTRY_DSN=$SENTRY_DSN}
+      - name: Build the catalog
+        working-directory: packages/buffd_flutter/widgetbook
+        run: flutter build web --release --base-href /buffd/catalogo/
+      - name: Put the catalog under /catalogo/
+        run: cp -r packages/buffd_flutter/widgetbook/build/web packages/buffd_flutter/build/web/catalogo
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: packages/buffd_flutter/build/web
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  android:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build the APK
+        working-directory: packages/buffd_flutter
+        env:
+          API_URL: ${{ vars.API_URL }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: flutter build apk --release ${API_URL:+--dart-define=API_URL=$API_URL} ${SENTRY_DSN:+--dart-define=SENTRY_DSN=$SENTRY_DSN}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-release.apk
+          path: packages/buffd_flutter/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
