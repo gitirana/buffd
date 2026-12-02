@@ -9,7 +9,7 @@
 
 > Diário social de jogos: registre o que você joga, avalie, monte listas e descubra quem da sua rede joga junto com você.
 
-![CI](https://img.shields.io/badge/CI-pending-lightgrey) ![Flutter](https://img.shields.io/badge/Flutter-web%20%7C%20iOS%20%7C%20Android-02569B) ![Serverpod](https://img.shields.io/badge/backend-Serverpod-1F8FFF) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[![CI](https://github.com/gitirana/buffd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gitirana/buffd/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-web%20%7C%20iOS%20%7C%20Android-02569B) ![Serverpod](https://img.shields.io/badge/backend-Serverpod-1F8FFF) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 ![Tela de Início no celular nos estados padrão, vazio, carregando e XP ganho](docs/assets/fase1-inicio-mobile.png)
 

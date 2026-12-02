@@ -48,7 +48,7 @@ description: "Task list for 001-fundacao"
 - [X] T011 [P] Adicionar as fontes Chakra Petch, Inter, Fredoka e Nunito em `app/assets/fonts/` com as licenças OFL, registrá-las em `app/pubspec.yaml` e carregá-las nos testes em `app/test/flutter_test_config.dart` (research.md R9) · #7
 - [X] T012 Criar `app/lib/main.dart`, `app/lib/app/bootstrap.dart`, `app/lib/app/app.dart` e `app/lib/app/router.dart` com `ProviderScope`, `go_router`, localizações e rota inicial · #6
 - [X] T013 [P] Criar `app/lib/core/network/api_client_provider.dart` com o cliente do Serverpod usando `API_URL` de `--dart-define` (padrão `http://localhost:8080/`) · #6
-- [ ] T014 Criar `.github/workflows/ci.yml` com os jobs `analyze`, `format`, `test-app` e `test-server` (container `postgres`), `permissions: contents: read`, actions fixadas por SHA e sem segredos (contracts/ci-deploy.md) · #10
+- [X] T014 Criar `.github/workflows/ci.yml` com os jobs `analyze`, `format`, `test-app` e `test-server` (container `postgres`), `permissions: contents: read`, actions fixadas por SHA e sem segredos (contracts/ci-deploy.md) · #10
 
 **Checkpoint**: Base pronta; as histórias podem começar
 
@@ -160,9 +160,9 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
 - [ ] T064 [US3] Implementar `server/lib/src/core/rate_limit/` e aplicá-lo a todos os endpoints até T062 passar (FR-036) · #39
 - [ ] T065 [US3] Configurar o modo `staging` do servidor para que exceções não tratadas devolvam só o erro genérico do Serverpod, sem mensagem nem pilha, enviando o detalhe ao log, até T063 passar · #39
-- [ ] T066 [US3] Completar `.github/workflows/ci.yml` com os jobs `tokens` (gerador + `git diff --exit-code`), golden e `coverage` (lcov de `lib/**/domain/**` do app e do servidor ≥ 80%), e adicionar ao `README.md` o badge de status do `ci.yml` na `main` (FR-009, FR-019, FR-020, FR-040) · #10
+- [X] T066 [US3] Completar `.github/workflows/ci.yml` com os jobs `tokens` (gerador + `git diff --exit-code`), golden e `coverage` (lcov de `lib/**/domain/**` do app e do servidor ≥ 80%), e adicionar ao `README.md` o badge de status do `ci.yml` na `main` (FR-009, FR-019, FR-020, FR-040) · #10
 - [ ] T067 [P] [US3] Criar `server/Dockerfile` (build AOT, porta `PORT`, `--mode staging --apply-migrations`) e `server/config/staging.yaml` com host, banco e usuário do Neon, `sslmode` obrigatório, `redis.enabled: false` e sem senhas (contracts/ci-deploy.md, FR-031, FR-032) · #39
-- [ ] T068 [US3] Criar `.github/workflows/deploy.yml` disparado pelo `ci.yml` verde na `main`: job `web` (app em `/` com `--base-href /buffd/`, `API_URL` e `SENTRY_DSN` de variáveis do repositório, Widgetbook em `/catalogo/`, publicação com `actions/deploy-pages` via OIDC) e job `android` (artefato `app-release.apk`, 30 dias), com permissões mínimas e actions fixadas por SHA (FR-021, FR-022, FR-035) · #10
+- [X] T068 [US3] Criar `.github/workflows/deploy.yml` disparado pelo `ci.yml` verde na `main`: job `web` (app em `/` com `--base-href /buffd/`, `API_URL` e `SENTRY_DSN` de variáveis do repositório, Widgetbook em `/catalogo/`, publicação com `actions/deploy-pages` via OIDC) e job `android` (artefato `app-release.apk`, 30 dias), com permissões mínimas e actions fixadas por SHA (FR-021, FR-022, FR-035) · #10
 - [ ] T069 [P] [US3] Criar `.github/dependabot.yml` para `pub` (cada pacote) e `github-actions` (FR-034) · #39
 - [ ] T070 [US3] **(manual)** GitHub: Pages com origem "GitHub Actions"; ambiente `github-pages` restrito à `main`; secret scanning, push protection e alertas do Dependabot ativos; variável de repositório `API_URL` (FR-033, FR-034) · #39
 - [ ] T071 [US3] **(manual)** Neon, plano gratuito sem cartão: projeto de homologação, banco `buffd`, papel `buffd_app` sem `CREATEROLE`/`CREATEDB`, senha gerada com 32+ caracteres; copiar o host para `server/config/staging.yaml` (FR-030, FR-032, FR-038) · #39
