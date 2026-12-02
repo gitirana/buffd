@@ -138,7 +138,7 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 ### Integração
 
 - [X] T059 [US2] Escrever `app/test/core/design_system/accessibility_test.dart` cobrindo semântica, área de toque de 48 px, texto em 200% e `disableAnimations` em todos os componentes e padrões, e corrigir o que falhar (FR-015) · #38
-- [ ] T060 [US2] Acrescentar a `app/test/features/health/presentation/health_screen_test.dart` os cenários 6 e 7 da US2 (tema inicial pelo brilho do sistema e troca persistida pelo botão do TopBar) e corrigir o que falhar · #7
+- [X] T060 [US2] Acrescentar a `app/test/features/health/presentation/health_screen_test.dart` os cenários 6 e 7 da US2 (tema inicial pelo brilho do sistema e troca persistida pelo botão do TopBar) e corrigir o que falhar · #7
 - [X] T061 [US2] Conferir `docs/design/code-connect.md` com uma linha por componente e padrão (padrões incluídos), com widget, golden test e status (FR-016) · #38
 
 **Checkpoint**: US1 e US2 funcionam sozinhas
