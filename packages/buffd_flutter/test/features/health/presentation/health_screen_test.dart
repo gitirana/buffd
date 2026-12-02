@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:buffd_flutter/app/app.dart';
 import 'package:buffd_flutter/core/design_system/icons/app_icons.dart';
 import 'package:buffd_flutter/core/design_system/patterns/empty_state.dart';
 import 'package:buffd_flutter/core/design_system/patterns/skeleton.dart';
 import 'package:buffd_flutter/core/design_system/theme/app_theme.dart';
+import 'package:buffd_flutter/core/design_system/theme/theme_preference.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_tokens.g.dart';
 import 'package:buffd_flutter/core/storage/shared_preferences_provider.dart';
 import 'package:buffd_flutter/features/health/domain/api_version.dart';
@@ -67,6 +69,37 @@ Future<_PendingRepository> _pumpScreen(WidgetTester tester) async {
   await tester.pump();
   return repository;
 }
+
+Future<void> _openApp(
+  WidgetTester tester, {
+  required SharedPreferences preferences,
+  required Brightness systemBrightness,
+}) async {
+  tester.platformDispatcher.platformBrightnessTestValue = systemBrightness;
+  addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+  final repository = _PendingRepository();
+  await tester.pumpWidget(
+    ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        healthRepositoryProvider.overrideWithValue(repository),
+      ],
+      child: const BuffdApp(),
+    ),
+  );
+  await tester.pump();
+  repository.answer(_okReport);
+  await tester.pumpAndSettle();
+}
+
+Future<SharedPreferences> _emptyPreferences() async {
+  SharedPreferences.setMockInitialValues({});
+  return SharedPreferences.getInstance();
+}
+
+AppTokens _effectiveTokens(WidgetTester tester) =>
+    tester.element(find.byType(HealthScreen)).tokens;
 
 Finder _emptyStateWith(IconData icon, String title) => find.byWidgetPredicate(
   (widget) =>
@@ -172,5 +205,64 @@ void main() {
 
     repository.answer(_okReport);
     await tester.pumpAndSettle();
+  });
+
+  group('theme', () {
+    testWidgets('opens in Gamer with a dark system and nothing saved', (
+      tester,
+    ) async {
+      await _openApp(
+        tester,
+        preferences: await _emptyPreferences(),
+        systemBrightness: Brightness.dark,
+      );
+
+      expect(_effectiveTokens(tester), AppTokens.gamer);
+      expect(find.byIcon(AppIcons.moon), findsOneWidget);
+    });
+
+    testWidgets('opens in Cozy with a light system and nothing saved', (
+      tester,
+    ) async {
+      await _openApp(
+        tester,
+        preferences: await _emptyPreferences(),
+        systemBrightness: Brightness.light,
+      );
+
+      expect(_effectiveTokens(tester), AppTokens.cozy);
+      expect(find.byIcon(AppIcons.sun), findsOneWidget);
+    });
+
+    testWidgets('the top bar toggle switches the theme and keeps it', (
+      tester,
+    ) async {
+      final preferences = await _emptyPreferences();
+      await _openApp(
+        tester,
+        preferences: preferences,
+        systemBrightness: Brightness.dark,
+      );
+
+      await tester.tap(find.bySemanticsLabel('Trocar tema'));
+      await tester.pumpAndSettle();
+
+      expect(_effectiveTokens(tester), AppTokens.cozy);
+      expect(preferences.getString(themePreferenceKey), 'cozy');
+
+      await _openApp(
+        tester,
+        preferences: preferences,
+        systemBrightness: Brightness.dark,
+      );
+
+      expect(_effectiveTokens(tester), AppTokens.cozy);
+
+      await tester.tap(find.bySemanticsLabel('Trocar tema'));
+      await tester.pumpAndSettle();
+
+      expect(_effectiveTokens(tester), AppTokens.gamer);
+      expect(preferences.getString(themePreferenceKey), 'gamer');
+    });
   });
 }
