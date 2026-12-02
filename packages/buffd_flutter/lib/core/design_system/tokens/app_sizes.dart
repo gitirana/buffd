@@ -32,6 +32,8 @@ abstract final class AppSizes {
   static const double emptyStateGlyph = 32;
   static const double skeletonLineWidth = 200;
   static const double skeletonLineHeight = 12;
+  static const double skeletonLineWideWidth = 280;
+  static const double emptyStateMaxWidth = 345;
   static const double skeletonBlockHeight = 120;
   static const double selectionIndicator = 20;
   static const double selectionDot = 8;

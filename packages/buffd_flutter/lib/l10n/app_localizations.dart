@@ -99,6 +99,72 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Buffd'**
   String get appTitle;
+
+  /// Rótulo de acessibilidade do botão do TopBar que alterna entre os temas Gamer e Cozy
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar tema'**
+  String get themeToggleLabel;
+
+  /// Título do TopBar da tela de status do servidor
+  ///
+  /// In pt, this message translates to:
+  /// **'Status do servidor'**
+  String get healthTitle;
+
+  /// Legenda enquanto o app verifica se o servidor responde
+  ///
+  /// In pt, this message translates to:
+  /// **'Verificando o servidor…'**
+  String get healthChecking;
+
+  /// Título quando o servidor responde e a versão da API é compatível
+  ///
+  /// In pt, this message translates to:
+  /// **'Servidor disponível'**
+  String get healthAvailableTitle;
+
+  /// Descrição com a versão do servidor quando ele está disponível
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão {version} do servidor.'**
+  String healthAvailableDescription(String version);
+
+  /// Título quando o servidor não responde ou o banco falha
+  ///
+  /// In pt, this message translates to:
+  /// **'Servidor indisponível'**
+  String get healthUnavailableTitle;
+
+  /// Descrição quando o servidor está indisponível
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível conectar. Tente de novo em instantes.'**
+  String get healthUnavailableDescription;
+
+  /// Botão que refaz a verificação do servidor
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get healthRetry;
+
+  /// Título quando a versão da API do servidor é diferente da do app
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão incompatível'**
+  String get healthIncompatibleTitle;
+
+  /// Descrição quando app e servidor estão em versões diferentes
+  ///
+  /// In pt, this message translates to:
+  /// **'O app e o servidor estão em versões diferentes. Atualize o app.'**
+  String get healthIncompatibleDescription;
+
+  /// Botão que recarrega o app na web ou refaz a verificação no celular
+  ///
+  /// In pt, this message translates to:
+  /// **'Recarregar'**
+  String get healthReload;
 }
 
 class _AppLocalizationsDelegate
