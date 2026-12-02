@@ -29,7 +29,11 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run melos run analyze
+      - name: Install Melos
+        run: |
+          dart pub global activate melos 8.10.1
+          echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
+      - run: melos run analyze
 
   format:
     runs-on: ubuntu-latest
@@ -44,7 +48,11 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run melos run format
+      - name: Install Melos
+        run: |
+          dart pub global activate melos 8.10.1
+          echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
+      - run: melos run format
 
   tokens:
     runs-on: ubuntu-latest
@@ -59,7 +67,11 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run melos run tokens
+      - name: Install Melos
+        run: |
+          dart pub global activate melos 8.10.1
+          echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
+      - run: melos run tokens
       - name: Generated tokens match docs/design/tokens/temas.json
         run: git diff --exit-code -- packages/buffd_flutter/lib/core/design_system/tokens
 
@@ -101,7 +113,11 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run melos run test:golden
+      - name: Install Melos
+        run: |
+          dart pub global activate melos 8.10.1
+          echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
+      - run: melos run test:golden
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
