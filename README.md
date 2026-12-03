@@ -79,7 +79,7 @@ dart pub global activate melos
 melos bootstrap
 ```
 
-As senhas locais ficam em `packages/buffd_server/config/passwords.yaml`, fora do git. Copie o modelo e troque os valores:
+As senhas locais ficam em `packages/buffd_server/config/passwords.yaml`, fora do git. Copie o modelo e preencha uma senha para o banco de cada modo e um `serviceSecret` com 32 caracteres ou mais. A senha de `test.database` precisa ser a mesma do `.env` dos testes:
 
 ```bash
 cp packages/buffd_server/config/passwords.example.yaml packages/buffd_server/config/passwords.yaml
