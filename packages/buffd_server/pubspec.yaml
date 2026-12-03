@@ -9,6 +9,7 @@ environment:
 resolution: workspace
 
 dependencies:
+  sentry: ^10.7.0
   serverpod: 4.1.2
 
 dev_dependencies:

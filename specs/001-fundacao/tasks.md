@@ -182,15 +182,15 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T075 [P] [US4] Teste unitário da limpeza de eventos do servidor em `server/test/unit/core/monitoring/event_scrubber_test.dart` com os campos removidos de data-model.md `ErrorReport` (cabeçalhos, corpo, IP e chaves sensíveis) · #11
-- [ ] T076 [P] [US4] Teste unitário da limpeza de eventos do app em `app/test/core/errors/event_scrubber_test.dart` com as mesmas regras de data-model.md `ErrorReport` · #11
-- [ ] T077 [P] [US4] Teste unitário do formato de log em `server/test/unit/core/logging/json_logger_test.dart`: JSON com nível, horário, endpoint, duração, status e id da requisição, sem dados sensíveis · #11
+- [X] T075 [P] [US4] Teste unitário da limpeza de eventos do servidor em `server/test/unit/core/monitoring/event_scrubber_test.dart` com os campos removidos de data-model.md `ErrorReport` (cabeçalhos, corpo, IP e chaves sensíveis) · #11
+- [X] T076 [P] [US4] Teste unitário da limpeza de eventos do app em `app/test/core/errors/event_scrubber_test.dart` com as mesmas regras de data-model.md `ErrorReport` · #11
+- [X] T077 [P] [US4] Teste unitário do formato de log em `server/test/unit/core/logging/json_logger_test.dart`: JSON com nível, horário, endpoint, duração, status e id da requisição, sem dados sensíveis · #11
 
 ### Implementation for User Story 4
 
-- [ ] T078 [US4] Implementar `server/lib/src/core/monitoring/` (Sentry com `SENTRY_DSN` do ambiente, remoção dos campos de data-model.md `ErrorReport`, `environment: staging`, `release`, desligado sem DSN, erro de teste quando `SENTRY_TEST_ERROR=true` ao subir) até T075 passar (FR-023, FR-025, FR-026) · #11
-- [ ] T079 [US4] Implementar `server/lib/src/core/logging/` com log JSON no stdout por requisição e erro até T077 passar (FR-024) · #11
-- [ ] T080 [US4] Implementar `app/lib/core/errors/` (Sentry no `bootstrap.dart` com DSN de `--dart-define`, `sendDefaultPii: false`, remoção dos campos de data-model.md `ErrorReport`, `FlutterError.onError` e `PlatformDispatcher.onError`, erro de teste com `SENTRY_TEST_ERROR`) até T076 passar · #11
+- [X] T078 [US4] Implementar `server/lib/src/core/monitoring/` (Sentry com `SENTRY_DSN` do ambiente, remoção dos campos de data-model.md `ErrorReport`, `environment: staging`, `release`, desligado sem DSN, erro de teste quando `SENTRY_TEST_ERROR=true` ao subir) até T075 passar (FR-023, FR-025, FR-026) · #11
+- [X] T079 [US4] Implementar `server/lib/src/core/logging/` com log JSON no stdout por requisição e erro até T077 passar (FR-024) · #11
+- [X] T080 [US4] Implementar `app/lib/core/errors/` (Sentry no `bootstrap.dart` com DSN de `--dart-define`, `sendDefaultPii: false`, remoção dos campos de data-model.md `ErrorReport`, `FlutterError.onError` e `PlatformDispatcher.onError`, erro de teste com `SENTRY_TEST_ERROR`) até T076 passar · #11
 - [ ] T081 [US4] **(manual)** Sentry, plano Developer gratuito: projetos `buffd-app` e `buffd-server`, domínios permitidos do app restritos a `gitirana.github.io`, `SENTRY_DSN` no Render e como variável de repositório · #11
 - [ ] T082 [US4] Validar quickstart.md §8 e anotar o resultado no PR (SC-006) · #11
 
