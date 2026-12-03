@@ -6,6 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- ADRs 0013 (homologação gratuita com Render, Neon e GitHub Pages), 0014 (Sentry e logs JSON) e 0015 (tokens gerados e verificações próprias no CI)
+- README com o passo a passo para rodar app, servidor, catálogo e testes, a tabela de ambientes e os links da web e do catálogo publicados; `config/passwords.example.yaml` como modelo das senhas locais
+- Proteção da `main` com os checks obrigatórios `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage`, valendo também para administradores
 - Limite de 60 requisições por minuto por IP em todos os endpoints do servidor (`RATE_LIMIT_PER_MINUTE`), com o IP do primeiro valor de `X-Forwarded-For` e recusa 429
 - Homologação: `Dockerfile` do servidor no modo `staging` com a porta `PORT` do Render, migrações na subida e usuário sem privilégios; `config/staging.yaml` para o Neon com TLS obrigatório, Redis, Insights e servidor web desligados e sem senhas
 - Dependabot semanal para `pub` (workspace e pacotes) e GitHub Actions

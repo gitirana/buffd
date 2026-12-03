@@ -167,7 +167,7 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 - [ ] T070 [US3] **(manual)** GitHub: Pages com origem "GitHub Actions"; ambiente `github-pages` restrito à `main`; secret scanning, push protection e alertas do Dependabot ativos; variável de repositório `API_URL` (FR-033, FR-034) · #39
 - [ ] T071 [US3] **(manual)** Neon, plano gratuito sem cartão: projeto de homologação, banco `buffd`, papel `buffd_app` sem `CREATEROLE`/`CREATEDB`, senha gerada com 32+ caracteres; copiar o host para `server/config/staging.yaml` (FR-030, FR-032, FR-038) · #39
 - [ ] T072 [US3] **(manual)** Render, plano gratuito sem cartão: Web Service com o `server/Dockerfile`, variáveis `SERVERPOD_PASSWORD_database` e `SERVERPOD_PASSWORD_serviceSecret`, auto-deploy "After CI checks pass" na `main`, health check em `/` (FR-029, FR-030, FR-033) · #39
-- [ ] T073 [US3] **(manual)** Proteção da `main` com os checks obrigatórios `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` (FR-020, SC-004); o restante da proteção (histórico linear, push direto) segue na #4 · #10
+- [X] T073 [US3] **(manual)** Proteção da `main` com os checks obrigatórios `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` (FR-020, SC-004); o restante da proteção (histórico linear, push direto) segue na #4 · #10
 - [ ] T074 [US3] Validar quickstart.md §6 e §7 na homologação (merge bloqueado com check falhando, HTTPS, portas 8081/8082 fechadas, banco recusando sem TLS, 429 no limite, nenhum segredo no histórico, nenhuma cobrança possível) e anotar o resultado no PR (SC-004, SC-005, SC-009, SC-010, SC-011) · #39
 
 **Checkpoint**: US1–US3 funcionam; a homologação está no ar
@@ -213,11 +213,11 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T085 [P] Escrever `docs/adr/0013-homologacao-gratuita.md` (Render, Neon, GitHub Pages, Redis desligado, limitações aceitas) a partir de research.md R1–R5 · #40
-- [ ] T086 [P] Escrever `docs/adr/0014-monitoramento-e-logs.md` a partir de research.md R6 · #40
-- [ ] T087 [P] Escrever `docs/adr/0015-tokens-e-verificacoes.md` a partir de research.md R8 e R11 · #40
-- [ ] T088 Atualizar `README.md`: preparação do ambiente, como rodar app, servidor e testes, links da web e do catálogo publicados, linhas dos ADRs 0013–0015 (FR-027, FR-028) · #40
-- [ ] T089 Atualizar `docs/roadmap.md` e `CHANGELOG.md` e registrar a 001 em `docs/interno/diario.md` e `docs/interno/estudo-de-caso.md` (local, fora do git) · #40
+- [X] T085 [P] Escrever `docs/adr/0013-homologacao-gratuita.md` (Render, Neon, GitHub Pages, Redis desligado, limitações aceitas) a partir de research.md R1–R5 · #40
+- [X] T086 [P] Escrever `docs/adr/0014-monitoramento-e-logs.md` a partir de research.md R6 · #40
+- [X] T087 [P] Escrever `docs/adr/0015-tokens-e-verificacoes.md` a partir de research.md R8 e R11 · #40
+- [X] T088 Atualizar `README.md`: preparação do ambiente, como rodar app, servidor e testes, links da web e do catálogo publicados, linhas dos ADRs 0013–0015 (FR-027, FR-028) · #40
+- [X] T089 Atualizar `docs/roadmap.md` e `CHANGELOG.md` e registrar a 001 em `docs/interno/diario.md` e `docs/interno/estudo-de-caso.md` (local, fora do git) · #40
 - [ ] T090 Rodar o quickstart.md completo num clone limpo e anotar no PR o tempo até o status "disponível" (SC-001) · #40
 
 ---
