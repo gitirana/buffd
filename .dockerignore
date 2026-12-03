@@ -1,0 +1,8 @@
+**
+!pubspec.lock
+!packages/buffd_server/**
+packages/buffd_server/config/passwords.yaml
+packages/buffd_server/.dart_tool
+packages/buffd_server/build
+packages/buffd_server/coverage
+packages/buffd_server/test
