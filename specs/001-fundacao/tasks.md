@@ -204,8 +204,8 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 
 **Independent Test**: Textos da tela de status vêm do pt-BR e a análise aponta texto literal (quickstart.md §2)
 
-- [ ] T083 [P] [US5] Teste de widget em `app/test/l10n/pt_br_test.dart`: o app abre em `pt_BR` e os textos da `HealthScreen` correspondem às chaves de `app_pt.arb` · #37
-- [ ] T084 [US5] Adicionar ao job `analyze` do `.github/workflows/ci.yml` o `flutter gen-l10n` com falha em mensagens não traduzidas ou chaves sem uso, e confirmar que a regra de texto literal de T009 roda no CI (FR-018) · #37
+- [X] T083 [P] [US5] Teste de widget em `app/test/l10n/pt_br_test.dart`: o app abre em `pt_BR` e os textos da `HealthScreen` correspondem às chaves de `app_pt.arb` · #37
+- [X] T084 [US5] Adicionar ao job `analyze` do `.github/workflows/ci.yml` o `flutter gen-l10n` com falha em mensagens não traduzidas ou chaves sem uso, e confirmar que a regra de texto literal de T009 roda no CI (FR-018) · #37
 
 **Checkpoint**: Todas as histórias funcionam
 

@@ -237,6 +237,78 @@ void main() {
     });
   });
 
+  group('unused translation key', () {
+    const arbPath = 'lib/l10n/app_pt.arb';
+    const arb =
+        '{\n'
+        '  "@@locale": "pt",\n'
+        '  "healthTitle": "Status do servidor",\n'
+        '  "@healthTitle": {"description": "Título"},\n'
+        '  "healthRetry": "Tentar de novo",\n'
+        '  "@healthRetry": {"description": "Botão"}\n'
+        '}\n';
+
+    List<ConventionViolation> check(List<String> sources) =>
+        checkTranslationKeys(
+          arbPath: arbPath,
+          arbSource: arb,
+          sources: sources,
+        );
+
+    test('flags a key that no Dart file reads', () {
+      final violations = check(['final w = Text(l10n.healthTitle);']);
+
+      expect(violations.single.rule, ConventionRule.unusedTranslationKey);
+      expect(violations.single.path, arbPath);
+      expect(violations.single.line, 5);
+    });
+
+    test('allows keys read as getters or methods', () {
+      expect(
+        check([
+          'final a = Text(l10n.healthTitle);',
+          'final b = AppLocalizations.of(context).healthRetry;',
+        ]),
+        isEmpty,
+      );
+    });
+
+    test('ignores metadata entries and the locale', () {
+      expect(
+        check(['final a = l10n.healthTitle;\nfinal b = l10n.healthRetry;']),
+        isEmpty,
+      );
+    });
+
+    test('does not count a key mentioned only in a string', () {
+      expect(
+        check([
+          "final a = l10n.healthTitle;\nfinal b = 'healthRetry';",
+        ]).single.rule,
+        ConventionRule.unusedTranslationKey,
+      );
+    });
+
+    test('checks the package ARB against lib outside lib/l10n', () {
+      final root = Directory.systemTemp.createTempSync('check_conventions');
+      addTearDown(() => root.deleteSync(recursive: true));
+      File(p.join(root.path, 'lib', 'l10n', 'app_pt.arb'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync(arb);
+      File(p.join(root.path, 'lib', 'l10n', 'app_localizations.dart'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync('String get healthRetry;');
+      File(p.join(root.path, 'lib', 'app.dart'))
+        ..createSync(recursive: true)
+        ..writeAsStringSync('final a = l10n.healthTitle;');
+
+      final violations = checkPackage(root);
+
+      expect(violations.single.rule, ConventionRule.unusedTranslationKey);
+      expect(violations.single.line, 5);
+    });
+  });
+
   test('skips generated files', () {
     expect(_rules(_tokensPath, "final w = Text('olá');"), isEmpty);
     expect(

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/utilities.dart';
@@ -9,7 +10,8 @@ import 'package:path/path.dart' as p;
 enum ConventionRule {
   featureInternalImport('imports an internal file of another feature'),
   literalText('uses literal user-visible text outside lib/l10n'),
-  literalVisualValue('uses a literal visual value outside the tokens');
+  literalVisualValue('uses a literal visual value outside the tokens'),
+  unusedTranslationKey('declares a translation key that no Dart file reads');
 
   const ConventionRule(this.description);
 
@@ -35,6 +37,7 @@ const _packageName = 'buffd_flutter';
 const _featuresDir = 'lib/features';
 const _l10nDir = 'lib/l10n';
 const _tokensDir = 'lib/core/design_system/tokens';
+const _templateArb = 'lib/l10n/app_pt.arb';
 
 const _textWidgets = {'Text', 'SelectableText'};
 
@@ -78,13 +81,69 @@ List<ConventionViolation> checkPackage(Directory root) {
           .where((file) => file.path.endsWith('.dart'))
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
-  return [
+  final sources = {
     for (final file in files)
-      ...checkSource(
-        path: _relativePosixPath(file.path, root.path),
-        source: file.readAsStringSync(),
-      ),
+      _relativePosixPath(file.path, root.path): file.readAsStringSync(),
+  };
+  return [
+    for (final MapEntry(key: path, value: source) in sources.entries)
+      ...checkSource(path: path, source: source),
+    ..._checkPackageTranslationKeys(root, sources),
   ];
+}
+
+List<ConventionViolation> _checkPackageTranslationKeys(
+  Directory root,
+  Map<String, String> sources,
+) {
+  final arb = File(p.join(root.path, _templateArb));
+  if (!arb.existsSync()) return const [];
+  return checkTranslationKeys(
+    arbPath: _templateArb,
+    arbSource: arb.readAsStringSync(),
+    sources: [
+      for (final MapEntry(key: path, value: source) in sources.entries)
+        if (!_isInside(path, _l10nDir)) source,
+    ],
+  );
+}
+
+List<ConventionViolation> checkTranslationKeys({
+  required String arbPath,
+  required String arbSource,
+  required Iterable<String> sources,
+}) {
+  final keys = (jsonDecode(arbSource) as Map<String, Object?>).keys.where(
+    (key) => !key.startsWith('@'),
+  );
+  final used = sources.expand(_identifiersOf).toSet();
+  final lineInfo = LineInfo.fromContent(arbSource);
+  return [
+    for (final key in keys)
+      if (!used.contains(key))
+        ConventionViolation(
+          path: arbPath,
+          line: lineInfo.getLocation(arbSource.indexOf('"$key"')).lineNumber,
+          rule: ConventionRule.unusedTranslationKey,
+        ),
+  ];
+}
+
+Set<String> _identifiersOf(String source) {
+  final unit = parseString(content: source, throwIfDiagnostics: false).unit;
+  final collector = _IdentifierCollector();
+  unit.accept(collector);
+  return collector.names;
+}
+
+class _IdentifierCollector extends RecursiveAstVisitor<void> {
+  final names = <String>{};
+
+  @override
+  void visitSimpleIdentifier(SimpleIdentifier node) {
+    names.add(node.name);
+    super.visitSimpleIdentifier(node);
+  }
 }
 
 List<ConventionViolation> checkSource({
