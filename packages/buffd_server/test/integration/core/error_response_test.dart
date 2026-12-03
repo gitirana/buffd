@@ -1,4 +1,5 @@
 @Tags(['integration'])
+@Timeout(Duration(minutes: 2))
 library;
 
 import 'dart:convert';
@@ -27,7 +28,7 @@ void main() {
   setUpAll(() async {
     logLines = [];
     pod = buildServerpod(
-      ['--mode', 'test'],
+      ['--mode', 'test', '--apply-migrations'],
       logger: JsonLogger(write: logLines.add),
       rateLimiter: RateLimiter(limit: _limit),
       configOverride: (config) => config.copyWith(runMode: 'staging'),
@@ -38,7 +39,7 @@ void main() {
           ? throw const _UnexpectedFailure()
           : next(request),
     );
-    await pod.start();
+    await pod.start(runInGuardedZone: false);
     client = HttpClient();
   });
 
