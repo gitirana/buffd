@@ -4,10 +4,27 @@
 
 1. Toda feature começa por uma spec em `specs/NNN-nome/` gerada com o Spec Kit.
 2. Features com interface passam pelo [fluxo de design](docs/design/fluxo-de-design.md) antes do `/speckit-plan`.
-3. Crie a branch com o mesmo nome da pasta da spec: `NNN-nome`.
+3. Crie a branch seguindo a convenção abaixo.
 4. Implemente seguindo `tasks.md`, com testes antes do código na camada de domínio.
 5. Abra um PR para a `main` usando o template. O CI precisa passar.
 6. Merge com squash; a mensagem final segue o padrão de commits.
+
+Issues novas usam os formulários de feature, bug, chore ou design. Falhas de segurança seguem o [SECURITY.md](SECURITY.md), e a convivência segue o [código de conduta](CODE_OF_CONDUCT.md).
+
+## Branches
+
+| Caso | Padrão | Exemplo |
+| --- | --- | --- |
+| Spec (specify, clarify, plan e tasks) | `NNN-nome`, igual à pasta da spec | `004-biblioteca-diario` |
+| Tarefa ou issue avulsa | `tipo/numero-descricao` | `feat/34-quick-log-sheet` |
+
+O `tipo` é `feat`, `fix`, `chore`, `docs`, `test` ou `refactor`, e o número é o da issue.
+
+## Proteção da `main`
+
+- Ninguém faz push direto na `main`, nem administradores: toda mudança entra por PR.
+- O merge exige os checks `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` verdes, com a branch atualizada.
+- O histórico é linear: só squash, sem merge commits.
 
 ## Padrão de commits
 

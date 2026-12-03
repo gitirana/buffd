@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Formulários de issue para feature, bug, chore e design (issue em branco desligada), `CODEOWNERS`, `SECURITY.md` com relato privado de vulnerabilidades ativo e `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1)
+- `CONTRIBUTING.md` com a convenção de branches (`NNN-nome` para specs, `tipo/numero-descricao` para tarefas) e as regras da `main`
 - Homologação no ar: servidor `buffd-api` no Render (plano Free, auto-deploy depois do CI), banco no Neon com o papel `buffd_app` sem privilégios e TLS obrigatório, projetos `buffd-app` e `buffd-server` no Sentry sem armazenar IP, e a web publicada apontando para o Render pela variável `API_URL`
 - ADRs 0013 (homologação gratuita com Render, Neon e GitHub Pages), 0014 (Sentry e logs JSON) e 0015 (tokens gerados e verificações próprias no CI)
 - README com o passo a passo para rodar app, servidor, catálogo e testes, a tabela de ambientes e os links da web e do catálogo publicados; `config/passwords.example.yaml` como modelo das senhas locais
@@ -60,6 +62,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Alterado
 
+- A `main` passa a exigir PR e histórico linear, também para administradores; o repositório aceita só merge com squash, com o título do PR como mensagem, e apaga a branch depois do merge
 - Área de toque mínima de 48 px no Button, no TextField, na ação do Toast e nos ícones e avatar da TopBar, sem mudar o desenho; a TopBar mantém 56 e 48 px de altura e ganhou `avatarLabel`
 - Rótulo do Button reduz com reticências quando falta espaço, em vez de estourar a linha
 - Modelo de PR movido para `.github/pull_request_template.md`, onde o GitHub o aplica; README sem links quebrados, com as telas de Início e a página de cores do catálogo no lugar dos GIFs que entram depois do M1

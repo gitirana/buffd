@@ -1,0 +1,49 @@
+name: Feature
+description: Funcionalidade nova ou mudança de comportamento do produto
+title: "[Feature] "
+labels: ["type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Features do produto passam pelo Spec Kit. Confira o roteiro em `specs/README.md` antes de abrir.
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que o jogador consegue fazer e por que isso importa.
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      description: Pasta da spec, se já existir.
+      placeholder: specs/004-biblioteca-diario/
+  - type: textarea
+    id: requisitos
+    attributes:
+      label: Requisitos relacionados
+      description: IDs de `docs/requisitos-mvp.md` (RF e RNF).
+      placeholder: RF12, RF13
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Um por linha, verificáveis.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      multiple: true
+      options:
+        - app
+        - backend
+        - design-system
+        - infra
+        - integracoes
+        - gamificacao
