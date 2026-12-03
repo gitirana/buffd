@@ -5,7 +5,7 @@ apiServer:
   publicScheme: https
 
 database:
-  host: NEON_HOST
+  host: ep-wild-field-becrl2q5.c-9.us-east-2.aws.neon.tech
   port: 5432
   name: buffd
   user: buffd_app
