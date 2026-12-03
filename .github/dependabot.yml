@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: pub
+    directories:
+      - /
+      - /packages/buffd_server
+      - /packages/buffd_flutter
+      - /packages/buffd_flutter/widgetbook
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "[setup][-]"
+    groups:
+      pub-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "[setup][-]"
+    groups:
+      actions:
+        patterns:
+          - "*"

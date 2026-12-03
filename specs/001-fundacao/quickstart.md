@@ -65,7 +65,8 @@ curl -sI https://<servico>.onrender.com/            # 200 por HTTPS
 curl -s  http://<servico>.onrender.com/ -o /dev/null -w "%{http_code}"   # redireciona para HTTPS
 nmap -Pn -p 8081,8082 <servico>.onrender.com        # portas fechadas ou filtradas
 psql "postgresql://buffd_app@<host-neon>/buffd?sslmode=disable"         # recusado
-# chamar health.check 70 vezes em menos de 1 minuto, pelo formato de rota confirmado na T064: aparece a recusa por limite (429)
+for i in $(seq 70); do curl -s -o /dev/null -w "%{http_code}
+" -X POST https://<servico>.onrender.com/health/check -H "Content-Type: application/json" -d '{}'; done | sort | uniq -c   # 60 respostas 200 e 10 recusas 429
 ```
 
 Conferir também: `git log -p | grep -iE "password|secret"` sem valores reais; alertas do Dependabot e secret scanning ativos; painel de faturamento das plataformas sem cartão ou com teto zero.
