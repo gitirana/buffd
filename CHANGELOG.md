@@ -6,6 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Limite de 60 requisições por minuto por IP em todos os endpoints do servidor (`RATE_LIMIT_PER_MINUTE`), com o IP do primeiro valor de `X-Forwarded-For` e recusa 429
+- Homologação: `Dockerfile` do servidor no modo `staging` com a porta `PORT` do Render, migrações na subida e usuário sem privilégios; `config/staging.yaml` para o Neon com TLS obrigatório, Redis, Insights e servidor web desligados e sem senhas
+- Dependabot semanal para `pub` (workspace e pacotes) e GitHub Actions
 - Monitoramento de erros com Sentry no app (`lib/core/errors/`) e no servidor (`lib/src/core/monitoring/`): desligado sem `SENTRY_DSN`, ambiente `staging`, release e erro de teste com `SENTRY_TEST_ERROR`, removendo antes do envio os cabeçalhos `Authorization` e `Cookie`, o corpo e a query da requisição, o IP e o e-mail, e as chaves com `password`, `token`, `secret` ou `email`
 - Log JSON no stdout do servidor para cada requisição (nível, horário, endpoint sem query, duração, status e id da requisição) e para cada erro (só o tipo do erro, sem a mensagem)
 - Verificação de textos em pt-BR: teste de que o app abre em `pt_BR` com os textos do `app_pt.arb`, `flutter gen-l10n` no job `analyze` do CI falhando com arquivos gerados desatualizados ou mensagem não traduzida, descrição obrigatória em toda chave e regra de chave sem uso no verificador de convenções
