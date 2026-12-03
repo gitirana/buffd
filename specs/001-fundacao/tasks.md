@@ -164,11 +164,11 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 - [X] T067 [P] [US3] Criar `server/Dockerfile` (build AOT, porta `PORT`, `--mode staging --apply-migrations`) e `server/config/staging.yaml` com host, banco e usuário do Neon, `sslmode` obrigatório, `redis.enabled: false` e sem senhas (contracts/ci-deploy.md, FR-031, FR-032) · #39
 - [X] T068 [US3] Criar `.github/workflows/deploy.yml` disparado pelo `ci.yml` verde na `main`: job `web` (app em `/` com `--base-href /buffd/`, `API_URL` e `SENTRY_DSN` de variáveis do repositório, Widgetbook em `/catalogo/`, publicação com `actions/deploy-pages` via OIDC) e job `android` (artefato `app-release.apk`, 30 dias), com permissões mínimas e actions fixadas por SHA (FR-021, FR-022, FR-035) · #10
 - [X] T069 [P] [US3] Criar `.github/dependabot.yml` para `pub` (cada pacote) e `github-actions` (FR-034) · #39
-- [ ] T070 [US3] **(manual)** GitHub: Pages com origem "GitHub Actions"; ambiente `github-pages` restrito à `main`; secret scanning, push protection e alertas do Dependabot ativos; variável de repositório `API_URL` (FR-033, FR-034) · #39
-- [ ] T071 [US3] **(manual)** Neon, plano gratuito sem cartão: projeto de homologação, banco `buffd`, papel `buffd_app` sem `CREATEROLE`/`CREATEDB`, senha gerada com 32+ caracteres; copiar o host para `server/config/staging.yaml` (FR-030, FR-032, FR-038) · #39
-- [ ] T072 [US3] **(manual)** Render, plano gratuito sem cartão: Web Service com o `server/Dockerfile`, variáveis `SERVERPOD_PASSWORD_database` e `SERVERPOD_PASSWORD_serviceSecret`, auto-deploy "After CI checks pass" na `main`, health check em `/` (FR-029, FR-030, FR-033) · #39
+- [X] T070 [US3] **(manual)** GitHub: Pages com origem "GitHub Actions"; ambiente `github-pages` restrito à `main`; secret scanning, push protection e alertas do Dependabot ativos; variável de repositório `API_URL` (FR-033, FR-034) · #39
+- [X] T071 [US3] **(manual)** Neon, plano gratuito sem cartão: projeto de homologação, banco `buffd`, papel `buffd_app` sem `CREATEROLE`/`CREATEDB`, senha gerada com 32+ caracteres; copiar o host para `server/config/staging.yaml` (FR-030, FR-032, FR-038) · #39
+- [X] T072 [US3] **(manual)** Render, plano gratuito sem cartão: Web Service com o `server/Dockerfile`, variáveis `SERVERPOD_PASSWORD_database` e `SERVERPOD_PASSWORD_serviceSecret`, auto-deploy "After CI checks pass" na `main`, health check em `/` (FR-029, FR-030, FR-033) · #39
 - [X] T073 [US3] **(manual)** Proteção da `main` com os checks obrigatórios `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` (FR-020, SC-004); o restante da proteção (histórico linear, push direto) segue na #4 · #10
-- [ ] T074 [US3] Validar quickstart.md §6 e §7 na homologação (merge bloqueado com check falhando, HTTPS, portas 8081/8082 fechadas, banco recusando sem TLS, 429 no limite, nenhum segredo no histórico, nenhuma cobrança possível) e anotar o resultado no PR (SC-004, SC-005, SC-009, SC-010, SC-011) · #39
+- [X] T074 [US3] Validar quickstart.md §6 e §7 na homologação (merge bloqueado com check falhando, HTTPS, portas 8081/8082 fechadas, banco recusando sem TLS, 429 no limite, nenhum segredo no histórico, nenhuma cobrança possível) e anotar o resultado no PR (SC-004, SC-005, SC-009, SC-010, SC-011) · #39
 
 **Checkpoint**: US1–US3 funcionam; a homologação está no ar
 
@@ -191,8 +191,8 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 - [X] T078 [US4] Implementar `server/lib/src/core/monitoring/` (Sentry com `SENTRY_DSN` do ambiente, remoção dos campos de data-model.md `ErrorReport`, `environment: staging`, `release`, desligado sem DSN, erro de teste quando `SENTRY_TEST_ERROR=true` ao subir) até T075 passar (FR-023, FR-025, FR-026) · #11
 - [X] T079 [US4] Implementar `server/lib/src/core/logging/` com log JSON no stdout por requisição e erro até T077 passar (FR-024) · #11
 - [X] T080 [US4] Implementar `app/lib/core/errors/` (Sentry no `bootstrap.dart` com DSN de `--dart-define`, `sendDefaultPii: false`, remoção dos campos de data-model.md `ErrorReport`, `FlutterError.onError` e `PlatformDispatcher.onError`, erro de teste com `SENTRY_TEST_ERROR`) até T076 passar · #11
-- [ ] T081 [US4] **(manual)** Sentry, plano Developer gratuito: projetos `buffd-app` e `buffd-server`, domínios permitidos do app restritos a `gitirana.github.io`, `SENTRY_DSN` no Render e como variável de repositório · #11
-- [ ] T082 [US4] Validar quickstart.md §8 e anotar o resultado no PR (SC-006) · #11
+- [X] T081 [US4] **(manual)** Sentry, plano Developer gratuito: projetos `buffd-app` e `buffd-server`, domínios permitidos do app restritos a `gitirana.github.io`, `SENTRY_DSN` no Render e como variável de repositório · #11
+- [X] T082 [US4] Validar quickstart.md §8 e anotar o resultado no PR (SC-006) · #11
 
 **Checkpoint**: US1–US4 funcionam
 
@@ -218,7 +218,7 @@ Mesmo contrato, em `app/lib/core/design_system/patterns/`.
 - [X] T087 [P] Escrever `docs/adr/0015-tokens-e-verificacoes.md` a partir de research.md R8 e R11 · #40
 - [X] T088 Atualizar `README.md`: preparação do ambiente, como rodar app, servidor e testes, links da web e do catálogo publicados, linhas dos ADRs 0013–0015 (FR-027, FR-028) · #40
 - [X] T089 Atualizar `docs/roadmap.md` e `CHANGELOG.md` e registrar a 001 em `docs/interno/diario.md` e `docs/interno/estudo-de-caso.md` (local, fora do git) · #40
-- [ ] T090 Rodar o quickstart.md completo num clone limpo e anotar no PR o tempo até o status "disponível" (SC-001) · #40
+- [X] T090 Rodar o quickstart.md completo num clone limpo e anotar no PR o tempo até o status "disponível" (SC-001) · #40
 
 ---
 

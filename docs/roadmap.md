@@ -12,7 +12,7 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 
 ## Onde estamos
 
-**Etapa 4, preparação do desenvolvimento.** O código da spec 001 (fundação) está pronto: monorepo, tela de status, design system no Flutter, CI, publicação da web e do catálogo, monitoramento e controles de segurança. Faltam as contas do Neon, do Render e do Sentry e a validação da homologação no ar.
+**Etapa 4, preparação do desenvolvimento.** A spec 001 (fundação) está concluída e a homologação está no ar: a [web](https://gitirana.github.io/buffd/) mostra "Servidor disponível" vindo do Render, com banco no Neon e erros no Sentry. Falta padronizar o repositório (#4) para fechar o pré-desenvolvimento.
 
 | Etapa | Objetivo | Status |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 | 1. Arquitetura e processo | Engenharia | Feita, falta o `specify init` (etapa 4) |
 | 2. Fundamentos de design | Produto e engenharia | Feita |
 | 3. Design do fluxo principal | Produto | Feita |
-| 4. Preparação do desenvolvimento | Produto e engenharia | Em andamento: código da spec 001 pronto, falta a homologação no ar |
+| 4. Preparação do desenvolvimento | Produto e engenharia | Em andamento: spec 001 concluída e homologação no ar, falta a #4 |
 | 5. Desenvolvimento do MVP | Produto | Pendente |
 | 6. Lançamento | Produto | Pendente |
 | 7. Lançamento público | Comunidade | Pendente |
@@ -37,7 +37,8 @@ Faltam:
 3. ~~Protótipo do fluxo principal com animações e mapa de navegação~~ — feito.
 4. ~~**Spec Kit:** `specify init`, recolocar a constitution e colar a seção "Design" no modelo de spec~~ — feito (#2).
 5. ~~**Spec 001 (fundação):** specify, clarify, plan e tasks~~ — feito (#5); código entregue nas sub-issues #6–#11 e #37–#40.
-6. **Homologação no ar:** projeto do Neon (T071), serviço do Render (T072), projetos do Sentry (T081), variável `API_URL` e as validações T074, T082 e T090.
+6. ~~**Homologação no ar:** Neon, Render, Sentry, `API_URL` e as validações T074, T082 e T090~~ — feito (#39, #11, #40).
+7. **Repositório padronizado:** issue forms, `CODEOWNERS`, `SECURITY.md`, `CODE_OF_CONDUCT.md` e convenção de branches (#4).
 
 ## Etapas
 
@@ -93,8 +94,8 @@ Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), 
 | Spec 001 fundação: monorepo, Serverpod, tokens e componentes no código | Spec 001 planejada | Feito (#6–#10, #37, #38) |
 | Componentes do design system no Flutter (Icon e 14 componentes do Figma) com golden tests nos dois temas | Tokens no código | Feito (#8); use cases no Widgetbook no #9 |
 | 11 padrões do Figma no Flutter, teste de acessibilidade de todos os widgets e `code-connect.md` completo | Componentes no código | Feito (#38); ajuste do contraste de `text/secondary` sobre `primary/subtle` no Cozy (4,498:1) pendente no Figma |
-| Homologação gratuita (Render, Neon, GitHub Pages) com segurança de mercado | Spec 001 | Código feito (#39): limite por IP, erro genérico, Dockerfile, `staging.yaml` e Dependabot; GitHub configurado (Pages pelo Actions, `github-pages` só na `main`, Dependabot e checks obrigatórios na `main`). Pendente: Neon, Render, `API_URL` e validação (T071, T072, T074) |
-| Monitoramento de erros e logs estruturados | Spec 001 | Código feito (#11): Sentry no app e no servidor e log JSON por requisição. Pendente: projetos no Sentry e validação (T081, T082) |
+| Homologação gratuita (Render, Neon, GitHub Pages) com segurança de mercado | Spec 001 | Feito (#39): limite por IP, erro genérico, Dockerfile e Dependabot; Neon (`buffd-homologacao`, papel `buffd_app` sem privilégios), Render (`buffd-api`, Free, auto-deploy após o CI) e `API_URL`; quickstart §6 e §7 validados |
+| Monitoramento de erros e logs estruturados | Spec 001 | Feito (#11): Sentry no app e no servidor e log JSON por requisição; projetos `buffd-app` e `buffd-server` com IP não armazenado; erros de teste recebidos (quickstart §8) |
 | Textos em pt-BR verificados no CI | Spec 001 | Feito (#37) |
 | Classes de tokens do Flutter geradas a partir de `design/tokens/temas.json` | Spec 001 | Feito ([ADR 0015](adr/0015-tokens-e-verificacoes.md)) |
 | CI (análise, formatação, testes, cobertura) e deploy da web a cada merge | Spec 001 | Feito (#10); web e catálogo no GitHub Pages |
