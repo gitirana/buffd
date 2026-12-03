@@ -13,7 +13,7 @@
 
 ![Tela de Início no celular nos estados padrão, vazio, carregando e XP ganho](docs/assets/fase1-inicio-mobile.png)
 
-**Demo web e APK Android:** em breve · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
+**[App web](https://gitirana.github.io/buffd/)** · **[Catálogo do design system](https://gitirana.github.io/buffd/catalogo/)** · **[APK Android](https://github.com/gitirana/buffd/actions/workflows/deploy.yml)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
 
 ---
 
@@ -70,36 +70,77 @@ Detalhes em [docs/architecture](docs/architecture): diagramas C4, modelo de dado
 
 ## Como rodar
 
-Pré-requisitos: Flutter (stable), Docker e Melos.
+Pré-requisitos: Flutter stable com Dart 3.14, [Melos](https://melos.invertase.dev), a [CLI do Serverpod](https://docs.serverpod.dev) e o Chrome. O Docker só é necessário para os testes de integração do servidor.
 
 ```bash
 git clone https://github.com/gitirana/buffd.git
 cd buffd
+dart pub global activate melos
 melos bootstrap
 ```
 
+As senhas locais ficam em `packages/buffd_server/config/passwords.yaml`, fora do git. Copie o modelo e troque os valores:
+
+```bash
+cp packages/buffd_server/config/passwords.example.yaml packages/buffd_server/config/passwords.yaml
+```
+
+Servidor, com o Postgres embutido do Serverpod no modo de desenvolvimento:
+
 ```bash
 cd packages/buffd_server
-docker compose up -d
 dart bin/main.dart --apply-migrations
 ```
+
+App, em outro terminal:
 
 ```bash
 cd packages/buffd_flutter
 flutter run -d chrome
 ```
 
-Variáveis de ambiente necessárias estão em `packages/buffd_server/config/passwords.example.yaml`.
+A tela de status mostra "Verificando o servidor…" e depois "Servidor disponível" com a versão. Com o servidor parado, "Tentar de novo" leva a "Servidor indisponível". Para apontar o app para outro servidor, use `--dart-define=API_URL=<url>`.
+
+Catálogo do design system:
+
+```bash
+cd packages/buffd_flutter/widgetbook
+flutter run -d chrome
+```
+
+O roteiro completo de validação está no [quickstart da spec 001](specs/001-fundacao/quickstart.md).
 
 ## Testes
 
+Os testes de integração do servidor usam um PostgreSQL real em container. Copie `packages/buffd_server/.env.example` para `.env`, com a mesma senha de `test.database` do `passwords.yaml`, e suba o banco:
+
 ```bash
+cd packages/buffd_server
+docker compose up -d
+```
+
+Na raiz do repositório:
+
+```bash
+melos run analyze
+melos run format
 melos run test
 melos run test:golden
 melos run coverage
 ```
 
-A camada de domínio tem cobertura mínima de 80%, verificada no CI. Os testes de integração do servidor usam um PostgreSQL real em container.
+O `analyze` também roda as verificações próprias do projeto: import interno entre features, texto literal, valor visual literal fora dos tokens e chave de tradução sem uso ([ADR 0015](docs/adr/0015-tokens-e-verificacoes.md)). Os goldens de referência são gerados no Ubuntu do CI, então podem divergir em outros sistemas.
+
+## Ambientes
+
+| Ambiente | App | Servidor | Banco | Erros |
+| --- | --- | --- | --- | --- |
+| Local | `flutter run` | `dart bin/main.dart` | Postgres embutido do Serverpod | Sentry desligado |
+| Homologação | [GitHub Pages](https://gitirana.github.io/buffd/) | Render, modo `staging` | Neon com TLS | Sentry, ambiente `staging` |
+
+A cada merge verde na `main`, o `deploy.yml` publica a web e o catálogo e gera o APK, e o Render publica o servidor. Tudo roda em planos gratuitos, sem cartão ([ADR 0013](docs/adr/0013-homologacao-gratuita.md)). Os erros vão para o Sentry sem dados pessoais, e o servidor grava logs JSON de cada requisição ([ADR 0014](docs/adr/0014-monitoramento-e-logs.md)).
+
+A `main` só aceita merge com os checks `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` verdes. A cobertura da camada de domínio do app e do servidor precisa ficar em 80% ou mais.
 
 ## Como o projeto é construído
 
@@ -137,6 +178,9 @@ Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nome
 | [0010](docs/adr/0010-figma-temas-como-modos.md) | Temas como modos e uma página por componente no Figma |
 | [0011](docs/adr/0011-tipografia-e-icones-por-tema.md) | Tipografia por tema e ícones da Tabler |
 | [0012](docs/adr/0012-interface-minimalista.md) | Interface minimalista |
+| [0013](docs/adr/0013-homologacao-gratuita.md) | Homologação gratuita com Render, Neon e GitHub Pages |
+| [0014](docs/adr/0014-monitoramento-e-logs.md) | Monitoramento com Sentry e logs JSON no servidor |
+| [0015](docs/adr/0015-tokens-e-verificacoes.md) | Tokens gerados do Figma e verificações próprias no CI |
 
 ## Créditos
 
