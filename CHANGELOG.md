@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Verificação de textos em pt-BR: teste de que o app abre em `pt_BR` com os textos do `app_pt.arb`, `flutter gen-l10n` no job `analyze` do CI falhando com arquivos gerados desatualizados ou mensagem não traduzida, descrição obrigatória em toda chave e regra de chave sem uso no verificador de convenções
 - CI no GitHub Actions (`ci.yml`) com os jobs `analyze`, `format`, `tokens`, `test-app`, `golden`, `test-server` (Postgres em container) e `coverage` (domínio do app e do servidor ≥ 80%), actions fixadas por SHA e sem segredos; badge de status no README
 - Publicação a cada merge verde na `main` (`deploy.yml`): web em `/buffd/` e catálogo em `/buffd/catalogo/` no GitHub Pages via OIDC, e `app-release.apk` como artefato por 30 dias
 - App Flutter com ponto de entrada, `ProviderScope`, `go_router`, localização `pt_BR` e tema Gamer ou Cozy pela preferência salva ou pelo brilho do sistema

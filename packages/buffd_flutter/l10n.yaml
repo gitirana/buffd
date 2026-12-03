@@ -3,3 +3,5 @@ template-arb-file: app_pt.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 nullable-getter: false
+untranslated-messages-file: .dart_tool/untranslated_messages.json
+required-resource-attributes: true

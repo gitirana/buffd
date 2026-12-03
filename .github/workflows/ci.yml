@@ -33,6 +33,13 @@ jobs:
         run: |
           dart pub global activate melos 8.10.1
           echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
+      - name: Localizations generated from app_pt.arb with every message translated
+        working-directory: packages/buffd_flutter
+        run: |
+          flutter gen-l10n
+          dart format lib/l10n
+          git diff --exit-code -- lib/l10n
+          test "$(tr -d '[:space:]' < .dart_tool/untranslated_messages.json)" = "{}"
       - run: melos run analyze
 
   format:
