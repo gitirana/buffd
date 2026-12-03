@@ -12,7 +12,7 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 
 ## Onde estamos
 
-**Etapa 4, preparação do desenvolvimento.** A spec 001 (fundação) está concluída e a homologação está no ar: a [web](https://gitirana.github.io/buffd/) mostra "Servidor disponível" vindo do Render, com banco no Neon e erros no Sentry. Falta padronizar o repositório (#4) para fechar o pré-desenvolvimento.
+**Etapa 5, desenvolvimento do MVP.** A spec 001 (fundação) está concluída e a homologação está no ar: a [web](https://gitirana.github.io/buffd/) mostra "Servidor disponível" vindo do Render, com banco no Neon e erros no Sentry. Com o repositório padronizado (#4), o pré-desenvolvimento está fechado e o próximo passo é o M1, começando pela spec 002 (#13).
 
 | Etapa | Objetivo | Status |
 | --- | --- | --- |
@@ -20,8 +20,8 @@ Cada etapa abaixo serve pelo menos a um desses objetivos.
 | 1. Arquitetura e processo | Engenharia | Feita, falta o `specify init` (etapa 4) |
 | 2. Fundamentos de design | Produto e engenharia | Feita |
 | 3. Design do fluxo principal | Produto | Feita |
-| 4. Preparação do desenvolvimento | Produto e engenharia | Em andamento: spec 001 concluída e homologação no ar, falta a #4 |
-| 5. Desenvolvimento do MVP | Produto | Pendente |
+| 4. Preparação do desenvolvimento | Produto e engenharia | Feita |
+| 5. Desenvolvimento do MVP | Produto | Em andamento: M1, começando pela spec 002 (#13) |
 | 6. Lançamento | Produto | Pendente |
 | 7. Lançamento público | Comunidade | Pendente |
 | 8. Pós-MVP | Produto | Futuro |
@@ -38,7 +38,7 @@ Faltam:
 4. ~~**Spec Kit:** `specify init`, recolocar a constitution e colar a seção "Design" no modelo de spec~~ — feito (#2).
 5. ~~**Spec 001 (fundação):** specify, clarify, plan e tasks~~ — feito (#5); código entregue nas sub-issues #6–#11 e #37–#40.
 6. ~~**Homologação no ar:** Neon, Render, Sentry, `API_URL` e as validações T074, T082 e T090~~ — feito (#39, #11, #40).
-7. **Repositório padronizado:** issue forms, `CODEOWNERS`, `SECURITY.md`, `CODE_OF_CONDUCT.md` e convenção de branches (#4).
+7. ~~**Repositório padronizado:** issue forms, `CODEOWNERS`, `SECURITY.md`, `CODE_OF_CONDUCT.md` e convenção de branches~~ — feito (#4).
 
 ## Etapas
 
@@ -82,13 +82,14 @@ Faltam:
 | Animações no protótipo (clique, favoritar, XP, zerar com confete) | — | Feito |
 | Mapa de navegação do MVP no FigJam | — | Feito |
 
-### 4. Preparação do desenvolvimento — em andamento
+### 4. Preparação do desenvolvimento — feita
 
 Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), épico [#1](https://github.com/gitirana/buffd/issues/1).
 
 | Item | Depende de | Status |
 | --- | --- | --- |
 | Repositório público `gitirana/buffd`, GitHub Projects com marcos, épicos, campos e views | — | Feito |
+| Formulários de issue, `CODEOWNERS`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, convenção de branches e `main` com PR obrigatório e histórico linear | — | Feito (#4) |
 | `specify init --here --force --integration claude --script ps`, constitution e seção "Design" no modelo | — | Feito (#2) |
 | Spec 001 fundação: spec, plano e tarefas | `specify init` | Feito (#5) |
 | Spec 001 fundação: monorepo, Serverpod, tokens e componentes no código | Spec 001 planejada | Feito (#6–#10, #37, #38) |
@@ -102,7 +103,7 @@ Acompanhada no [GitHub Projects](https://github.com/users/gitirana/projects/2), 
 | Template de PR em `.github/` | Spec 001 | Feito |
 | Storybook do design system (Widgetbook) publicado na web | Componentes no código | Feito (#9, #10): publicado em [/buffd/catalogo/](https://gitirana.github.io/buffd/catalogo/) |
 
-### 5. Desenvolvimento do MVP — pendente
+### 5. Desenvolvimento do MVP — em andamento
 
 Cada marco segue specify → clarify → design (telas da fase correspondente) → plan → tasks → implement. O design de um marco é feito enquanto o anterior é programado.
 

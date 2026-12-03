@@ -1,0 +1,49 @@
+name: Design
+description: Telas, componentes ou variáveis no Figma
+title: "[Design] "
+labels: ["type: design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Siga `docs/design/fluxo-de-design.md`. Use só variáveis e componentes do design system; componente faltando volta para a etapa D0.
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Etapa do fluxo de design
+      options:
+        - D0 · Fundamentos
+        - D1 · Fluxo
+        - D2 · Wireframe
+        - D3 · Alta fidelidade
+        - D4 · Estados
+        - D5 · Protótipo
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      placeholder: specs/002-auth-perfil/
+  - type: textarea
+    id: telas
+    attributes:
+      label: Telas ou componentes
+      description: Frames no formato `NNN/Feature/Tela/Estado` ou nomes dos componentes.
+    validations:
+      required: true
+  - type: input
+    id: figma
+    attributes:
+      label: Link do Figma
+      placeholder: https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      placeholder: |
+        - [ ] Celular e web
+        - [ ] Temas Gamer e Cozy
+        - [ ] Estados vazio, carregando e erro
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+name: Bug
+description: Algo não funciona como a spec ou o design aprovado descrevem
+title: "[Bug] "
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema e o que você esperava ver.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir ...
+        2. Tocar em ...
+        3. Ver ...
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Onde
+      multiple: true
+      options:
+        - Web publicada (gitirana.github.io/buffd)
+        - Android
+        - iOS
+        - Local
+        - Servidor de homologação
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      description: Versão do servidor mostrada na tela de status ou commit.
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Capturas e logs
+      description: Não cole senhas, tokens nem dados pessoais.
+  - type: markdown
+    attributes:
+      value: |
+        Falha de segurança não entra aqui: siga o `SECURITY.md`.

@@ -1,0 +1,40 @@
+name: Chore
+description: Infraestrutura, ferramentas, dependências ou manutenção sem mudança de comportamento
+title: "[Chore] "
+labels: ["type: chore"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que muda e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: Tarefas
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      multiple: true
+      options:
+        - app
+        - backend
+        - design-system
+        - infra
+        - integracoes
+        - gamificacao
