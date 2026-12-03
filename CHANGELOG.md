@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Monitoramento de erros com Sentry no app (`lib/core/errors/`) e no servidor (`lib/src/core/monitoring/`): desligado sem `SENTRY_DSN`, ambiente `staging`, release e erro de teste com `SENTRY_TEST_ERROR`, removendo antes do envio os cabeçalhos `Authorization` e `Cookie`, o corpo e a query da requisição, o IP e o e-mail, e as chaves com `password`, `token`, `secret` ou `email`
+- Log JSON no stdout do servidor para cada requisição (nível, horário, endpoint sem query, duração, status e id da requisição) e para cada erro (só o tipo do erro, sem a mensagem)
 - Verificação de textos em pt-BR: teste de que o app abre em `pt_BR` com os textos do `app_pt.arb`, `flutter gen-l10n` no job `analyze` do CI falhando com arquivos gerados desatualizados ou mensagem não traduzida, descrição obrigatória em toda chave e regra de chave sem uso no verificador de convenções
 - CI no GitHub Actions (`ci.yml`) com os jobs `analyze`, `format`, `tokens`, `test-app`, `golden`, `test-server` (Postgres em container) e `coverage` (domínio do app e do servidor ≥ 80%), actions fixadas por SHA e sem segredos; badge de status no README
 - Publicação a cada merge verde na `main` (`deploy.yml`): web em `/buffd/` e catálogo em `/buffd/catalogo/` no GitHub Pages via OIDC, e `app-release.apk` como artefato por 30 dias
