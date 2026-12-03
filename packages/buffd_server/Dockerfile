@@ -14,7 +14,6 @@ RUN dart pub get
 
 WORKDIR /app/buffd_server
 RUN dart build cli --target bin/main.dart --output build
-RUN mv build/bundle/bin/main build/bundle/bin/server
 RUN mkdir -p config web migrations
 
 FROM alpine:latest
@@ -37,4 +36,4 @@ USER buffd
 
 EXPOSE 8080
 
-ENTRYPOINT ["/bin/sh", "-c", "SERVERPOD_API_SERVER_PORT=${PORT:-8080} exec ./bin/server --mode=$runmode --server-id=$serverid --logging=$logging --role=$role --apply-migrations"]
+ENTRYPOINT ["/bin/sh", "-c", "SERVERPOD_API_SERVER_PORT=${PORT:-8080} exec ./bin/main --mode=$runmode --server-id=$serverid --logging=$logging --role=$role --apply-migrations"]
