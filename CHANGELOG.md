@@ -6,6 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Homologação no ar: servidor `buffd-api` no Render (plano Free, auto-deploy depois do CI), banco no Neon com o papel `buffd_app` sem privilégios e TLS obrigatório, projetos `buffd-app` e `buffd-server` no Sentry sem armazenar IP, e a web publicada apontando para o Render pela variável `API_URL`
 - ADRs 0013 (homologação gratuita com Render, Neon e GitHub Pages), 0014 (Sentry e logs JSON) e 0015 (tokens gerados e verificações próprias no CI)
 - README com o passo a passo para rodar app, servidor, catálogo e testes, a tabela de ambientes e os links da web e do catálogo publicados; `config/passwords.example.yaml` como modelo das senhas locais
 - Proteção da `main` com os checks obrigatórios `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage`, valendo também para administradores
@@ -62,3 +63,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Área de toque mínima de 48 px no Button, no TextField, na ação do Toast e nos ícones e avatar da TopBar, sem mudar o desenho; a TopBar mantém 56 e 48 px de altura e ganhou `avatarLabel`
 - Rótulo do Button reduz com reticências quando falta espaço, em vez de estourar a linha
 - Modelo de PR movido para `.github/pull_request_template.md`, onde o GitHub o aplica; README sem links quebrados, com as telas de Início e a página de cores do catálogo no lugar dos GIFs que entram depois do M1
+
+### Corrigido
+
+- `Dockerfile` do servidor roda o executável com o nome gerado pelo `dart build cli` (`bin/main`); renomeado, ele não achava o próprio snapshot no Linux e o container saía com status 255
