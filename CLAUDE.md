@@ -26,14 +26,9 @@ Diário social de jogos (estilo Letterboxd) com rede social gamer. App Flutter p
 - Siga `docs/design/fluxo-de-design.md`. Use só variáveis e componentes do design system; componente faltando volta para a etapa D0.
 - Frames nomeados `NNN/Feature/Tela/Estado`. Não crie telas antes da identidade visual definida (ver `docs/roadmap.md`).
 
-## Documentação do projeto (obrigatória)
+## Documentação do projeto
 
-Ao concluir uma spec, um marco de design ou uma decisão relevante:
-
-1. Adicione uma entrada em `docs/interno/diario.md` usando o modelo do arquivo, incluindo o que a IA gerou e o que foi decidido pelo autor.
-2. Atualize a seção correspondente de `docs/interno/estudo-de-caso.md`, reescrevendo em vez de acumular.
-3. Atualize `docs/roadmap.md`: marque o que foi feito e registre o que ficou para depois.
-4. Atualize o `CHANGELOG.md`.
+Diário (`docs/interno/diario.md`), estudo de caso, `docs/roadmap.md` e `CHANGELOG.md` são atualizados pelo Antigravity CLI (`.\ia docs`) depois das entregas. Não os leia nem edite durante uma issue.
 
 ## Estrutura
 
@@ -77,19 +72,20 @@ dart run build_runner build --delete-conflicting-outputs
 flutter run -d chrome
 ```
 
-## Fluxo com o Spec Kit
+## Fluxo de trabalho
 
-1. `/speckit-specify` com a descrição da feature (prompts prontos em `specs/README.md`)
-2. `/speckit-clarify` para resolver ambiguidades
-3. Fluxo de design (D1–D5) e seção "Design" da spec preenchida
-4. `/speckit-plan` com as restrições técnicas da constitution
-5. `/speckit-checklist` (opcional) para revisar a qualidade dos requisitos
-6. `/speckit-tasks`
-7. `/speckit-analyze` para checar consistência entre spec, plano e tarefas
-8. `/speckit-implement`, depois `/speckit-converge` até reportar convergência
-9. Documentação do projeto (seção abaixo)
+Divisão entre Opus, subagentes, Antigravity CLI, Codex e scripts: `docs/workflow-ia.md`.
 
-Roteiro completo, com entradas, saídas e gates de cada etapa: `docs/interno/speckit/README.md`.
+- Spec nova: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze` aqui; spec, perguntas e sub-issues vêm do Antigravity CLI pelo `.\ia` (`scripts/ia/fluxo.py`).
+- Sub-issue: `/buffd-tarefa <N> <tipo> <descricao>`. Épico: `/speckit-issue <link>`.
+- `/speckit-converge` só uma vez, ao fim da spec.
+
+## Economia de contexto
+
+- Comece pela `.ai/pacotes/<N>.md`; leia arquivos de `specs/` só por seção.
+- Use o subagente `explorador` para localizar código e o `verificador` para format, analyze e testes. Não rode `melos` nem cole logs na conversa.
+- Figma só pelo `figma-extrator`, que grava a ficha em `specs/<NNN>/design/`.
+- Nunca leia `docs/assets/`, `pubspec.lock`, `packages/buffd_client/lib/src/protocol/`, `*.g.dart`, `*.freezed.dart` nem `goldens/`.
 
 ## Convenções
 
@@ -99,14 +95,5 @@ Roteiro completo, com entradas, saídas e gates de cada etapa: `docs/interno/spe
   - Tarefa sem issue: `[biblioteca-diario][T012]: ...`.
   - Fora de uma spec (setup, docs, ferramentas): `[setup][-]: ...`.
 - Toda mudança de arquitetura relevante gera um ADR novo em `docs/adr/`.
-
-## Trabalhar a partir de uma issue
-
-Use `/speckit-issue <link da issue>`. O comando lê a issue e a hierarquia no GitHub Projects ([gitirana/buffd](https://github.com/users/gitirana/projects/2)) e segue o caminho certo:
-
-- **Épico de spec:** specify, clarify, gate de design, plan, tasks e analyze, e cria uma sub-issue para cada tarefa.
-- **Tarefa:** branch `tipo/N-descricao`, `/speckit-implement` só das tarefas da issue, testes, PR com `Closes #N` e status no projeto.
-
-Ele depende do GitHub CLI logado com o escopo `project` (`scripts/setup-github-speckit.ps1`). Detalhes em `docs/interno/github-projects.md`.
 
 `docs/interno/` fica só na máquina, fora do repositório (`.gitignore`). Continue atualizando, mas nunca adicione a pasta ao git nem crie links para eles em arquivos públicos (README, CONTRIBUTING, CHANGELOG, docs).

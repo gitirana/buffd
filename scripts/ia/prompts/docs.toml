@@ -1,0 +1,16 @@
+description = "Atualiza diário, estudo de caso, roadmap e CHANGELOG depois de uma entrega"
+prompt = """
+Atualize a documentação do Buffd para a entrega: {{args}}
+
+Fonte do que aconteceu (não invente além disso):
+!{git log --oneline -30 main}
+!{gh pr list --repo gitirana/buffd --state merged --limit 10 --json number,title,mergedAt}
+
+Faça, nesta ordem:
+1. `docs/interno/diario.md`: nova entrada usando o modelo do próprio arquivo, separando o que a IA gerou do que o autor decidiu. Se não souber o que o autor decidiu, deixe "a confirmar pelo autor".
+2. `docs/interno/estudo-de-caso.md`: reescreva só a seção correspondente, sem acumular.
+3. `docs/roadmap.md`: marque o que foi feito e registre o que ficou para depois.
+4. `CHANGELOG.md`: entrada no formato já usado no arquivo, sem citar `docs/interno`.
+
+Mostre o diff resumido no fim. Não faça commit.
+"""

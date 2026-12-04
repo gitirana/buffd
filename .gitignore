@@ -27,3 +27,6 @@ pubspec_overrides.yaml
 **/goldens/windows/
 **/goldens/macos/
 **/goldens/linux/
+
+.ai/
+__pycache__/

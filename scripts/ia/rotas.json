@@ -1,0 +1,304 @@
+{
+  "acoes": {
+    "spec": {
+      "descricao": "Rascunho da spec e perguntas de clarificação",
+      "argumentos": [
+        "spec"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "toml": "scripts/ia/prompts/spec.toml",
+            "args": "{spec}"
+          },
+          "executores": [
+            "agy",
+            "sonnet"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Responda as perguntas em specs/{spec}-*/perguntas.md. Depois rode: python scripts/ia/fluxo.py clarificar {spec}"
+        }
+      ]
+    },
+    "clarificar": {
+      "descricao": "Incorpora as respostas do autor na spec",
+      "argumentos": [
+        "spec"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "Na spec specs/{spec}-*/spec.md, incorpore as respostas de specs/{spec}-*/perguntas.md numa seção '## Clarifications' com a data de hoje, ajuste os requisitos afetados e apague perguntas.md. Não mude o que não foi respondido."
+          },
+          "executores": [
+            "agy",
+            "sonnet"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Feature com interface: faça o fluxo de design D1–D5 no Figma e preencha a seção Design da spec com 'Status do design: Aprovado'. Depois rode: python scripts/ia/fluxo.py plano {spec}"
+        }
+      ]
+    },
+    "plano": {
+      "descricao": "Plan, tasks e analyze no Opus",
+      "argumentos": [
+        "spec"
+      ],
+      "etapas": [
+        {
+          "tipo": "gate",
+          "verifica": "design_aprovado",
+          "texto": "A seção Design de specs/{spec}-*/spec.md não está aprovada. Termine o fluxo de design antes do plano."
+        },
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "Para a spec specs/{spec}-*, rode /speckit-plan, depois /speckit-tasks e por fim /speckit-analyze. Corrija o que o analyze apontar e pare."
+          },
+          "executores": [
+            "opus-interativo"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Confira plan.md e tasks.md. Depois rode: python scripts/ia/fluxo.py subissues {spec} <número do épico>"
+        }
+      ]
+    },
+    "subissues": {
+      "descricao": "Agrupa tarefas em sub-issues e cria no GitHub",
+      "argumentos": [
+        "spec",
+        "epico"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "toml": "scripts/ia/prompts/subissues.toml",
+            "args": "{pasta_spec}"
+          },
+          "executores": [
+            "agy",
+            "haiku"
+          ]
+        },
+        {
+          "tipo": "confirmar",
+          "texto": "Revise .ai/subissues-{spec}.json. Criar as sub-issues no GitHub agora?"
+        },
+        {
+          "tipo": "script",
+          "comando": [
+            "python",
+            "scripts/ia/criar_subissues.py",
+            ".ai/subissues-{spec}.json",
+            "{epico}"
+          ]
+        },
+        {
+          "tipo": "script",
+          "comando": [
+            "bash",
+            "scripts/ia/projeto.sh",
+            "{epico}",
+            "Status",
+            "In progress"
+          ]
+        }
+      ]
+    },
+    "design": {
+      "descricao": "Fichas de implementação das telas a partir do Figma",
+      "argumentos": [
+        "spec"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "Use o subagente figma-extrator para cada tela da seção Design de specs/{spec}-*/spec.md que ainda não tenha ficha em specs/{spec}-*/design/. Responda só com a lista de fichas e de componentes ausentes."
+          },
+          "executores": [
+            "sonnet-interativo"
+          ]
+        }
+      ]
+    },
+    "tarefa": {
+      "descricao": "Implementa uma sub-issue no Opus com o pacote mínimo",
+      "argumentos": [
+        "issue",
+        "tipo",
+        "descricao"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "/buffd-tarefa {issue} {tipo} {descricao}"
+          },
+          "executores": [
+            "opus-interativo"
+          ]
+        }
+      ]
+    },
+    "revisar": {
+      "descricao": "Revisão da branch antes do PR",
+      "argumentos": [
+        "issue"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "saida": ".ai/revisao/{issue}.md",
+          "prompt": {
+            "texto": "Revise as mudanças da branch atual contra a main (git diff main...HEAD) seguindo AGENTS.md e .specify/memory/constitution.md. Liste no máximo 15 problemas reais no formato '- arquivo:linha — problema'. Não edite nada. Se não houver problemas, responda 'Sem apontamentos'."
+          },
+          "executores": [
+            "codex-leitura",
+            "agy",
+            "sonnet"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Leia .ai/revisao/{issue}.md. Se houver apontamentos procedentes, peça ao Opus na sessão da tarefa para corrigir só esses itens."
+        }
+      ]
+    },
+    "pr": {
+      "descricao": "Descrição do PR e abertura",
+      "argumentos": [
+        "issue",
+        "titulo"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "toml": "scripts/ia/prompts/pr.toml",
+            "args": "{issue}"
+          },
+          "executores": [
+            "agy",
+            "haiku"
+          ]
+        },
+        {
+          "tipo": "script",
+          "comando": [
+            "bash",
+            "scripts/ia/abrir-pr.sh",
+            "{issue}",
+            "{titulo}"
+          ]
+        }
+      ]
+    },
+    "entregar": {
+      "descricao": "Revisão e PR em sequência, depois de terminar a tarefa",
+      "argumentos": [
+        "issue",
+        "titulo"
+      ],
+      "encadeia": [
+        [
+          "revisar",
+          "{issue}"
+        ],
+        [
+          "confirmar",
+          "A revisão em .ai/revisao/{issue}.md está resolvida? Abrir o PR agora?"
+        ],
+        [
+          "pr",
+          "{issue}",
+          "{titulo}"
+        ]
+      ]
+    },
+    "docs": {
+      "descricao": "Diário, estudo de caso, roadmap e CHANGELOG",
+      "argumentos": [
+        "resumo"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "toml": "scripts/ia/prompts/docs.toml",
+            "args": "{resumo}"
+          },
+          "executores": [
+            "agy",
+            "haiku"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Confira o diff da documentação e faça o commit [setup][-] ou da feature."
+        }
+      ]
+    },
+    "pequena": {
+      "descricao": "Ajuste pequeno: avisos do analyze, ARB, Widgetbook, code-connect",
+      "argumentos": [
+        "descricao"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "Siga AGENTS.md. Tarefa pequena: {descricao}. Ao terminar, rode bash scripts/ia/verificar.sh e só conclua com todas as etapas OK."
+          },
+          "executores": [
+            "codex",
+            "sonnet"
+          ]
+        }
+      ]
+    },
+    "verificar": {
+      "descricao": "Format, analyze e testes com saída resumida",
+      "argumentos": [],
+      "etapas": [
+        {
+          "tipo": "script",
+          "comando": [
+            "bash",
+            "scripts/ia/verificar.sh"
+          ]
+        }
+      ]
+    },
+    "converge": {
+      "descricao": "Converge uma vez ao fim da spec",
+      "argumentos": [
+        "spec"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "/speckit-converge specs/{spec}-*"
+          },
+          "executores": [
+            "opus-interativo"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Se o converge criou tarefas novas, rode: python scripts/ia/fluxo.py subissues {spec} <épico>. Se convergiu, rode: python scripts/ia/fluxo.py docs \"spec {spec} concluída\""
+        }
+      ]
+    }
+  }
+}

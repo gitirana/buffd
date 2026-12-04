@@ -1,0 +1,29 @@
+description = "Agrupa as tarefas do tasks.md em sub-issues e grava o JSON para scripts/ia/criar_subissues.py"
+prompt = """
+Leia `{{args}}/tasks.md` e agrupe as tarefas ainda sem `· #N` em sub-issues do GitHub.
+
+Regras de agrupamento:
+- Um grupo = uma entrega revisável num PR (de 2 a 10 tarefas), sem misturar servidor e app quando não dependem um do outro.
+- Teste e implementação da mesma regra ficam no mesmo grupo.
+- Tarefas marcadas (manual) ficam num grupo próprio.
+- Respeite a ordem das fases; um grupo não pode depender de outro posterior.
+
+Grave `.ai/subissues-<NNN>.json` com exatamente este formato e nada mais:
+
+{
+  "spec": "specs/<NNN-nome>",
+  "spec_campo": "<NNN-nome>",
+  "issues": [
+    {
+      "titulo": "<frase curta em pt-BR>",
+      "corpo": "<objetivo em 1 a 2 frases>\\n\\n## Critérios de aceite\\n- ...\\n\\n## Tarefas\\nT005, T006, ...",
+      "labels": ["type: feature", "area: server", "spec-kit"],
+      "tarefas": ["T005", "T006"],
+      "priority": "P1",
+      "size": "M"
+    }
+  ]
+}
+
+Use só labels que já existem no repositório (rode `gh label list --repo gitirana/buffd --limit 100` se precisar). Mostre a lista de grupos em uma tabela curta e não crie nenhuma issue.
+"""
