@@ -32,6 +32,31 @@ A spec 002 tem 82 tarefas em 17 sub-issues. Com o fluxo antigo, cada sub-issue c
 
 Os limites do Gemini e do Codex gratuitos mudam com frequência. Quando um deles acabar no dia, a tarefa volta para o executor de cima na tabela (Codex → Gemini → Haiku → Opus), nunca direto para o Opus por padrão.
 
+## Fluxo automatizado
+
+`scripts/ia/fluxo.py` escolhe a IA de cada ação a partir de `scripts/ia/rotas.json`. No Windows, da raiz do repositório: `.\ia <ação> <argumentos>` (atalho para `python scripts/ia/fluxo.py`).
+
+| Comando | Executor (em ordem de tentativa) | O que sobra para você |
+| --- | --- | --- |
+| `ia spec 003` | Gemini CLI → Sonnet | responder `perguntas.md` |
+| `ia clarificar 003` | Gemini CLI → Sonnet | fluxo de design D1–D5 e aprovação da seção Design |
+| `ia plano 003` | Opus (sessão interativa), bloqueado se o design não estiver aprovado | conferir plan e tasks |
+| `ia subissues 003 <épico>` | Gemini CLI → Haiku, depois script | confirmar o JSON antes de criar as issues |
+| `ia design 003` | Sonnet (interativo, usa o Figma MCP) | — |
+| `ia tarefa 65 feat auth-servidor` | Opus (sessão interativa com `/buffd-tarefa`) | acompanhar e encerrar a sessão |
+| `ia revisar 65` | Codex CLI (somente leitura) → Gemini CLI → Sonnet | decidir quais apontamentos corrigir |
+| `ia pr 65 "<título>"` | Gemini CLI → Haiku, depois script | — |
+| `ia entregar 65 "<título>"` | revisar, confirmação, pr | confirmar que a revisão está resolvida |
+| `ia docs "<o que foi entregue>"` | Gemini CLI → Haiku | conferir o diff e commitar |
+| `ia pequena "<descrição>"` | Codex CLI → Sonnet | — |
+| `ia verificar` | script | — |
+| `ia converge 003` | Opus (sessão interativa) | — |
+
+- Quando um executor termina com erro de cota (429, quota, usage limit) ou não está instalado, o fluxo passa para o próximo da lista. Qualquer outro erro para o fluxo, para não gastar um modelo mais caro com um problema real.
+- O Opus nunca é fallback automático: as ações dele são as que exigem o Opus.
+- `ia rotas` lista as ações, `ia <ação> ... --simular` mostra o que seria executado e `ia uso` resume quantas vezes cada executor rodou ou foi pulado (`.ai/logs/fluxo.jsonl`).
+- Para mudar um executor, edite a lista `executores` da etapa em `rotas.json`; os comandos de cada executor ficam no topo de `fluxo.py`.
+
 ## Fluxo por spec (uma vez por feature)
 
 1. **Gemini CLI** `/buffd:spec 003` → `specs/003-*/spec.md` e `perguntas.md`.
