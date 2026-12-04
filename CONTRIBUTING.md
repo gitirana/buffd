@@ -25,6 +25,7 @@ O `tipo` é `feat`, `fix`, `chore`, `docs`, `test` ou `refactor`, e o número é
 - Ninguém faz push direto na `main`, nem administradores: toda mudança entra por PR.
 - O merge exige os checks `analyze`, `format`, `tokens`, `test-app`, `test-server` e `coverage` verdes, com a branch atualizada.
 - O histórico é linear: só squash, sem merge commits.
+- A branch do PR é apagada sozinha quando o PR é fechado: com merge, pela configuração do repositório; sem merge, pelo workflow `delete-closed-branch.yml`.
 
 ## Padrão de commits
 
