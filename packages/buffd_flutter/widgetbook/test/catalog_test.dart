@@ -88,6 +88,18 @@ void main() {
       'appstepper',
       'apptooltip',
       'favoritetoggle',
+      'appcheckbox',
+      'socialbutton',
+      'pageindicator',
+      'appswitch',
+      'listrow',
+      'apptabs',
+      'statitem',
+      'userrow',
+      'favoriteslot',
+      'callout',
+      'filedropzone',
+      'selectfield',
     });
   });
 

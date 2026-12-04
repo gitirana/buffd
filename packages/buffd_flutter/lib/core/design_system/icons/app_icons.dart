@@ -31,6 +31,20 @@ abstract final class AppIcons {
   static const IconData sun = TablerIcons.sun;
   static const IconData moon = TablerIcons.moon;
   static const IconData medal = TablerIcons.medal;
+  static const IconData upload = TablerIcons.upload;
+  static const IconData download = TablerIcons.download;
+  static const IconData fileText = TablerIcons.file_text;
+  static const IconData logout = TablerIcons.logout;
+  static const IconData ban = TablerIcons.ban;
+  static const IconData flag = TablerIcons.flag;
+  static const IconData trash = TablerIcons.trash;
+  static const IconData key = TablerIcons.key;
+  static const IconData lock = TablerIcons.lock;
+  static const IconData palette = TablerIcons.palette;
+  static const IconData chevronDown = TablerIcons.chevron_down;
+  static const IconData userPlus = TablerIcons.user_plus;
+  static const IconData infoCircle = TablerIcons.info_circle;
+  static const IconData alertTriangle = TablerIcons.alert_triangle;
 
   static const Map<String, IconData> all = {
     'home': home,
@@ -60,5 +74,19 @@ abstract final class AppIcons {
     'sun': sun,
     'moon': moon,
     'medal': medal,
+    'upload': upload,
+    'download': download,
+    'file-text': fileText,
+    'logout': logout,
+    'ban': ban,
+    'flag': flag,
+    'trash': trash,
+    'key': key,
+    'lock': lock,
+    'palette': palette,
+    'chevron-down': chevronDown,
+    'user-plus': userPlus,
+    'info-circle': infoCircle,
+    'alert-triangle': alertTriangle,
   };
 }

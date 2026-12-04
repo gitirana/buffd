@@ -5,7 +5,7 @@ import 'package:buffd_flutter/core/design_system/tokens/app_tokens.g.dart';
 import 'package:buffd_flutter/core/design_system/tokens/app_typography.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum AppButtonVariant { primary, secondary, ghost }
+enum AppButtonVariant { primary, secondary, ghost, danger }
 
 enum AppButtonSize { medium, small }
 
@@ -138,12 +138,14 @@ class AppButtonView extends StatelessWidget {
       ? AppTypography.typographyBodyStrong(tokens)
       : AppTypography.typographyLabel(tokens);
 
-  Color _foreground(AppTokens tokens) {
-    if (state == AppButtonState.disabled) return tokens.colorTextDisabled;
-    return variant == AppButtonVariant.primary
-        ? tokens.colorPrimaryOn
-        : tokens.colorPrimaryText;
-  }
+  Color _foreground(AppTokens tokens) => switch ((variant, state)) {
+    (_, AppButtonState.disabled) => tokens.colorTextDisabled,
+    (AppButtonVariant.primary, _) => tokens.colorPrimaryOn,
+    (AppButtonVariant.danger, AppButtonState.pressed) =>
+      tokens.colorTintDangerText,
+    (AppButtonVariant.danger, _) => tokens.colorStatusOnDanger,
+    _ => tokens.colorPrimaryText,
+  };
 
   Color? _background(AppTokens tokens) => switch ((variant, state)) {
     (AppButtonVariant.primary, AppButtonState.normal) =>
@@ -151,6 +153,12 @@ class AppButtonView extends StatelessWidget {
     (AppButtonVariant.primary, AppButtonState.pressed) =>
       tokens.colorPrimaryHover,
     (AppButtonVariant.primary, AppButtonState.disabled) =>
+      tokens.colorBgSurfaceAlt,
+    (AppButtonVariant.danger, AppButtonState.normal) =>
+      tokens.colorStatusDanger,
+    (AppButtonVariant.danger, AppButtonState.pressed) =>
+      tokens.colorTintDangerBg,
+    (AppButtonVariant.danger, AppButtonState.disabled) =>
       tokens.colorBgSurfaceAlt,
     (_, AppButtonState.pressed) => tokens.colorPrimarySubtle,
     _ => null,
