@@ -34,14 +34,14 @@ Uma pessoa abre o Buffd pela primeira vez, vê a tela de boas-vindas e cria uma 
 **Acceptance Scenarios**:
 
 1. **Given** a tela de criar conta, **When** a pessoa informa e-mail, senha e data de nascimento válidos e marca o aceite dos termos e da política de privacidade, **Then** recebe um código por e-mail e vai para a tela de confirmar e-mail.
-1a. **Given** a tela de confirmar e-mail, **When** a pessoa digita o código certo dentro da validade, **Then** a conta é criada e ela segue para a configuração inicial; com código errado ou expirado, vê o erro e pode pedir outro.
-2. **Given** a tela de criar conta, **When** a pessoa tenta concluir sem marcar o aceite, **Then** o cadastro não é feito e o app indica que o consentimento é obrigatório.
-3. **Given** um e-mail já cadastrado, **When** alguém tenta criar outra conta com ele, **Then** o cadastro é recusado com uma mensagem que não confirma a quem o e-mail pertence.
-4. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário livre e marca uma ou mais plataformas, **Then** o perfil é criado com esses dados e ela chega à tela inicial do app.
-5. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário já em uso, **Then** o app avisa antes de concluir e sugere alternativas livres.
-6. **Given** uma conta criada, **When** a pessoa sai e entra de novo com e-mail e senha corretos, **Then** ela volta ao app já autenticada; com senha errada, vê uma mensagem genérica.
-7. **Given** a tela de recuperar senha, **When** a pessoa informa o e-mail da conta, **Then** recebe um código de uso único, com validade limitada, junto de um link que abre o app na tela de nova senha; ao salvar a senha nova, as sessões abertas são encerradas.
-8. **Given** a pessoa com sessão ativa, **When** ela fecha e reabre o app, **Then** continua autenticada sem precisar entrar de novo.
+2. **Given** a tela de confirmar e-mail, **When** a pessoa digita o código certo dentro da validade, **Then** a conta é criada e ela segue para a configuração inicial; com código errado ou expirado, vê o erro e pode pedir outro.
+3. **Given** a tela de criar conta, **When** a pessoa tenta concluir sem marcar o aceite, **Then** o cadastro não é feito e o app indica que o consentimento é obrigatório.
+4. **Given** um e-mail já cadastrado, **When** alguém tenta criar outra conta com ele, **Then** o cadastro é recusado com uma mensagem que não confirma a quem o e-mail pertence.
+5. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário livre e marca uma ou mais plataformas, **Then** o perfil é criado com esses dados e ela chega à tela inicial do app.
+6. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário já em uso, **Then** o app avisa antes de concluir e sugere alternativas livres.
+7. **Given** uma conta criada, **When** a pessoa sai e entra de novo com e-mail e senha corretos, **Then** ela volta ao app já autenticada; com senha errada, vê uma mensagem genérica.
+8. **Given** a tela de recuperar senha, **When** a pessoa informa o e-mail da conta, **Then** recebe um código de uso único, com validade limitada, junto de um link que abre o app na tela de nova senha; ao salvar a senha nova, as sessões abertas são encerradas.
+9. **Given** a pessoa com sessão ativa, **When** ela fecha e reabre o app, **Then** continua autenticada sem precisar entrar de novo.
 
 ---
 
@@ -59,7 +59,8 @@ Uma pessoa prefere não criar senha e entra com uma conta que já usa: Google, A
 2. **Given** uma conta criada por um provedor, **When** a pessoa entra de novo pelo mesmo provedor, **Then** ela chega ao app sem configuração inicial.
 3. **Given** uma conta por e-mail e senha, **When** a pessoa entra por um provedor que informa o mesmo e-mail verificado, **Then** o app pede a senha da conta existente antes de ligar o provedor a ela, em vez de criar uma conta duplicada.
 4. **Given** a pessoa cancela a autorização no provedor ou o provedor está fora do ar, **When** ela volta ao app, **Then** vê uma mensagem clara e pode tentar de novo ou usar outro método.
-5. **Given** a Steam não informa e-mail, **When** a pessoa cria a conta pela Steam, **Then** a conta funciona sem e-mail e a recuperação de acesso é feita pela própria Steam.
+5. **Given** a tela de entrar, **When** a pessoa usa um provedor cuja identidade ainda não tem conta, **Then** o app leva à tela de criar conta com um aviso (Toast informativo) para completar a data de nascimento e o aceite e continuar pelo mesmo provedor.
+6. **Given** a Steam não informa e-mail, **When** a pessoa cria a conta pela Steam, **Then** a conta funciona sem e-mail e a recuperação de acesso é feita pela própria Steam.
 
 ---
 
@@ -238,6 +239,7 @@ Página "002 Auth e perfil" do Figma. Cada tela tem uma seção Gamer e uma Cozy
 ### Protótipo
 
 - Fluxo: página Protótipo, fluxos "002 Gamer · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-8445)) e "002 Cozy · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-9087)).
+- Depois da configuração inicial, o app abre o Início vazio da spec 006 ([frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2042-10468)), já aprovado na fase 1, até a 006 entregar o Início completo.
 - Caminho principal: Boas-vindas (3 passos) → Criar conta → Confirmar e-mail → Nome de usuário → Plataformas → Tema → Início → Meu perfil → Editar perfil → Salvar volta ao Meu perfil.
 
 ### Decisões de design

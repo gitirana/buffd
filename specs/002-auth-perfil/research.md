@@ -82,7 +82,7 @@ Decisões técnicas da spec 002. Cada item traz a decisão, o motivo e as altern
 
 ## R14. Exclusão da conta
 
-- **Decision**: uma transação apaga perfil, plataformas, aceites, bloqueios feitos e recebidos, denúncias feitas, vínculos de Discord e Steam e o `AuthUser` (que leva as contas dos provedores do módulo e as sessões); o avatar é apagado do armazenamento logo depois. Denúncias contra a conta excluída perdem o vínculo com ela e guardam só motivo e data (FR-031). Tudo acontece na hora; o prazo de 24 horas da spec cobre a janela de restauração do Neon.
+- **Decision**: uma transação apaga perfil, plataformas, aceites, bloqueios feitos e recebidos, vínculos de Discord e Steam e o `AuthUser` (que leva as contas dos provedores do módulo e as sessões); o avatar é apagado do armazenamento logo depois. Denúncias feitas pela conta excluída ficam com `reporterId` nulo, para a análise continuar sem dado de quem denunciou. Denúncias contra a conta excluída ficam com `reportedId` nulo e `reportedUsername` trocado por "conta excluída", guardando só motivo, detalhes e data (FR-030, FR-031). Tudo acontece na hora; o prazo de 24 horas da spec cobre a janela de restauração do Neon.
 - **Rationale**: exclusão definitiva e imediata, como decidido; a transação impede estado parcial.
 - **Alternatives considered**: marcar como excluída e limpar depois (exigiria rotina agendada sem necessidade).
 

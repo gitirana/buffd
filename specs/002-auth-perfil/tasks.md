@@ -54,7 +54,7 @@ description: "Task list for 002-auth-perfil"
 - [ ] T013 Implementar `server/lib/src/features/auth/data/brevo_mailer.dart` até T007 passar
 - [ ] T014 Implementar `authConfig.enabledMethods` e `session.signOut`/`session.signOutEverywhere` em `server/lib/src/features/auth/endpoints/` até T008 passar (contracts/auth-endpoints.md, "Provedores ativos" e "Sessão")
 - [ ] T015 Criar `app/lib/core/auth/` com o gerenciador de sessão do `serverpod_auth_core_flutter` ligado ao cliente de `core/network`, um provider do estado de autenticação (sem sessão, com aceite pendente, sem perfil, pronto) e teste em `app/test/core/auth/auth_state_test.dart` escrito antes
-- [ ] T016 Reorganizar `app/lib/app/router.dart` com rotas públicas e guarda: sem sessão vai para Boas-vindas, aceite pendente para Novo aceite de termos, sem perfil para a configuração inicial, pronto para o Início; o Início usa o shell com BottomNavigation e um EmptyState até a spec 006; teste em `app/test/app/router_test.dart`
+- [ ] T016 Reorganizar `app/lib/app/router.dart` com rotas públicas e guarda: sem sessão vai para Boas-vindas, aceite pendente para Novo aceite de termos, sem perfil para a configuração inicial, pronto para o Início; o Início usa o shell com BottomNavigation e o estado vazio do frame `Tela/006/Inicio/Inicio/Vazio/Mobile` (seção Design da spec) até a spec 006; teste em `app/test/app/router_test.dart`
 
 **Checkpoint**: servidor com auth e sessão de 30 dias; app redireciona conforme o estado da conta
 
@@ -113,7 +113,7 @@ description: "Task list for 002-auth-perfil"
 - [ ] T040 [US2] Implementar `DiscordIdp` em `server/lib/src/features/auth/data/discord_idp.dart` no formato do `GitHubIdp` do módulo até T036 passar
 - [ ] T041 [US2] Implementar `SteamIdp` em `server/lib/src/features/auth/data/steam_idp.dart`, com o nome público pelo `GetPlayerSummaries`, até T037 passar
 - [ ] T042 [US2] Implementar os endpoints de Google, Apple, Discord e Steam em `server/lib/src/features/auth/endpoints/` com a regra de dados de cadastro na primeira entrada e de ligação por e-mail verificado, até T038 passar
-- [ ] T043 [US2] No app, ligar os SocialButtons de Criar conta e Entrar aos provedores ativos (`authConfig.enabledMethods`): Google e Apple pelo `serverpod_auth_idp_flutter`, Discord e Steam pelo `flutter_web_auth_2`; em Criar conta, o provedor exige data e aceite preenchidos; em Entrar, identidade nova leva a Criar conta com aviso para completar data e aceite; e-mail já usado pede a senha da conta existente, em `app/lib/features/auth/`, com testes de widget
+- [ ] T043 [US2] No app, ligar os SocialButtons de Criar conta e Entrar aos provedores ativos (`authConfig.enabledMethods`): Google e Apple pelo `serverpod_auth_idp_flutter`, Discord e Steam pelo `flutter_web_auth_2`; em Criar conta, o provedor exige data e aceite preenchidos; em Entrar, identidade nova leva a Criar conta com Toast Info para completar data e aceite (spec US2, cenário 5); e-mail já usado pede a senha da conta existente, em `app/lib/features/auth/`, com testes de widget
 - [ ] T044 [US2] **(manual)** Google Cloud: clientes OAuth de web, Android e iOS com as origens e retornos do app publicado; client IDs públicos no `--dart-define` do `deploy.yml` e segredo no `passwords.yaml` e no Render
 - [ ] T045 [US2] **(manual)** Discord Developer Portal: aplicação "Buffd" com os retornos da web publicada e de `buffd://`, `discordClientId` e `discordClientSecret` no Render
 - [ ] T046 [US2] **(manual)** Steam: chave da Web API (`steamWebApiKey`) no Render
@@ -157,7 +157,7 @@ description: "Task list for 002-auth-perfil"
 
 - [ ] T056 [P] [US4] Teste unitário da regra de bloqueio em `server/test/unit/features/safety/domain/block_policy_test.dart`: bloqueio em qualquer sentido esconde o perfil, bloquear a si mesmo é recusado (data-model.md `Block.blockerId`, `Block.blockedId`, FR-023)
 - [ ] T057 [P] [US4] Teste unitário da projeção do perfil em `server/test/unit/features/profile/domain/profile_projection_test.dart`: perfil privado visto por outra pessoa só com nome, avatar e visibilidade (FR-022)
-- [ ] T058 [US4] Teste de integração em `server/test/integration/features/safety/safety_test.dart`: `byUsername` com perfil público, privado, inexistente e bloqueado em cada sentido respondendo a mesma `ProfileUnavailableException`; `block`, `unblock` e `blocked`; `report` repetido com `alreadyReported` (contracts/profile-endpoints.md, contracts/account-endpoints.md, "Bloqueio" e "Denúncia", FR-026)
+- [ ] T058 [US4] Teste de integração em `server/test/integration/features/safety/safety_test.dart`: `byUsername` com perfil público, privado, inexistente e bloqueado em cada sentido respondendo a mesma `ProfileUnavailableException`; `block`, `unblock` e `blocked`; `report` repetido com `alreadyReported` e detalhes acima do limite de data-model.md `Report.details` recusados (contracts/profile-endpoints.md, contracts/account-endpoints.md, "Bloqueio" e "Denúncia", FR-026)
 
 ### Implementation for User Story 4
 
@@ -182,13 +182,13 @@ description: "Task list for 002-auth-perfil"
 - [ ] T064 [P] [US5] Teste unitário em `server/test/unit/features/account/domain/login_methods_test.dart`: desligar a última forma recusado, senha só para conta com e-mail, confirmação de identidade com mais de 5 minutos recusada (contracts/account-endpoints.md, "Formas de entrar", FR-011a, FR-011b)
 - [ ] T065 [US5] Teste de integração em `server/test/integration/features/account/legal_test.dart`: `legal.pending` depois de mudar a versão vigente, demais endpoints respondendo `TermsAcceptanceRequiredException`, `legal.accept` libera (FR-004)
 - [ ] T066 [US5] Teste de integração em `server/test/integration/features/account/login_methods_test.dart`: listar, ligar, desligar e `setPassword`, com `IdentityInUseException` e `LastLoginMethodException`
-- [ ] T067 [US5] Teste de integração em `server/test/integration/features/account/delete_account_test.dart`: depois de `account.delete`, nenhuma linha com o id da conta em `account`, `profile`, `profile_platform`, `terms_acceptance`, `block`, `discord_account`, `steam_account` nem nas tabelas do módulo; nenhum avatar no armazenamento; sessões revogadas; denúncias contra a conta mantidas sem `Report.reportedId` (data-model.md `Report.reportedId`, research.md R14, FR-030, FR-031, SC-006)
+- [ ] T067 [US5] Teste de integração em `server/test/integration/features/account/delete_account_test.dart`: depois de `account.delete`, nenhuma linha com o id da conta em `account`, `profile`, `profile_platform`, `terms_acceptance`, `block`, `discord_account`, `steam_account` nem nas tabelas do módulo; nenhum avatar no armazenamento; sessões revogadas; denúncias feitas pela conta mantidas com `Report.reporterId` nulo e denúncias contra ela com `Report.reportedId` nulo e `Report.reportedUsername` como "conta excluída" (data-model.md `Report.reporterId`, `Report.reportedId`, `Report.reportedUsername`, research.md R14, FR-030, FR-031, SC-006)
 
 ### Implementation for User Story 5
 
 - [ ] T068 [US5] Implementar `legal.current`, `legal.pending`, `legal.accept` e a verificação de aceite vigente em todos os endpoints autenticados, em `server/lib/src/features/account/`, até T065 passar
 - [ ] T069 [US5] Implementar `server/lib/src/features/account/domain/login_methods.dart` e os endpoints de formas de entrar até T064 e T066 passarem
-- [ ] T070 [US5] Implementar `account.delete` em uma transação, com o avatar apagado em seguida, até T067 passar
+- [ ] T070 [US5] Implementar `account.delete` em uma transação, anonimizando as denúncias como em data-model.md `Report.reporterId`, `Report.reportedId` e `Report.reportedUsername`, com o avatar apagado em seguida, até T067 passar
 - [ ] T071 [US5] Tela Configurações (com a folha "Sair de todos os aparelhos?" e "Sair") em `app/lib/features/account/presentation/settings_page.dart` com teste de widget e golden
 - [ ] T072 [US5] Tela Formas de entrar (padrão, ligando, última forma ativa, provedor já usado, erro) em `app/lib/features/account/presentation/login_methods_page.dart` com teste de widget e golden
 - [ ] T073 [P] [US5] Telas Aparência (Gamer, Cozy, sistema, na preferência local da 001) e Privacidade (público e privado por `profile.setVisibility`) em `app/lib/features/account/presentation/` com testes de widget e goldens (FR-021, FR-027)
@@ -207,7 +207,7 @@ description: "Task list for 002-auth-perfil"
 - [ ] T079 Publicar `docs/legal/` no GitHub Pages pelo `.github/workflows/deploy.yml` em `/buffd/termos/` e `/buffd/privacidade/` e apontar `legal.current` para essas URLs (research.md R12)
 - [ ] T080 **(manual)** Brevo: conta gratuita sem cartão, remetente verificado e `brevoApiKey` no Render; demais chaves do research.md R17 e peppers novos gerados no Render
 - [ ] T081 Validar quickstart.md completo na homologação e anotar o resultado no PR
-- [ ] T082 Atualizar o README (como rodar com as chaves locais), `docs/roadmap.md`, `CHANGELOG.md`, `docs/interno/diario.md` e `docs/interno/estudo-de-caso.md`
+- [ ] T082 Registrar no quickstart.md o procedimento manual de análise de denúncias (consulta ao banco, troca do avatar impróprio pelo padrão e mudança de `Report.status`) e atualizar o README (como rodar com as chaves locais), `docs/roadmap.md`, `CHANGELOG.md`, `docs/interno/diario.md` e `docs/interno/estudo-de-caso.md`
 
 ---
 

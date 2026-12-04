@@ -71,7 +71,7 @@ O perfil só existe depois da configuração inicial. Conta sem perfil volta par
 | --- | --- | --- |
 | `reporterId` | UUID? | nulo se quem denunciou excluiu a conta |
 | `reportedId` | UUID? | nulo se o denunciado excluiu a conta (FR-031) |
-| `reportedUsername` | string | nome do perfil no momento da denúncia |
+| `reportedUsername` | string | nome do perfil no momento da denúncia; vira "conta excluída" quando o denunciado exclui a conta (FR-030) |
 | `reason` | `ReportReason` | |
 | `details` | string? | até 500 caracteres (FR-025) |
 | `status` | `ReportStatus` | começa `pending` |
@@ -97,6 +97,6 @@ Contas dos provedores próprios, no formato das contas do módulo.
 
 ## Transições
 
-- **Conta**: criada (sem perfil) → configuração inicial concluída (com perfil) → excluída (todas as linhas acima apagadas na mesma transação; denúncias perdem o vínculo).
+- **Conta**: criada (sem perfil) → configuração inicial concluída (com perfil) → excluída (todas as linhas acima apagadas na mesma transação; nas denúncias, `reporterId` ou `reportedId` ficam nulos e `reportedUsername` vira "conta excluída").
 - **Sessão**: ativa → expira após 30 dias sem uso, ou é revogada ao sair, ao sair de todos, ao trocar a senha ou ao excluir a conta.
 - **Denúncia**: `pending` → `reviewed` ou `dismissed`, só pelo mantenedor.
