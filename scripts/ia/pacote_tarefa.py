@@ -139,7 +139,11 @@ def design(spec, texto):
 def montar(numero):
     pasta = achar_spec(numero)
     if not pasta:
-        sys.exit(f"Nenhuma tarefa com #{numero} em specs/*/tasks.md")
+        return gravar(numero, "\n\n".join([
+            f"# Pacote da issue #{numero} (sem spec)",
+            "Issue avulsa: o escopo são os critérios de aceite abaixo. Mudança de regra de negócio volta para uma spec.",
+            issue(numero) or "Não consegui ler a issue pelo gh; peça o escopo ao autor.",
+        ]) + "\n", 0)
     linhas = tarefas_da_issue(pasta, numero)
     texto = "\n".join(linhas)
     spec = ler(pasta / "spec.md")
@@ -157,10 +161,14 @@ def montar(numero):
         *design(spec, texto),
     ]
     corpo = "\n\n".join(p for p in partes if p and not p.endswith("\n\n")) + "\n"
+    gravar(numero, corpo, len(linhas))
+
+
+def gravar(numero, corpo, tarefas):
     SAIDA.mkdir(parents=True, exist_ok=True)
     destino = SAIDA / f"{numero}.md"
     destino.write_text(corpo, encoding="utf-8")
-    print(f"{destino.relative_to(RAIZ)} ({len(corpo)} caracteres, {len(linhas)} tarefas)")
+    print(f"{destino.relative_to(RAIZ)} ({len(corpo)} caracteres, {tarefas} tarefas)")
 
 
 if __name__ == "__main__":

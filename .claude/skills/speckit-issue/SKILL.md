@@ -34,7 +34,7 @@ Use `/buffd-tarefa <N> <tipo> <descricao-curta>`. Ele trabalha só com o pacote 
 
 ### C. Outras issues (chore, docs, design sem spec)
 
-Siga os critérios de aceite da própria issue com o mesmo fluxo de branch, PR e status do caminho B, sem passar pelo Spec Kit.
+Use `/buffd-tarefa <N> <tipo> <descricao-curta>`: sem spec, o pacote traz só a issue e os critérios de aceite viram o escopo.
 
 ## 3. Fechar
 

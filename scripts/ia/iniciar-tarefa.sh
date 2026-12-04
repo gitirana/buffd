@@ -18,10 +18,16 @@ if [ "$estado" != "OPEN" ]; then
   exit 1
 fi
 
-git switch main -q
-git pull --ff-only -q
-git switch -c "$tipo/$issue-$descricao" -q
-echo "branch $tipo/$issue-$descricao"
+branch="$tipo/$issue-$descricao"
+if git rev-parse --verify -q "$branch" >/dev/null; then
+  git switch "$branch" -q
+  echo "retomando a branch $branch"
+else
+  git switch main -q
+  git pull --ff-only -q
+  git switch -c "$branch" -q
+  echo "branch $branch"
+fi
 
 scripts/ia/projeto.sh "$issue" Status "In progress"
 python scripts/ia/pacote_tarefa.py "$issue" 2>/dev/null || python3 scripts/ia/pacote_tarefa.py "$issue"

@@ -1,5 +1,7 @@
 # Workflow de IA do Buffd
 
+Passo a passo do dia a dia: [almanaque-ia.md](almanaque-ia.md).
+
 Como as IAs dividem o trabalho no Buffd para gastar o mínimo de tokens do Claude sem perder qualidade. O código, o DevOps e as decisões difíceis ficam com o Opus; texto, organização e tarefas pequenas saem dele.
 
 ## Onde o contexto era gasto
@@ -75,7 +77,8 @@ Os limites do Antigravity e do Codex gratuitos mudam com frequência. Quando um 
    - roda `scripts/ia/iniciar-tarefa.sh` (branch, status In progress, pacote `.ai/pacotes/65.md`);
    - lê só o pacote e as fichas de design;
    - implementa com testes primeiro;
-   - chama o `verificador` (Haiku) a cada bloco e corrige só o que ele lista.
+   - chama o `verificador` (Haiku) a cada bloco e corrige só o que ele lista;
+   - termina nos commits com "Pronto para entregar" e o comando de entrega. Feche a sessão com `/exit`.
 3. `.\ia entregar 65 "[auth-perfil][T005-T014 #65]: add auth server foundation"`: o Codex revisa a branch (`.ai/revisao/65.md`), você confirma que os apontamentos foram resolvidos, o Antigravity escreve `.ai/pr/65.md` e o script abre o PR.
 
 ## Depois da entrega
