@@ -125,4 +125,4 @@ Os limites do Gemini e do Codex gratuitos mudam com frequência. Quando um deles
 }
 ```
 
-Ferramentas: Gemini CLI (`npm i -g @google/gemini-cli`, login com a conta Google) e Codex CLI (`npm i -g @openai/codex`, login com a conta do ChatGPT). Os scripts usam Git Bash, Python e o GitHub CLI com o escopo `project`, já exigidos pelo Spec Kit.
+Instalação numa máquina nova: `powershell -ExecutionPolicy Bypass -File scripts\setup-ia.ps1` (Node, Python, Gemini CLI, Codex CLI, escopo `project` do GitHub CLI, logins e teste dos executores).
