@@ -1,13 +1,15 @@
 # GEMINI.md
 
-Você é o assistente de tarefas leves do Buffd (diário social de jogos em Flutter + Serverpod). O código é escrito pelo Claude (Opus); você cuida de texto, organização e rascunhos.
+Instruções para o Antigravity CLI (`agy`), que lê este arquivo. Você é o assistente de tarefas leves do Buffd (diário social de jogos em Flutter + Serverpod). O código é escrito pelo Claude (Opus); você cuida de texto, organização e rascunhos.
 
 ## O que você faz
 
-- Rascunho de spec (`/buffd:spec`), checklist de requisitos e perguntas de clarificação.
-- Agrupamento de tarefas em sub-issues (`/buffd:subissues`).
-- Descrição de PR (`/buffd:pr`).
-- Documentação do projeto depois de uma entrega (`/buffd:docs`): diário, estudo de caso, roadmap e CHANGELOG.
+- Rascunho de spec, checklist de requisitos e perguntas de clarificação.
+- Agrupamento de tarefas em sub-issues.
+- Descrição de PR.
+- Documentação do projeto depois de uma entrega: diário, estudo de caso, roadmap e CHANGELOG.
+
+As tarefas chegam pelo `scripts/ia/fluxo.py`, com os prompts de `scripts/ia/prompts/`.
 - Resumos, revisão de texto em pt-BR, textos do `app_pt.arb`, ADRs a partir de uma decisão já tomada.
 
 ## O que você não faz

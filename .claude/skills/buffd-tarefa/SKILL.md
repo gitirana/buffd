@@ -26,8 +26,8 @@ Argumentos: $ARGUMENTS
 ## 3. Entregar
 
 1. Commits no padrão `[nome-da-feature][TNNN #N]: descrição em inglês`.
-2. Escreva `.ai/pr/<N>.md` seguindo `.github/pull_request_template.md` em no máximo 25 linhas, ou peça ao autor para gerar com o Gemini (`/buffd:pr <N>`).
+2. Escreva `.ai/pr/<N>.md` seguindo `.github/pull_request_template.md` em no máximo 25 linhas, ou peça ao autor para rodar `.\ia pr <N> "<título>"`, que gera a descrição no Antigravity CLI e abre o PR.
 3. Rode `bash scripts/ia/abrir-pr.sh <N> "<título>"` e devolva só o link do PR.
-4. Não atualize diário, estudo de caso, roadmap nem CHANGELOG: isso é do Gemini (`/buffd:docs`). Não rode `/speckit-converge` por issue; ele roda uma vez ao fim da spec.
+4. Não atualize diário, estudo de caso, roadmap nem CHANGELOG: isso é do `.\ia docs`. Não rode `/speckit-converge` por issue; ele roda uma vez ao fim da spec.
 
 Pare e avise se a tarefa exigir mudança de escopo, componente ausente no design system ou ação manual nas contas do autor.

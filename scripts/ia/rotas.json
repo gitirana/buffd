@@ -9,11 +9,11 @@
         {
           "tipo": "ia",
           "prompt": {
-            "toml": ".gemini/commands/buffd/spec.toml",
+            "toml": "scripts/ia/prompts/spec.toml",
             "args": "{spec}"
           },
           "executores": [
-            "gemini",
+            "agy",
             "sonnet"
           ]
         },
@@ -35,7 +35,7 @@
             "texto": "Na spec specs/{spec}-*/spec.md, incorpore as respostas de specs/{spec}-*/perguntas.md numa seção '## Clarifications' com a data de hoje, ajuste os requisitos afetados e apague perguntas.md. Não mude o que não foi respondido."
           },
           "executores": [
-            "gemini",
+            "agy",
             "sonnet"
           ]
         },
@@ -81,11 +81,11 @@
         {
           "tipo": "ia",
           "prompt": {
-            "toml": ".gemini/commands/buffd/subissues.toml",
+            "toml": "scripts/ia/prompts/subissues.toml",
             "args": "{pasta_spec}"
           },
           "executores": [
-            "gemini",
+            "agy",
             "haiku"
           ]
         },
@@ -164,7 +164,7 @@
           },
           "executores": [
             "codex-leitura",
-            "gemini",
+            "agy",
             "sonnet"
           ]
         },
@@ -184,11 +184,11 @@
         {
           "tipo": "ia",
           "prompt": {
-            "toml": ".gemini/commands/buffd/pr.toml",
+            "toml": "scripts/ia/prompts/pr.toml",
             "args": "{issue}"
           },
           "executores": [
-            "gemini",
+            "agy",
             "haiku"
           ]
         },
@@ -234,11 +234,11 @@
         {
           "tipo": "ia",
           "prompt": {
-            "toml": ".gemini/commands/buffd/docs.toml",
+            "toml": "scripts/ia/prompts/docs.toml",
             "args": "{resumo}"
           },
           "executores": [
-            "gemini",
+            "agy",
             "haiku"
           ]
         },

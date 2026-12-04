@@ -28,7 +28,7 @@ Diário social de jogos (estilo Letterboxd) com rede social gamer. App Flutter p
 
 ## Documentação do projeto
 
-Diário (`docs/interno/diario.md`), estudo de caso, `docs/roadmap.md` e `CHANGELOG.md` são atualizados pelo Gemini (`/buffd:docs`) depois das entregas. Não os leia nem edite durante uma issue.
+Diário (`docs/interno/diario.md`), estudo de caso, `docs/roadmap.md` e `CHANGELOG.md` são atualizados pelo Antigravity CLI (`.\ia docs`) depois das entregas. Não os leia nem edite durante uma issue.
 
 ## Estrutura
 
@@ -74,9 +74,9 @@ flutter run -d chrome
 
 ## Fluxo de trabalho
 
-Divisão entre Opus, subagentes, Gemini, Codex e scripts: `docs/workflow-ia.md`.
+Divisão entre Opus, subagentes, Antigravity CLI, Codex e scripts: `docs/workflow-ia.md`.
 
-- Spec nova: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze` aqui; spec, perguntas e sub-issues vêm do Gemini.
+- Spec nova: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze` aqui; spec, perguntas e sub-issues vêm do Antigravity CLI pelo `.\ia` (`scripts/ia/fluxo.py`).
 - Sub-issue: `/buffd-tarefa <N> <tipo> <descricao>`. Épico: `/speckit-issue <link>`.
 - `/speckit-converge` só uma vez, ao fim da spec.
 

@@ -25,12 +25,12 @@ A spec 002 tem 82 tarefas em 17 sub-issues. Com o fluxo antigo, cada sub-issue c
 | **Opus** (Claude Code, conversa principal) | terminal | plan, tasks, analyze, implementação, testes de domínio, servidor, CI/CD, deploy, depuração difícil, decisões de arquitetura |
 | **Haiku** (subagentes `verificador` e `explorador`) | dentro do Claude Code | rodar e resumir testes e análise, localizar código |
 | **Sonnet** (subagente `figma-extrator`) | dentro do Claude Code | converter frames do Figma em ficha de implementação, uma vez por tela |
-| **Gemini CLI** (`GEMINI.md`, `/buffd:*`) | terminal, conta Google | rascunho de spec e perguntas, agrupamento de sub-issues, descrição de PR, diário, estudo de caso, roadmap, CHANGELOG, ADR de decisão já tomada |
+| **Antigravity CLI** (`agy`, lê o `GEMINI.md`) | terminal, conta Google | rascunho de spec e perguntas, agrupamento de sub-issues, descrição de PR, diário, estudo de caso, roadmap, CHANGELOG, ADR de decisão já tomada |
 | **App Gemini** (Google AI Plus) | navegador | segunda leitura de spec longa, pesquisa de bibliotecas e serviços (Deep Research), textos do app |
 | **Codex CLI** (ChatGPT gratuito, `AGENTS.md`) | terminal | `/review` da branch antes do PR, avisos de analyze e format, chaves do ARB, use case do Widgetbook, linha do code-connect |
 | **Scripts** (`scripts/ia/`) | terminal | tudo que é mecânico: branch, status no projeto, pacote de contexto, criação de sub-issues, PR, verificação |
 
-Os limites do Gemini e do Codex gratuitos mudam com frequência. Quando um deles acabar no dia, a tarefa volta para o executor de cima na tabela (Codex → Gemini → Haiku → Opus), nunca direto para o Opus por padrão.
+Os limites do Antigravity e do Codex gratuitos mudam com frequência. Quando um deles acabar no dia, a tarefa volta para o executor de cima na tabela (Codex → Antigravity → Haiku → Opus), nunca direto para o Opus por padrão.
 
 ## Fluxo automatizado
 
@@ -38,51 +38,50 @@ Os limites do Gemini e do Codex gratuitos mudam com frequência. Quando um deles
 
 | Comando | Executor (em ordem de tentativa) | O que sobra para você |
 | --- | --- | --- |
-| `ia spec 003` | Gemini CLI → Sonnet | responder `perguntas.md` |
-| `ia clarificar 003` | Gemini CLI → Sonnet | fluxo de design D1–D5 e aprovação da seção Design |
+| `ia spec 003` | Antigravity → Sonnet | responder `perguntas.md` |
+| `ia clarificar 003` | Antigravity → Sonnet | fluxo de design D1–D5 e aprovação da seção Design |
 | `ia plano 003` | Opus (sessão interativa), bloqueado se o design não estiver aprovado | conferir plan e tasks |
-| `ia subissues 003 <épico>` | Gemini CLI → Haiku, depois script | confirmar o JSON antes de criar as issues |
+| `ia subissues 003 <épico>` | Antigravity → Haiku, depois script | confirmar o JSON antes de criar as issues |
 | `ia design 003` | Sonnet (interativo, usa o Figma MCP) | — |
 | `ia tarefa 65 feat auth-servidor` | Opus (sessão interativa com `/buffd-tarefa`) | acompanhar e encerrar a sessão |
-| `ia revisar 65` | Codex CLI (somente leitura) → Gemini CLI → Sonnet | decidir quais apontamentos corrigir |
-| `ia pr 65 "<título>"` | Gemini CLI → Haiku, depois script | — |
+| `ia revisar 65` | Codex CLI (somente leitura) → Antigravity → Sonnet | decidir quais apontamentos corrigir |
+| `ia pr 65 "<título>"` | Antigravity → Haiku, depois script | — |
 | `ia entregar 65 "<título>"` | revisar, confirmação, pr | confirmar que a revisão está resolvida |
-| `ia docs "<o que foi entregue>"` | Gemini CLI → Haiku | conferir o diff e commitar |
+| `ia docs "<o que foi entregue>"` | Antigravity → Haiku | conferir o diff e commitar |
 | `ia pequena "<descrição>"` | Codex CLI → Sonnet | — |
 | `ia verificar` | script | — |
 | `ia converge 003` | Opus (sessão interativa) | — |
 
 - Quando um executor termina com erro de cota (429, quota, usage limit) ou não está instalado, o fluxo passa para o próximo da lista. Qualquer outro erro para o fluxo, para não gastar um modelo mais caro com um problema real.
+- O Antigravity roda em modo de impressão com `--dangerously-skip-permissions` dentro do repositório, porque sem isso não consegue gravar arquivos sem interação. O `GEMINI.md` o proíbe de mexer em `packages/`, fazer commit ou push; confira sempre o `git diff` depois.
+- O Google desligou o login com conta Google do Gemini CLI para contas pessoais em 18/06/2026; o substituto é o Antigravity CLI. Com o Google AI Plus a cota do Antigravity é a básica, renovada por semana (os limites maiores são do AI Pro e Ultra), então o fallback para o Haiku tende a acontecer no fim da semana.
 - O Opus nunca é fallback automático: as ações dele são as que exigem o Opus.
 - `ia rotas` lista as ações, `ia <ação> ... --simular` mostra o que seria executado e `ia uso` resume quantas vezes cada executor rodou ou foi pulado (`.ai/logs/fluxo.jsonl`).
 - Para mudar um executor, edite a lista `executores` da etapa em `rotas.json`; os comandos de cada executor ficam no topo de `fluxo.py`.
 
 ## Fluxo por spec (uma vez por feature)
 
-1. **Gemini CLI** `/buffd:spec 003` → `specs/003-*/spec.md` e `perguntas.md`.
-2. Autor responde `perguntas.md`. **Gemini CLI** incorpora as respostas na seção Clarifications.
+1. `.\ia spec 003` → `specs/003-*/spec.md` e `perguntas.md`.
+2. Autor responde `perguntas.md`; `.\ia clarificar 003` incorpora as respostas na seção Clarifications.
 3. Fluxo de design D1–D5 no Figma e seção "Design" aprovada (inalterado).
-4. **Opus**, numa sessão nova: `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`. Corrija o que o analyze apontar e encerre com `/clear`.
-5. **Gemini CLI** `/buffd:subissues specs/003-*` → `.ai/subissues-003.json`. Confira a tabela.
-6. Terminal: `python scripts/ia/criar_subissues.py .ai/subissues-003.json <épico>`.
-7. **Sonnet** (`figma-extrator`), uma vez por tela da spec, se a feature tiver interface. As fichas ficam em `specs/003-*/design/` e entram no git.
+4. `.\ia plano 003`: Opus roda `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze` numa sessão nova.
+5. `.\ia subissues 003 <épico>`: o Antigravity agrupa as tarefas em `.ai/subissues-003.json`, você confirma e o script cria as issues.
+6. `.\ia design 003`: Sonnet (`figma-extrator`) grava uma ficha por tela em `specs/003-*/design/`, que entra no git.
 
 ## Fluxo por sub-issue
 
 1. Sessão nova do Claude Code (ou `/clear`). Figma MCP desligado em `/mcp` se a issue não tiver interface.
-2. **Opus** `/buffd-tarefa 65 feat auth-servidor`. O skill:
+2. `.\ia tarefa 65 feat auth-servidor` abre o Opus com `/buffd-tarefa`. O skill:
    - roda `scripts/ia/iniciar-tarefa.sh` (branch, status In progress, pacote `.ai/pacotes/65.md`);
    - lê só o pacote e as fichas de design;
    - implementa com testes primeiro;
    - chama o `verificador` (Haiku) a cada bloco e corrige só o que ele lista.
-3. **Codex CLI** `/review` na branch. Opus corrige só o que for procedente.
-4. **Gemini CLI** `/buffd:pr 65` → `.ai/pr/65.md`.
-5. Terminal: `bash scripts/ia/abrir-pr.sh 65 "[auth-perfil][T005-T014 #65]: add auth server foundation"`.
+3. `.\ia entregar 65 "[auth-perfil][T005-T014 #65]: add auth server foundation"`: o Codex revisa a branch (`.ai/revisao/65.md`), você confirma que os apontamentos foram resolvidos, o Antigravity escreve `.ai/pr/65.md` e o script abre o PR.
 
 ## Depois da entrega
 
-- Ao fazer merge de um conjunto de PRs ou ao fechar um marco: **Gemini CLI** `/buffd:docs <o que foi entregue>`.
-- Ao fim da spec: **Opus** roda `/speckit-converge` uma única vez, numa sessão nova.
+- Ao fazer merge de um conjunto de PRs ou ao fechar um marco: `.\ia docs "<o que foi entregue>"`.
+- Ao fim da spec: `.\ia converge 003`, uma única vez.
 
 ## Regras de economia no Claude Code
 
@@ -125,4 +124,4 @@ Os limites do Gemini e do Codex gratuitos mudam com frequência. Quando um deles
 }
 ```
 
-Instalação numa máquina nova: `powershell -ExecutionPolicy Bypass -File scripts\setup-ia.ps1` (Node, Python, Gemini CLI, Codex CLI, escopo `project` do GitHub CLI, logins e teste dos executores).
+Instalação numa máquina nova: `powershell -ExecutionPolicy Bypass -File scripts\setup-ia.ps1` (Node, Python, Antigravity CLI, Codex CLI, escopo `project` do GitHub CLI, logins e teste dos executores).

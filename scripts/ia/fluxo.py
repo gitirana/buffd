@@ -12,15 +12,15 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 ROTAS = RAIZ / "scripts" / "ia" / "rotas.json"
 LOG = RAIZ / ".ai" / "logs" / "fluxo.jsonl"
-INSTRUCAO_STDIN = "Execute a tarefa descrita na entrada padrão, seguindo o GEMINI.md."
 SINAIS_DE_COTA = re.compile(
-    r"quota|rate.?limit|usage limit|limit reached|resource_exhausted|too many requests|\b429\b|exceeded your",
+    r"quota|rate.?limit|usage limit|limit reached|resource_exhausted|too many requests|out of credits|credits exhausted|\b429\b|exceeded your",
     re.IGNORECASE,
 )
 FERRAMENTAS_CLAUDE = "Read Edit Write Grep Glob Bash(bash scripts/ia/*) Bash(git diff*) Bash(git log*) Bash(git status*)"
 
 EXECUTORES = {
-    "gemini": {"comando": ["gemini", "--approval-mode=auto_edit", "-p", INSTRUCAO_STDIN], "stdin": True},
+    "agy": {"comando": ["agy", "-p", "--input-format", "text", "--add-dir", ".", "--dangerously-skip-permissions",
+                        "--print-timeout", "20m"], "stdin": True},
     "codex": {"comando": ["codex", "exec", "--full-auto", "-"], "stdin": True},
     "codex-leitura": {"comando": ["codex", "exec", "--sandbox", "read-only", "-"], "stdin": True},
     "haiku": {"comando": ["claude", "-p", "--model", "haiku", "--permission-mode", "acceptEdits",

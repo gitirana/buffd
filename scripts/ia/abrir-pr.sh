@@ -13,7 +13,7 @@ titulo="$2"
 corpo=".ai/pr/$issue.md"
 
 if [ ! -s "$corpo" ]; then
-  echo "Falta $corpo. Gere com o Gemini (/buffd:pr $issue) ou escreva à mão a partir do modelo." >&2
+  echo "Falta $corpo. Gere com: python scripts/ia/fluxo.py pr $issue "<título>" ou escreva à mão a partir do modelo." >&2
   exit 1
 fi
 

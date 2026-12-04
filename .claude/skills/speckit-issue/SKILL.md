@@ -25,7 +25,7 @@ Issue: $ARGUMENTS
 2. Se `specs/NNN-*` não existir: rode `/speckit-specify` usando o prompt do `specs/README.md` mais os requisitos e o objetivo da issue. Depois `/speckit-clarify`.
 3. Feature com interface: confira se a seção "Design" da spec está preenchida e aprovada (princípio VIII). Se não estiver, pare, marque a issue com `status: needs design` e me diga quais telas faltam no Figma.
 4. Com o design aprovado: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze`. Não siga com pendências do analyze.
-5. Pare aqui e peça ao autor para rodar no Gemini CLI `/buffd:subissues specs/NNN-*` e depois `python scripts/ia/criar_subissues.py .ai/subissues-NNN.json <épico>`. O agrupamento e a criação das sub-issues não passam por esta conversa.
+5. Pare aqui e peça ao autor para rodar `.\ia subissues NNN <épico>`. O agrupamento e a criação das sub-issues não passam por esta conversa.
 6. Mova o épico para **In progress** com `bash scripts/ia/projeto.sh <épico> Status "In progress"`. Não implemente nada nesse passo.
 
 ### B. Tarefa (sub-issue)
@@ -38,6 +38,6 @@ Siga os critérios de aceite da própria issue com o mesmo fluxo de branch, PR e
 
 ## 3. Fechar
 
-- Diário, estudo de caso, roadmap e `CHANGELOG.md` são atualizados pelo Gemini com `/buffd:docs`, não nesta conversa.
+- Diário, estudo de caso, roadmap e `CHANGELOG.md` são atualizados pelo `.\ia docs`, não nesta conversa.
 - Se algo bloquear (dependência, design, dúvida de requisito), adicione `status: blocked`, comente na issue o motivo e me avise.
 - Nunca faça merge sozinho, nunca dê push na `main` e nunca feche a issue manualmente: o merge do PR fecha a issue e o projeto move para Done.

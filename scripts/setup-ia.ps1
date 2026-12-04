@@ -17,7 +17,7 @@ if (-not (Tem 'npm')) {
     if ((Read-Host 'Node.js nao encontrado. Instalar o LTS com o winget? (s/n)') -eq 's') {
         winget install --id OpenJS.NodeJS.LTS -e --source winget
         AtualizarPath
-    } else { throw 'Node.js e necessario para o Gemini CLI e o Codex CLI.' }
+    } else { throw 'Node.js e necessario para o Codex CLI.' }
 }
 node --version
 
@@ -30,10 +30,14 @@ if (-not (Tem 'python')) {
 }
 python --version
 
-Passo 'Gemini CLI e Codex CLI'
-npm install -g @google/gemini-cli @openai/codex
-AtualizarPath
-gemini --version
+Passo 'Antigravity CLI (substituto do Gemini CLI) e Codex CLI'
+if (Tem 'gemini') { npm uninstall -g @google/gemini-cli }
+if (-not (Tem 'agy')) {
+    winget install --id Google.AntigravityCLI -e --source winget
+    AtualizarPath
+}
+if (-not (Tem 'codex')) { npm install -g @openai/codex; AtualizarPath }
+agy --version
 codex --version
 
 Passo 'GitHub CLI com escopo de projeto'
@@ -60,12 +64,10 @@ if ($Patch -ne '') {
     git -C $Repo log --oneline -3
 }
 
-Passo 'Login no Gemini CLI'
-Write-Host 'O Gemini vai abrir. Escolha "Login with Google" e entre com a conta do Google AI Plus no navegador.'
-Write-Host 'Quando aparecer o prompt do Gemini, digite /quit.'
-Read-Host 'Enter para continuar'
+Passo 'Login no Antigravity CLI'
+Write-Host 'Se o navegador abrir, entre com a conta Google do AI Plus e volte para este terminal.'
 Push-Location $Repo
-gemini
+agy -p 'Responda apenas OK.'
 Pop-Location
 
 Passo 'Login no Codex CLI'
@@ -75,8 +77,8 @@ codex login
 Passo 'Teste rapido dos executores'
 Push-Location $Repo
 python scripts\ia\fluxo.py rotas
-Write-Host "`nGemini:" -NoNewline
-'Responda apenas OK.' | gemini -p 'Siga a entrada padrao.'
+Write-Host "`nAntigravity:" -NoNewline
+'Responda apenas OK.' | agy -p --input-format text --add-dir . --dangerously-skip-permissions --print-timeout 5m
 Write-Host "Codex:" -NoNewline
 'Responda apenas OK.' | codex exec --sandbox read-only -
 Write-Host "Claude Haiku:" -NoNewline
