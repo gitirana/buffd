@@ -1,0 +1,8 @@
+enum: LoginMethod
+serialized: byName
+values:
+  - email
+  - google
+  - apple
+  - discord
+  - steam

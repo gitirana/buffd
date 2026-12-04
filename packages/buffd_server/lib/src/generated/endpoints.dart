@@ -16,6 +16,8 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 
+import '../features/auth/endpoints/auth_config_endpoint.dart' as _ih9mqfq8;
+import '../features/auth/endpoints/session_endpoint.dart' as _igru1h5d;
 import '../features/health/endpoints/health_endpoint.dart' as _ig92v75k;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -31,6 +33,18 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'authConfig': _ih9mqfq8.AuthConfigEndpoint()
+        ..initialize(
+          server,
+          'authConfig',
+          null,
+        ),
+      'session': _igru1h5d.SessionEndpoint()
+        ..initialize(
+          server,
+          'session',
+          null,
+        ),
       'health': _ig92v75k.HealthEndpoint()
         ..initialize(
           server,
@@ -38,6 +52,49 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['authConfig'] = _is.EndpointConnector(
+      name: 'authConfig',
+      endpoint: endpoints['authConfig']!,
+      methodConnectors: {
+        'enabledMethods': _is.MethodConnector(
+          name: 'enabledMethods',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['authConfig'] as _ih9mqfq8.AuthConfigEndpoint)
+                      .enabledMethods(session),
+        ),
+      },
+    );
+    connectors['session'] = _is.EndpointConnector(
+      name: 'session',
+      endpoint: endpoints['session']!,
+      methodConnectors: {
+        'signOut': _is.MethodConnector(
+          name: 'signOut',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['session'] as _igru1h5d.SessionEndpoint)
+                  .signOut(session),
+        ),
+        'signOutEverywhere': _is.MethodConnector(
+          name: 'signOutEverywhere',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['session'] as _igru1h5d.SessionEndpoint)
+                  .signOutEverywhere(session),
+        ),
+      },
+    );
     connectors['health'] = _is.EndpointConnector(
       name: 'health',
       endpoint: endpoints['health']!,

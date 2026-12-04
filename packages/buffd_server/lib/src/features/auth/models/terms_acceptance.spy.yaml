@@ -1,0 +1,11 @@
+class: TermsAcceptance
+table: terms_acceptance
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  document: LegalDocument
+  version: String
+  acceptedAt: DateTime, defaultModel=now
+indexes:
+  terms_acceptance_user_document_version_idx:
+    fields: authUserId, document, version
+    unique: true

@@ -1,2 +1,7 @@
+authConfig:
+  - enabledMethods:
+session:
+  - signOut:
+  - signOutEverywhere:
 health:
   - check:

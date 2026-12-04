@@ -1,0 +1,11 @@
+enum: Platform
+serialized: byName
+values:
+  - pc
+  - ps5
+  - ps4
+  - xboxSeries
+  - nintendoSwitch
+  - nintendoSwitch2
+  - steamDeck
+  - mobile
