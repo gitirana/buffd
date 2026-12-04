@@ -1,0 +1,5 @@
+enum: ProfileVisibility
+serialized: byName
+values:
+  - public
+  - private

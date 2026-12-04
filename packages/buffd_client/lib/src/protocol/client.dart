@@ -12,6 +12,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 
+import 'package:buffd_client/src/protocol/features/auth/models/login_method.dart'
+    as _im62resq;
 import 'package:buffd_client/src/protocol/features/health/models/health_check_result.dart'
     as _ij7aszc1;
 import 'package:http/http.dart' as _i85jenna;
@@ -22,6 +24,41 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 import 'protocol.dart' as _il2as5qe;
+
+/// {@category Endpoint}
+class EndpointAuthConfig extends _isc.EndpointRef {
+  EndpointAuthConfig(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'authConfig';
+
+  _ida.Future<List<_im62resq.LoginMethod>> enabledMethods() =>
+      caller.callServerEndpoint<List<_im62resq.LoginMethod>>(
+        'authConfig',
+        'enabledMethods',
+        {},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointSession extends _isc.EndpointRef {
+  EndpointSession(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'session';
+
+  _ida.Future<void> signOut() => caller.callServerEndpoint<void>(
+    'session',
+    'signOut',
+    {},
+  );
+
+  _ida.Future<void> signOutEverywhere() => caller.callServerEndpoint<void>(
+    'session',
+    'signOutEverywhere',
+    {},
+  );
+}
 
 /// {@category Endpoint}
 class EndpointHealth extends _isc.EndpointRef {
@@ -76,16 +113,26 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    authConfig = EndpointAuthConfig(this);
+    session = EndpointSession(this);
     health = EndpointHealth(this);
     modules = Modules(this);
   }
+
+  late final EndpointAuthConfig authConfig;
+
+  late final EndpointSession session;
 
   late final EndpointHealth health;
 
   late final Modules modules;
 
   @override
-  Map<String, _isc.EndpointRef> get endpointRefLookup => {'health': health};
+  Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'authConfig': authConfig,
+    'session': session,
+    'health': health,
+  };
 
   @override
   Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {

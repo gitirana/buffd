@@ -40,19 +40,19 @@ description: "Task list for 002-auth-perfil"
 
 ### Tests ⚠️
 
-- [ ] T005 [P] Teste unitário da regra de idade em `server/test/unit/features/auth/domain/age_policy_test.dart`: menos de 13 recusa, 13 a 17 é menor, 18 ou mais é adulto, na data de hoje (data-model.md `Account.birthDate`, FR-012) · #65
-- [ ] T006 [P] Teste unitário das versões vigentes em `server/test/unit/features/auth/domain/legal_versions_test.dart`: aceite pendente quando falta a versão vigente de `terms` ou `privacy` (data-model.md `TermsAcceptance.document`, `TermsAcceptance.version`, FR-003, FR-004) · #65
-- [ ] T007 [P] Teste unitário do envio de e-mail em `server/test/unit/features/auth/data/brevo_mailer_test.dart` com cliente HTTP falso: corpo da API do Brevo para código de cadastro e de recuperação com o link `/nova-senha?request=...&code=...`, e registro no log quando não há `brevoApiKey` (research.md R6, contracts/auth-endpoints.md, "E-mails enviados") · #65
-- [ ] T008 Teste de integração em `server/test/integration/features/auth/session_test.dart`: sessão vale após 29 dias sem uso, deixa de valer após 31, é renovada a cada chamada e `signOutEverywhere` revoga todas (research.md R5, FR-005, FR-006) · #65
+- [X] T005 [P] Teste unitário da regra de idade em `server/test/unit/features/auth/domain/age_policy_test.dart`: menos de 13 recusa, 13 a 17 é menor, 18 ou mais é adulto, na data de hoje (data-model.md `Account.birthDate`, FR-012) · #65
+- [X] T006 [P] Teste unitário das versões vigentes em `server/test/unit/features/auth/domain/legal_versions_test.dart`: aceite pendente quando falta a versão vigente de `terms` ou `privacy` (data-model.md `TermsAcceptance.document`, `TermsAcceptance.version`, FR-003, FR-004) · #65
+- [X] T007 [P] Teste unitário do envio de e-mail em `server/test/unit/features/auth/data/brevo_mailer_test.dart` com cliente HTTP falso: corpo da API do Brevo para código de cadastro e de recuperação com o link `/nova-senha?request=...&code=...`, e registro no log quando não há `brevoApiKey` (research.md R6, contracts/auth-endpoints.md, "E-mails enviados") · #65
+- [X] T008 Teste de integração em `server/test/integration/features/auth/session_test.dart`: sessão vale após 29 dias sem uso, deixa de valer após 31, é renovada a cada chamada e `signOutEverywhere` revoga todas (research.md R5, FR-005, FR-006) · #65
 
 ### Implementation
 
-- [ ] T009 Inicializar os serviços de autenticação em `server/lib/server.dart`: `ServerSideSessions` com inatividade de 30 dias e sem prazo absoluto, peppers lidos do `passwords.yaml`, provedores ativos só quando a configuração existe; gerar a migração dos módulos com `serverpod create-migration` (research.md R1, R5, R16) · #65
-- [ ] T010 [P] Criar os enums de data-model.md (`Platform`, `ProfileVisibility`, `LegalDocument`, `ReportReason`, `ReportStatus`, `LoginMethod`) em `server/lib/src/features/{auth,profile,safety}/models/*.spy.yaml` · #65
-- [ ] T011 Criar os modelos `Account` e `TermsAcceptance` em `server/lib/src/features/auth/models/` com os campos e índices de data-model.md (`Account.authUserId`, `Account.birthDate`, `TermsAcceptance.authUserId`, `TermsAcceptance.document`, `TermsAcceptance.version`, `TermsAcceptance.acceptedAt`) e gerar a migração · #65
-- [ ] T012 Implementar `server/lib/src/features/auth/domain/age_policy.dart` e `legal_versions.dart` até T005 e T006 passarem, com as versões vigentes como constantes do servidor (research.md R11, R12) · #65
-- [ ] T013 Implementar `server/lib/src/features/auth/data/brevo_mailer.dart` até T007 passar · #65
-- [ ] T014 Implementar `authConfig.enabledMethods` e `session.signOut`/`session.signOutEverywhere` em `server/lib/src/features/auth/endpoints/` até T008 passar (contracts/auth-endpoints.md, "Provedores ativos" e "Sessão") · #65
+- [X] T009 Inicializar os serviços de autenticação em `server/lib/server.dart`: `ServerSideSessions` com inatividade de 30 dias e sem prazo absoluto, peppers lidos do `passwords.yaml`, provedores ativos só quando a configuração existe; gerar a migração dos módulos com `serverpod create-migration` (research.md R1, R5, R16) · #65
+- [X] T010 [P] Criar os enums de data-model.md (`Platform`, `ProfileVisibility`, `LegalDocument`, `ReportReason`, `ReportStatus`, `LoginMethod`) em `server/lib/src/features/{auth,profile,safety}/models/*.spy.yaml` · #65
+- [X] T011 Criar os modelos `Account` e `TermsAcceptance` em `server/lib/src/features/auth/models/` com os campos e índices de data-model.md (`Account.authUserId`, `Account.birthDate`, `TermsAcceptance.authUserId`, `TermsAcceptance.document`, `TermsAcceptance.version`, `TermsAcceptance.acceptedAt`) e gerar a migração · #65
+- [X] T012 Implementar `server/lib/src/features/auth/domain/age_policy.dart` e `legal_versions.dart` até T005 e T006 passarem, com as versões vigentes como constantes do servidor (research.md R11, R12) · #65
+- [X] T013 Implementar `server/lib/src/features/auth/data/brevo_mailer.dart` até T007 passar · #65
+- [X] T014 Implementar `authConfig.enabledMethods` e `session.signOut`/`session.signOutEverywhere` em `server/lib/src/features/auth/endpoints/` até T008 passar (contracts/auth-endpoints.md, "Provedores ativos" e "Sessão") · #65
 - [ ] T015 Criar `app/lib/core/auth/` com o gerenciador de sessão do `serverpod_auth_core_flutter` ligado ao cliente de `core/network`, um provider do estado de autenticação (sem sessão, com aceite pendente, sem perfil, pronto) e teste em `app/test/core/auth/auth_state_test.dart` escrito antes · #66
 - [ ] T016 Reorganizar `app/lib/app/router.dart` com rotas públicas e guarda: sem sessão vai para Boas-vindas, aceite pendente para Novo aceite de termos, sem perfil para a configuração inicial, pronto para o Início; o Início usa o shell com BottomNavigation e o estado vazio do frame `Tela/006/Inicio/Inicio/Vazio/Mobile` (seção Design da spec) até a spec 006; teste em `app/test/app/router_test.dart` · #66
 

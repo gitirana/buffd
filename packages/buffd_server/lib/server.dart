@@ -6,7 +6,9 @@ import 'package:buffd_server/src/core/monitoring/error_monitoring.dart';
 import 'package:buffd_server/src/core/monitoring/monitoring_settings.dart';
 import 'package:buffd_server/src/core/rate_limit/rate_limit_middleware.dart';
 import 'package:buffd_server/src/core/rate_limit/rate_limiter.dart';
+import 'package:buffd_server/src/features/auth/auth.dart';
 import 'package:buffd_server/src/generated/serverpod.dart';
+import 'package:http/http.dart' as http;
 
 Future<void> run(List<String> args) async {
   final logger = JsonLogger(write: stdout.writeln);
@@ -17,6 +19,7 @@ Future<void> run(List<String> args) async {
       limit: rateLimitFromEnvironment(Platform.environment),
     ),
   );
+  initializeBuffdAuth(pod, mailer: _mailerFor(pod));
   final monitoring = MonitoringSettings.fromEnvironment(
     Platform.environment,
     runMode: pod.runMode,
@@ -43,4 +46,15 @@ Serverpod buildServerpod(
     ..addMiddleware(requestLogMiddleware(logger))
     ..addMiddleware(rateLimitMiddleware(rateLimiter));
   return pod;
+}
+
+final Uri _appUrl = Uri.parse('https://gitirana.github.io/buffd');
+
+BrevoMailer _mailerFor(Serverpod pod) {
+  return BrevoMailer(
+    settings: BrevoSettings.fromPasswords(pod.getPassword),
+    appUrl: _appUrl,
+    client: http.Client(),
+    log: stdout.writeln,
+  );
 }

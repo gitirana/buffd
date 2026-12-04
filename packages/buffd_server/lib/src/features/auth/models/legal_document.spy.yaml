@@ -1,0 +1,5 @@
+enum: LegalDocument
+serialized: byName
+values:
+  - terms
+  - privacy

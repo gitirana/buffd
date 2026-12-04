@@ -1,0 +1,8 @@
+enum: ReportReason
+serialized: byName
+values:
+  - spam
+  - harassment
+  - inappropriateContent
+  - impersonation
+  - other
