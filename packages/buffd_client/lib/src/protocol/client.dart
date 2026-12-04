@@ -15,6 +15,10 @@ import 'dart:async' as _ida;
 import 'package:buffd_client/src/protocol/features/health/models/health_check_result.dart'
     as _ij7aszc1;
 import 'package:http/http.dart' as _i85jenna;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _iacc;
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+    as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 import 'protocol.dart' as _il2as5qe;
@@ -32,6 +36,17 @@ class EndpointHealth extends _isc.EndpointRef {
         'check',
         {},
       );
+}
+
+class Modules {
+  Modules(Client client) {
+    serverpod_auth_core = _iacc.Caller(client);
+    serverpod_auth_idp = _iaic.Caller(client);
+  }
+
+  late final _iacc.Caller serverpod_auth_core;
+
+  late final _iaic.Caller serverpod_auth_idp;
 }
 
 class Client extends _isc.ServerpodClientShared {
@@ -62,13 +77,19 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        ) {
     health = EndpointHealth(this);
+    modules = Modules(this);
   }
 
   late final EndpointHealth health;
+
+  late final Modules modules;
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {'health': health};
 
   @override
-  Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {};
+  Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {
+    'serverpod_auth_core': modules.serverpod_auth_core,
+    'serverpod_auth_idp': modules.serverpod_auth_idp,
+  };
 }
