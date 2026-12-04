@@ -13,9 +13,32 @@
 
 ![Tela de Início no celular nos estados padrão, vazio, carregando e XP ganho](docs/assets/fase1-inicio-mobile.png)
 
-**[App web](https://gitirana.github.io/buffd/)** · **[Catálogo do design system](https://gitirana.github.io/buffd/catalogo/)** · **[APK Android](https://github.com/gitirana/buffd/actions/workflows/deploy.yml)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
+**[App web](https://gitirana.github.io/buffd/)** · **[Catálogo do design system](https://gitirana.github.io/buffd/catalogo/)** · **[APK Android](https://github.com/gitirana/buffd/actions/workflows/deploy.yml)** · **[Requisitos](docs/requisitos-mvp.md)** · **[Design system](docs/design/README.md)** · **[Decisões de arquitetura](docs/adr)** · **[Especificações](specs)** · **[Workflow de IA](docs/workflow-ia.md)** · **[Planejamento](https://github.com/users/gitirana/projects/2)**
 
 ---
+
+## Destaques
+
+- **Produto completo, de ponta a ponta:** app Flutter para web, iOS e Android, backend próprio em Dart com Serverpod e deploy contínuo em homologação.
+- **Engenharia com rede de segurança:** testes antes da implementação no domínio, golden tests do design system, testes de integração com PostgreSQL real e merge bloqueado abaixo de 80% de cobertura do domínio.
+- **Design system ligado ao código:** tokens e componentes do Figma chegam ao Flutter com os mesmos nomes, verificados no CI.
+- **Desenvolvimento guiado por especificação:** cada feature passa por spec, plano e tarefas antes do código, com 16 decisões de arquitetura registradas.
+- **Workflow de IA multimodelo:** um orquestrador manda cada ação para o modelo certo (Claude Opus, Haiku e Sonnet, Antigravity CLI e Codex CLI) e reduziu o contexto inicial de cada tarefa de cerca de 130 KB para 3 a 10 KB.
+
+<details>
+<summary>In English</summary>
+
+Buffd is a social game diary (Letterboxd for games) with gamification and Steam integration, built solo as a full product: Flutter app for web, iOS and Android, Dart backend with Serverpod and PostgreSQL, continuous deployment, Sentry monitoring and a Figma design system wired to code. Every feature goes through spec-driven development with GitHub Spec Kit, test-first domain code and architecture decision records. Development runs on a multi-model AI workflow that routes each action to the cheapest model that handles it well, with automatic fallback when a free quota runs out.
+
+</details>
+
+## Andamento
+
+| Spec | Feature | Situação |
+| --- | --- | --- |
+| [001](specs/001-fundacao) | Fundação: monorepo, design system, CI/CD, monitoramento | Concluída |
+| [002](specs/002-auth-perfil) | Conta e perfil | Em desenvolvimento |
+| 003–014 | Catálogo, diário, social, gamificação, Steam e outras | Planejadas em [specs/README.md](specs/README.md) |
 
 ## O que é
 
@@ -49,6 +72,7 @@ Próxima versão (1.1): sorteador "O que jogar hoje?". Roadmap completo em [spec
 | Integrações | Steam Web API |
 | Design | Figma (variáveis e componentes), Widgetbook |
 | Qualidade | flutter_test, golden tests, serverpod_test, GitHub Actions |
+| Desenvolvimento com IA | Claude Code (Opus, Sonnet, Haiku), Antigravity CLI, Codex CLI, GitHub Spec Kit, Figma MCP |
 | Observabilidade | Sentry, logs estruturados |
 
 ## Arquitetura
@@ -155,13 +179,35 @@ O desenvolvimento é **guiado por especificação** com o [GitHub Spec Kit](http
 
 Antes do plano técnico, cada feature passa por um [fluxo de design](docs/design/fluxo-de-design.md) próprio no Figma: fluxo, wireframe, alta fidelidade, estados e protótipo.
 
-### Uso de IA
+### Workflow de IA
 
-- **Design:** as telas e o design system no Figma são gerados por IA via MCP, usando só os tokens e componentes do projeto. Eu defino a direção e aprovo cada etapa.
-- **Código:** agentes (Claude Code) implementam as tarefas das specs. Todo PR tem revisão minha e passa pelo CI.
-- **Documentação:** ADRs e specs são redigidos com IA a partir das minhas decisões.
+O projeto também é um laboratório de desenvolvimento assistido por IA com custo controlado. Cada ação vai para o executor mais barato que a resolve bem, e eu reviso e aprovo cada etapa ([ADR 0016](docs/adr/0016-workflow-de-ia-multimodelo.md)).
 
-O contexto que os agentes recebem está em [CLAUDE.md](CLAUDE.md). O planejamento fica no [GitHub Projects](https://github.com/users/gitirana/projects/2).
+```mermaid
+flowchart LR
+  I[Issue] --> F{"ia ação"}
+  F -- spec, PR, docs --> AG[Antigravity CLI]
+  F -- plano, código, CI/CD --> O[Claude Opus]
+  F -- revisão, ajustes --> CX[Codex CLI]
+  O -- testes e busca --> H[Subagentes Haiku]
+  O -- telas do Figma --> SN[Subagente Sonnet]
+  AG -. sem cota .-> H
+  CX -. sem cota .-> AG
+```
+
+- **Pacote por tarefa:** o agente recebe só as tarefas da issue e os trechos da spec que elas citam, não a spec inteira.
+- **Verificação fora da conversa principal:** um subagente roda format, analyze e testes e devolve só as falhas.
+- **Troca automática de modelo:** quando a cota de um executor acaba, o orquestrador passa para o próximo.
+- **Burocracia automatizada:** branch, status no GitHub Projects, criação de sub-issues e PR saem de scripts.
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/workflow-ia.md](docs/workflow-ia.md) | Quem faz o quê, onde o contexto era gasto e regras de economia |
+| [docs/almanaque-ia.md](docs/almanaque-ia.md) | Que comando rodar em cada momento: épico, sub-issue, issue avulsa, merge |
+| [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [AGENTS.md](AGENTS.md) | Contexto de cada agente |
+| [scripts/ia](scripts/ia) | Orquestrador, rotas e scripts de apoio |
+
+As telas e o design system no Figma também são gerados por IA via MCP, só com os tokens e componentes do projeto. O planejamento fica no [GitHub Projects](https://github.com/users/gitirana/projects/2).
 
 ## Do Figma ao código
 
@@ -188,10 +234,15 @@ Os tokens nascem como variáveis no Figma e chegam ao Flutter com os mesmos nome
 | [0013](docs/adr/0013-homologacao-gratuita.md) | Homologação gratuita com Render, Neon e GitHub Pages |
 | [0014](docs/adr/0014-monitoramento-e-logs.md) | Monitoramento com Sentry e logs JSON no servidor |
 | [0015](docs/adr/0015-tokens-e-verificacoes.md) | Tokens gerados do Figma e verificações próprias no CI |
+| [0016](docs/adr/0016-workflow-de-ia-multimodelo.md) | Workflow de IA multimodelo com roteamento por ação |
 
 ## Créditos
 
 Dados de jogos fornecidos pelo [IGDB](https://www.igdb.com). Este projeto não é afiliado à Valve nem à Steam.
+
+## Autor
+
+Feito por **Tauã Gitirana**, engenheiro de software em Recife. [LinkedIn](https://www.linkedin.com/in/gitirana) · [GitHub](https://github.com/gitirana)
 
 ## Licença
 
