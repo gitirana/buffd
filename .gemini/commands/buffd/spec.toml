@@ -1,0 +1,15 @@
+description = "Rascunha spec.md de uma feature do Buffd a partir do prompt em specs/README.md"
+prompt = """
+Rascunhe a spec da feature {{args}} do Buffd.
+
+Leia:
+- o bloco da feature em @{specs/README.md}
+- os requisitos citados em @{docs/requisitos-mvp.md}
+- @{.specify/memory/constitution.md}
+- o modelo @{.specify/templates/overrides/spec-template.md}
+- como referência de estilo, a spec mais recente em specs/
+
+Escreva `specs/<NNN-nome>/spec.md` seguindo o modelo: o quê e o porquê, sem detalhes de implementação, com histórias priorizadas, requisitos FR-NNN testáveis, critérios de sucesso mensuráveis e a seção Design vazia com "Status do design: pendente".
+
+No fim, liste no máximo 5 perguntas de clarificação com opções de resposta, em `specs/<NNN-nome>/perguntas.md`. Não invente respostas. Não crie plan.md nem tasks.md.
+"""

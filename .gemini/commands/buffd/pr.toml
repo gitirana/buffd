@@ -1,0 +1,14 @@
+description = "Escreve a descrição do PR da issue informada em .ai/pr/<N>.md"
+prompt = """
+Escreva a descrição do PR da issue #{{args}} do Buffd em `.ai/pr/{{args}}.md`.
+
+Base:
+- modelo @{.github/pull_request_template.md}
+- tarefas: @{.ai/pacotes/{{args}}.md}
+- commits da branch:
+!{git log --oneline main..HEAD}
+- arquivos alterados:
+!{git diff --stat main...HEAD}
+
+Preencha o modelo em no máximo 30 linhas: spec e IDs das tarefas, o que muda em tópicos curtos, como testar em passos, frame do Figma quando houver interface e o checklist marcado só no que os commits comprovam. Termine com `Closes #{{args}}`. Não invente prints nem resultados de testes.
+"""
