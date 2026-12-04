@@ -155,7 +155,7 @@ Nas configurações, a pessoa ajusta a privacidade do perfil, gerencia quem bloq
 
 **Configuração inicial e perfil**
 
-- **FR-013**: O sistema MUST levar toda conta nova à configuração inicial, onde a pessoa escolhe o nome de usuário e as plataformas que possui, antes de usar o app.
+- **FR-013**: O sistema MUST levar toda conta nova à configuração inicial, onde a pessoa escolhe o nome de usuário, as plataformas que possui e o tema, antes de usar o app.
 - **FR-014**: O sistema MUST garantir que o nome de usuário seja único sem diferenciar maiúsculas e minúsculas, com 3 a 20 caracteres entre letras sem acento, números, `_` e `.`, e sugerir alternativas livres quando o escolhido estiver ocupado.
 - **FR-015**: Usuários MUST be able to marcar e desmarcar, na configuração inicial e na edição do perfil, as plataformas que possuem entre: PC, PS5, PS4, Xbox Series, Switch, Switch 2, Steam Deck e celular (a lista do RF42).
 - **FR-016**: Usuários MUST be able to trocar o avatar por uma imagem do aparelho (JPEG, PNG ou WebP, até 5 MB), recortada em formato quadrado; sem imagem, o perfil mostra um avatar padrão.
@@ -195,28 +195,30 @@ Nas configurações, a pessoa ajusta a privacidade do perfil, gerencia quem bloq
 
 ## Design *(obrigatória para features com interface)*
 
-**Status do design**: Não iniciado
+**Status do design**: Aprovado em 2026-12-03
 
 ### Telas
 
+Página "002 Auth e perfil" do Figma. Cada tela tem uma seção Gamer e uma Cozy; os estados ficam em celular, e a web traz o estado padrão de cada tela.
+
 | Tela | Estados | Celular | Web |
 | --- | --- | --- | --- |
-| Boas-vindas | Padrão | — | — |
-| Entrar | Padrão, carregando, erro, bloqueio temporário | — | — |
-| Criar conta | Padrão, carregando, erro, consentimento pendente, idade abaixo do mínimo | — | — |
-| Recuperar senha | Padrão, enviado, link expirado | — | — |
-| Configuração inicial | Nome de usuário, plataformas, nome ocupado, carregando | — | — |
-| Meu perfil | Padrão, recém-criado (vazio), carregando, erro | — | — |
-| Perfil de outro usuário | Público, privado, bloqueado ou inexistente, carregando, erro | — | — |
-| Editar perfil | Padrão, salvando, erro | — | — |
-| Denunciar, folha | Motivos, enviando, enviado, já denunciado | — | — |
-| Configurações | Padrão, sair de todos os aparelhos | — | — |
-| Formas de entrar | Padrão, ligando, última forma ativa, provedor já usado em outra conta, erro | — | — |
-| Aparência | Padrão | — | — |
-| Privacidade | Público, privado | — | — |
-| Usuários bloqueados | Padrão, vazio | — | — |
-| Excluir conta | Confirmação, confirmando identidade, erro | — | — |
-| Novo aceite de termos | Padrão | — | — |
+| Boas-vindas | Passos 1, 2 e 3 | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-14) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-105) |
+| Entrar | Padrão, carregando, erro, bloqueio temporário | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-147) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-273) |
+| Criar conta | Padrão, carregando, consentimento pendente (erro), idade abaixo do mínimo | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-175) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-304) |
+| Recuperar senha | Pedido, enviado, link expirado | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-372) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-436) |
+| Configuração inicial | Nome (padrão, carregando, nome ocupado), plataformas, tema | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-544) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-670) |
+| Meu perfil | Padrão, conta nova (vazio), carregando, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-549) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-948) |
+| Perfil de outro usuário | Público, privado, indisponível (bloqueado ou inexistente), carregando, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-1227) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-1451) |
+| Editar perfil | Padrão, bio longa, salvando, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2125-1488) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2125-1596) |
+| Denunciar, folha | Aberto, enviando, enviado, já denunciado | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2125-1712) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2125-1837) |
+| Configurações | Padrão, sair de todos os aparelhos | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2130) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2312) |
+| Formas de entrar | Padrão, ligando, última forma ativa, provedor já usado em outra conta, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2539) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2683) |
+| Aparência | Padrão | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2804) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2127-2831) |
+| Privacidade | Público, privado | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-2701) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-2766) |
+| Usuários bloqueados | Padrão, vazio | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-2851) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-2917) |
+| Excluir conta | Padrão, senha incorreta, excluindo | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-3006) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2128-3092) |
+| Novo aceite de termos | Padrão | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2134-9048) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2134-9101) |
 
 ### Componentes do design system
 
@@ -225,17 +227,20 @@ Nas configurações, a pessoa ajusta a privacidade do perfil, gerencia quem bloq
 | Button, TextField, Avatar, TopBar, Sheet, Toast | Sim | |
 | SelectionRow, AppFilterChip, EmptyState, Skeleton | Sim | Plataformas, estados vazio e carregando |
 | GameCover, SectionHeader | Sim | Favoritos e seções do perfil |
-| Botões de entrar com Google, Apple, Discord e Steam | Não | Criar em D0, seguindo as regras de marca de cada provedor |
-| Bloco de estatísticas do perfil | Não | Avaliar em D0 |
+| SocialButton | Criado em D0 | Marca oficial de cada provedor entra na implementação |
+| StatItem, FavoriteSlot, UserRow, Checkbox, PageIndicator, Switch, ListRow, Tabs, Callout, Button Danger | Criados em D0 | Página Padrões e página do Button |
 
 ### Protótipo
 
-- Fluxo: a definir no D5.
-- Caminho principal: Boas-vindas → Criar conta → Configuração inicial → Início → Meu perfil → Editar perfil.
+- Fluxo: página Protótipo, fluxos "002 Gamer · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-8445)) e "002 Cozy · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-9087)).
+- Caminho principal: Boas-vindas (3 passos) → Criar conta → Nome de usuário → Plataformas → Tema → Início → Meu perfil → Editar perfil → Salvar volta ao Meu perfil.
 
 ### Decisões de design
 
-- A definir no fluxo de design (D1–D5).
+- A configuração inicial ganhou um terceiro passo para escolher o tema (Gamer, Cozy ou seguir o sistema), além do nome de usuário e das plataformas.
+- Estados de carregamento de formulário usam o botão principal desabilitado com o texto da ação em andamento ("Entrando…", "Salvando…"); telas de perfil usam Skeleton.
+- Erros de envio e bloqueios aparecem num Callout de perigo no topo do formulário; perfil indisponível e falha de carregamento usam EmptyState.
+- Confirmações destrutivas ou com efeito amplo ("Sair de todos os aparelhos") usam folha com o botão Danger e "Cancelar".
 
 ## Success Criteria *(mandatory)*
 
