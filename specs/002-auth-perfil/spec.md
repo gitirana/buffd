@@ -17,6 +17,7 @@
 - Q: A exclusão da conta tem período de arrependimento? → A: Não. A exclusão é definitiva na hora, e os dados pessoais são apagados em até 24 horas.
 - Q: Por quanto tempo uma pessoa que não usa o app continua autenticada? → A: A sessão expira após 30 dias sem uso e se renova a cada uso; nas configurações, a pessoa pode sair de todos os aparelhos.
 - Q: A pessoa pode gerenciar as formas de entrar na conta? → A: Sim. A tela "Formas de entrar" liga e desliga Google, Apple, Discord e Steam e cria ou troca a senha, sempre com pelo menos uma forma ativa.
+- Q: O cadastro por e-mail confirma o endereço antes de criar a conta? → A: Sim. A pessoa recebe um código por e-mail e confirma antes da conta ser criada; a recuperação de senha também usa um código, enviado com um link que abre o app na tela de nova senha (decidido no plano, para usar o fluxo do módulo de autenticação do Serverpod).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,21 +25,22 @@ Os atores são a pessoa que joga e usa o Buffd (dona da conta), outras pessoas q
 
 ### User Story 1 - Criar conta com e-mail e começar a usar (Priority: P1)
 
-Uma pessoa abre o Buffd pela primeira vez, vê a tela de boas-vindas e cria uma conta com e-mail e senha. Antes de concluir, ela lê e aceita os termos de uso e a política de privacidade em pt-BR. Em seguida, passa pela configuração inicial, onde escolhe o nome de usuário e marca as plataformas que possui. Depois disso ela está dentro do app e consegue sair e entrar de novo, inclusive recuperando a senha se a esquecer.
+Uma pessoa abre o Buffd pela primeira vez, vê a tela de boas-vindas e cria uma conta com e-mail e senha. Antes de concluir, ela lê e aceita os termos de uso e a política de privacidade em pt-BR e confirma o e-mail com o código que recebe. Em seguida, passa pela configuração inicial, onde escolhe o nome de usuário e marca as plataformas que possui. Depois disso ela está dentro do app e consegue sair e entrar de novo, inclusive recuperando a senha se a esquecer.
 
 **Why this priority**: Sem conta, nenhuma outra feature do MVP (biblioteca, reviews, social, gamificação) tem a quem pertencer. Cadastro por e-mail não depende de nenhum provedor externo e já entrega um app usável.
 
-**Independent Test**: Num aparelho sem sessão, criar conta com e-mail, aceitar o consentimento, concluir a configuração inicial, sair, entrar de novo e recuperar a senha por e-mail.
+**Independent Test**: Num aparelho sem sessão, criar conta com e-mail, aceitar o consentimento, confirmar o código recebido, concluir a configuração inicial, sair, entrar de novo e recuperar a senha por e-mail.
 
 **Acceptance Scenarios**:
 
-1. **Given** a tela de criar conta, **When** a pessoa informa e-mail e senha válidos e marca o aceite dos termos e da política de privacidade, **Then** a conta é criada e ela segue para a configuração inicial.
+1. **Given** a tela de criar conta, **When** a pessoa informa e-mail, senha e data de nascimento válidos e marca o aceite dos termos e da política de privacidade, **Then** recebe um código por e-mail e vai para a tela de confirmar e-mail.
+1a. **Given** a tela de confirmar e-mail, **When** a pessoa digita o código certo dentro da validade, **Then** a conta é criada e ela segue para a configuração inicial; com código errado ou expirado, vê o erro e pode pedir outro.
 2. **Given** a tela de criar conta, **When** a pessoa tenta concluir sem marcar o aceite, **Then** o cadastro não é feito e o app indica que o consentimento é obrigatório.
 3. **Given** um e-mail já cadastrado, **When** alguém tenta criar outra conta com ele, **Then** o cadastro é recusado com uma mensagem que não confirma a quem o e-mail pertence.
 4. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário livre e marca uma ou mais plataformas, **Then** o perfil é criado com esses dados e ela chega à tela inicial do app.
 5. **Given** a configuração inicial, **When** a pessoa escolhe um nome de usuário já em uso, **Then** o app avisa antes de concluir e sugere alternativas livres.
 6. **Given** uma conta criada, **When** a pessoa sai e entra de novo com e-mail e senha corretos, **Then** ela volta ao app já autenticada; com senha errada, vê uma mensagem genérica.
-7. **Given** a tela de recuperar senha, **When** a pessoa informa o e-mail da conta, **Then** recebe um link de uso único que vale por tempo limitado para definir uma senha nova, e as sessões abertas são encerradas.
+7. **Given** a tela de recuperar senha, **When** a pessoa informa o e-mail da conta, **Then** recebe um código de uso único, com validade limitada, junto de um link que abre o app na tela de nova senha; ao salvar a senha nova, as sessões abertas são encerradas.
 8. **Given** a pessoa com sessão ativa, **When** ela fecha e reabre o app, **Then** continua autenticada sem precisar entrar de novo.
 
 ---
@@ -123,7 +125,8 @@ Nas configurações, a pessoa ajusta a privacidade do perfil, gerencia quem bloq
 - Duas pessoas escolhem o mesmo nome de usuário ao mesmo tempo: só a primeira fica com ele, e a segunda vê que o nome foi ocupado.
 - Nome de usuário com diferença só de maiúsculas e minúsculas (`Gamer` e `gamer`) é considerado o mesmo.
 - Muitas tentativas de entrar com senha errada para a mesma conta ou do mesmo lugar: novas tentativas são bloqueadas temporariamente.
-- Link de recuperação de senha expirado ou já usado: o app explica e oferece enviar outro.
+- Código de cadastro ou de recuperação expirado, já usado ou errado demais vezes: o app explica e oferece enviar outro.
+- A pessoa sai do app antes de confirmar o e-mail: ao voltar, pode pedir um novo código; nenhuma conta existe até a confirmação.
 - Pedido de recuperação para e-mail sem conta: a resposta é a mesma de um e-mail cadastrado, para não revelar quem tem conta.
 - Avatar em formato não suportado, grande demais ou com conteúdo impróprio denunciado: o envio é recusado com o motivo, ou o avatar volta ao padrão após a moderação.
 - Pessoa sem internet ao editar o perfil: o app avisa que não salvou e mantém o que ela digitou.
@@ -138,13 +141,13 @@ Nas configurações, a pessoa ajusta a privacidade do perfil, gerencia quem bloq
 
 **Conta e acesso**
 
-- **FR-001**: O sistema MUST permitir criar conta com e-mail e senha, exigindo e-mail em formato válido e senha com pelo menos 8 caracteres.
+- **FR-001**: O sistema MUST permitir criar conta com e-mail e senha, exigindo e-mail em formato válido, senha com pelo menos 8 caracteres e a confirmação do e-mail por um código enviado a ele antes de criar a conta; o código tem validade e número de tentativas limitados.
 - **FR-002**: O sistema MUST permitir criar conta e entrar com Google, Apple, Discord e Steam.
 - **FR-003**: O sistema MUST exigir, no cadastro por qualquer método, o aceite explícito dos termos de uso e da política de privacidade em pt-BR, registrando a versão aceita e o momento do aceite.
 - **FR-004**: O sistema MUST pedir novo aceite quando a versão vigente dos termos ou da política mudar, antes de liberar o uso do app.
 - **FR-005**: O sistema MUST manter a pessoa autenticada entre aberturas do app até que ela saia, troque a senha ou fique 30 dias sem usar o app; cada uso renova o prazo.
 - **FR-006**: Usuários MUST be able to sair da conta no aparelho atual e, nas configurações, sair de todos os aparelhos de uma vez.
-- **FR-007**: O sistema MUST permitir recuperar a senha por um link de uso único, com validade limitada, enviado ao e-mail da conta; ao definir a senha nova, todas as sessões abertas são encerradas.
+- **FR-007**: O sistema MUST permitir recuperar a senha por um código de uso único, com validade e tentativas limitadas, enviado ao e-mail da conta junto de um link que abre o app na tela de nova senha; ao definir a senha nova, todas as sessões abertas são encerradas.
 - **FR-008**: O sistema MUST responder da mesma forma a cadastro com e-mail existente, login com credencial errada e recuperação para e-mail sem conta, sem revelar se o e-mail está cadastrado.
 - **FR-009**: O sistema MUST bloquear temporariamente novas tentativas de login após falhas repetidas para a mesma conta ou origem.
 - **FR-010**: O sistema MUST evitar contas duplicadas: um provedor que informa um e-mail verificado já usado por outra conta só é ligado a ela depois que a pessoa prova ser a dona dessa conta.
@@ -206,7 +209,9 @@ Página "002 Auth e perfil" do Figma. Cada tela tem uma seção Gamer e uma Cozy
 | Boas-vindas | Passos 1, 2 e 3 | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-14) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-105) |
 | Entrar | Padrão, carregando, erro, bloqueio temporário | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-147) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2113-273) |
 | Criar conta | Padrão, carregando, consentimento pendente (erro), idade abaixo do mínimo | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-175) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-304) |
+| Confirmar e-mail | Padrão, código incorreto ou expirado, carregando | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2138-7898) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2138-8011) |
 | Recuperar senha | Pedido, enviado, link expirado | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-372) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-436) |
+| Nova senha | Padrão, senha curta, salvando | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2138-8058) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2138-8155) |
 | Configuração inicial | Nome (padrão, carregando, nome ocupado), plataformas, tema | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-544) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2114-670) |
 | Meu perfil | Padrão, conta nova (vazio), carregando, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-549) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-948) |
 | Perfil de outro usuário | Público, privado, indisponível (bloqueado ou inexistente), carregando, erro | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-1227) | [frame](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2124-1451) |
@@ -233,7 +238,7 @@ Página "002 Auth e perfil" do Figma. Cada tela tem uma seção Gamer e uma Cozy
 ### Protótipo
 
 - Fluxo: página Protótipo, fluxos "002 Gamer · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-8445)) e "002 Cozy · conta e perfil" ([início](https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2137-9087)).
-- Caminho principal: Boas-vindas (3 passos) → Criar conta → Nome de usuário → Plataformas → Tema → Início → Meu perfil → Editar perfil → Salvar volta ao Meu perfil.
+- Caminho principal: Boas-vindas (3 passos) → Criar conta → Confirmar e-mail → Nome de usuário → Plataformas → Tema → Início → Meu perfil → Editar perfil → Salvar volta ao Meu perfil.
 
 ### Decisões de design
 
@@ -265,6 +270,6 @@ Página "002 Auth e perfil" do Figma. Cada tela tem uma seção Gamer e uma Cozy
 - Exportar os dados da conta é da spec 013 (tela "Exportar meus dados"); esta spec cobre consentimento, acesso à política e exclusão.
 - Vincular a Steam para importar biblioteca e amigos (RF32) é da spec 010, separado do login por Steam desta spec.
 - E-mails transacionais (recuperação de senha) saem de um serviço de envio gratuito; a escolha fica para o plano.
-- Confirmação do e-mail no cadastro não bloqueia o uso do app; ela é exigida para recuperar a senha.
+- O e-mail é confirmado por código antes da conta existir; contas criadas por provedor usam o e-mail que o provedor informa, sem nova confirmação.
 - Os textos dos termos de uso e da política de privacidade são escritos pelo autor do projeto; a spec define só onde aparecem e como o aceite é registrado.
 - O tema escolhido na tela de aparência substitui a troca rápida pelo TopBar da 001 como preferência salva; os dois mexem na mesma preferência.
