@@ -85,6 +85,13 @@ As senhas locais ficam em `packages/buffd_server/config/passwords.yaml`, fora do
 cp packages/buffd_server/config/passwords.example.yaml packages/buffd_server/config/passwords.yaml
 ```
 
+Para a conta e o perfil (spec 002), preencha também nos modos `development` e `test`:
+- `emailSecretHashPepper` e `serverSideSessionKeyHashPepper`, com 32 caracteres ou mais cada. Eles são obrigatórios.
+- `brevoApiKey`, opcional. Sem ela, os códigos de confirmação e de recuperação de senha aparecem no log do servidor.
+- As chaves de Google, Apple, Discord e Steam, opcionais. Sem elas, os botões desses provedores não aparecem no app.
+
+Na homologação, as mesmas chaves ficam nas variáveis do Render, com o prefixo `SERVERPOD_PASSWORD_`.
+
 Servidor, com o Postgres embutido do Serverpod no modo de desenvolvimento:
 
 ```bash
