@@ -25,6 +25,8 @@ import 'package:buffd_widgetbook/components/navigation.dart'
     as _buffd_widgetbook_components_navigation;
 import 'package:buffd_widgetbook/foundations/foundations.dart'
     as _buffd_widgetbook_foundations_foundations;
+import 'package:buffd_widgetbook/patterns/account.dart'
+    as _buffd_widgetbook_patterns_account;
 import 'package:buffd_widgetbook/patterns/content.dart'
     as _buffd_widgetbook_patterns_content;
 import 'package:buffd_widgetbook/patterns/inputs.dart'
@@ -58,6 +60,11 @@ final directories = <_widgetbook.WidgetbookNode>[
       _widgetbook.WidgetbookComponent(
         name: 'AppButton',
         useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Danger',
+            builder: _buffd_widgetbook_components_app_button.dangerButton,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=13-95',
+          ),
           _widgetbook.WidgetbookUseCase(
             name: 'Estados',
             builder: _buffd_widgetbook_components_app_button.buttonStates,
@@ -324,6 +331,16 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'AppCheckbox',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Aceite',
+            builder: _buffd_widgetbook_patterns_account.checkbox,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2111-112',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'AppFilterChip',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -344,6 +361,26 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'AppSwitch',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Ligar e desligar',
+            builder: _buffd_widgetbook_patterns_account.appSwitch,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2120-102',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'AppTabs',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Seguidores e seguindo',
+            builder: _buffd_widgetbook_patterns_account.tabs,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2120-152',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'AppTooltip',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -359,12 +396,32 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'Callout',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Tons',
+            builder: _buffd_widgetbook_patterns_account.callouts,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2121-159',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'EmptyState',
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Estado vazio',
             builder: _buffd_widgetbook_patterns_content.emptyState,
             designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-123',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'FavoriteSlot',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Vazio e preenchido',
+            builder: _buffd_widgetbook_patterns_account.favoriteSlots,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2121-143',
           ),
         ],
       ),
@@ -379,6 +436,26 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'FileDropZone',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Importar CSV',
+            builder: _buffd_widgetbook_patterns_account.fileDropZone,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2121-191',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ListRow',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Configurações',
+            builder: _buffd_widgetbook_patterns_account.listRows,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2120-141',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'NowPlayingCard',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -389,12 +466,32 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'PageIndicator',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Passos',
+            builder: _buffd_widgetbook_patterns_account.pageIndicator,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2111-148',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'SectionHeader',
         useCases: [
           _widgetbook.WidgetbookUseCase(
             name: 'Título e ação',
             builder: _buffd_widgetbook_patterns_content.sectionHeader,
             designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2008-21',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'SelectField',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Mapear coluna',
+            builder: _buffd_widgetbook_patterns_account.selectField,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2121-207',
           ),
         ],
       ),
@@ -415,6 +512,36 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'Formas',
             builder: _buffd_widgetbook_patterns_content.skeletons,
             designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2009-90',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'SocialButton',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Provedores',
+            builder: _buffd_widgetbook_patterns_account.socialButtons,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2111-132',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'StatItem',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Estatísticas do perfil',
+            builder: _buffd_widgetbook_patterns_account.statItems,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2120-163',
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'UserRow',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Pessoa',
+            builder: _buffd_widgetbook_patterns_account.userRow,
+            designLink: 'https://www.figma.com/design/imr1avhPMD5t6eHMZzDX5N/Buffd?node-id=2121-115',
           ),
         ],
       ),

@@ -8,8 +8,8 @@ Status: **No Figma** (criado) · **Implementado** (widget no código) · **Vincu
 
 | Componente | Variantes | Status |
 | --- | --- | --- |
-| Icon | 27 ícones | Implementado |
-| Button | 18 | Implementado |
+| Icon | 41 ícones | Implementado |
+| Button | 24 | Implementado |
 | TextField | 8 | Implementado |
 | StatusChip | 6 | Implementado |
 | GameBadge | 3 | Implementado |
@@ -44,19 +44,32 @@ Componentes compostos na página Padrões, usados direto nas telas.
 | Tooltip | Explicação dos indicadores (XP, ofensiva, fichas) | Título, Texto |
 | FavoriteToggle | Favoritar um jogo, com destaque próprio | State = Off, On |
 | AchievementBadge | Medalhas no NowPlayingCard | Kind = Total (quantidade), Icon, Count; Quantidade, Contador |
+| Checkbox | Aceite dos termos e da política no cadastro | State = Off, On, Error; Texto, Erro (só em Error) |
+| SocialButton | Entrar ou criar conta com provedor | Provider = Google, Apple, Discord, Steam. A camada Marca é um marcador da marca oficial de cada provedor |
+| PageIndicator | Passos das boas-vindas e da configuração inicial | Step = 1, 2, 3 |
+| Switch | Liga e desliga com efeito imediato (privacidade, formas de entrar) | State = Off, On |
+| ListRow | Linhas das configurações | Trailing = Chevron, Switch, None; Tone = Default, Danger; Texto, Descrição, Mostrar descrição, Mostrar ícone, Ícone |
+| TabItem e Tabs | Seguidores e seguindo | TabItem: State = Active, Inactive; Texto. Tabs: 2 abas expostas |
+| StatItem | Estatísticas do perfil | Valor, Rótulo |
+| UserRow | Pessoa em listas (seguidores, busca, bloqueados, amigos da Steam) | Nome, Meta, Mostrar ação; Avatar e Ação (Button Small) expostos |
+| FavoriteSlot | Os 5 favoritos do perfil, 3:4 | State = Empty, Filled |
+| Callout | Aviso que muda a decisão (excluir conta, perfil privado) | Tone = Info, Danger; Texto |
+| FileDropZone | Escolha do arquivo na importação | State = Empty, Selected; Título, Descrição; Ação exposta |
+| SelectField | Escolha numa lista (mapear colunas do CSV) | State = Default, Focused; Rótulo, Valor, Mostrar rótulo |
 
 ## Criados
 
 ### Icon
 
-27 ícones da [Tabler Icons](https://tabler.io/icons) (MIT), traço 2 px em grade de 24 px, cada um um componente `Icon/<nome>`: home, search, library (books), trophy, user, users, plus, star, flame, bolt, coin, heart, message, bell, gamepad (device-gamepad-2), check, x, chevron-left, chevron-right, filter, dots, settings, eye-off, link, sun, moon, medal. Traço em `color/text/primary`, sobrescrito na instância. Ícone novo vem da Tabler ([ADR 0011](../adr/0011-tipografia-e-icones-por-tema.md)).
+41 ícones da [Tabler Icons](https://tabler.io/icons) (MIT), traço 2 px em grade de 24 px, cada um um componente `Icon/<nome>`: home, search, library (books), trophy, user, users, plus, star, flame, bolt, coin, heart, message, bell, gamepad (device-gamepad-2), check, x, chevron-left, chevron-right, filter, dots, settings, eye-off, link, sun, moon, medal, upload, download, file-text, logout, ban, flag, trash, key, lock, palette, chevron-down, user-plus, info-circle, alert-triangle. Traço em `color/text/primary`, sobrescrito na instância. Ícone novo vem da Tabler ([ADR 0011](../adr/0011-tipografia-e-icones-por-tema.md)).
 
 ### Button
 
-- **Variantes:** Variant = Primary | Secondary | Ghost; Size = Medium | Small; State = Default | Pressed | Disabled
+- **Variantes:** Variant = Primary | Secondary | Ghost | Danger; Size = Medium | Small; State = Default | Pressed | Disabled
 - **Propriedades:** Texto, Mostrar ícone, Ícone (troca de instância)
 - **Tokens:** Primary usa `primary/default` (`primary/hover` pressionado) com `primary/on`; Secondary tem borda `primary/default` e texto `primary/text`; Ghost só texto `primary/text`; pressionado usa `primary/subtle`; desabilitado usa `bg/surface-alt` e `text/disabled`. Raio `radius/md`. Padding Medium `xl`/`md`, Small `lg`/`sm`.
-- **Regra:** um Primary por tela.
+- **Danger:** `status/danger` com `status/on-danger`; pressionado usa `tint/danger`. Só para ação destrutiva e definitiva (excluir conta), e ocupa o lugar do Primary na tela.
+- **Regra:** um Primary (ou Danger) por tela.
 
 ### TextField
 

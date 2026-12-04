@@ -6,6 +6,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- Design das fases 5 (perfil e social) e 9 (configurações e dados) no Figma, e versões Gamer e Cozy, em celular e web, de todas as telas das fases 1, 5, 6 e 9
+- Padrões do design system no Flutter, com golden nos dois temas e use cases no Widgetbook: AppCheckbox, SocialButton, PageIndicator, AppSwitch, ListRow, AppTabs, StatItem, UserRow, FavoriteSlot, Callout, FileDropZone e SelectField
+- Variante `danger` do `AppButton` para ações destrutivas e 14 ícones novos da Tabler (upload, download, file-text, logout, ban, flag, trash, key, lock, palette, chevron-down, user-plus, info-circle e alert-triangle)
+- Design da fase 6 (entrada no app) no Figma: Splash, Boas-vindas, Entrar, Criar conta, Recuperar senha e Configuração inicial em celular e web, conferidas nos temas Gamer e Cozy, e os padrões Checkbox, SocialButton e PageIndicator
 - Formulários de issue para feature, bug, chore e design (issue em branco desligada), `CODEOWNERS`, `SECURITY.md` com relato privado de vulnerabilidades ativo e `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1)
 - `CONTRIBUTING.md` com a convenção de branches (`NNN-nome` para specs, `tipo/numero-descricao` para tarefas) e as regras da `main`
 - Homologação no ar: servidor `buffd-api` no Render (plano Free, auto-deploy depois do CI), banco no Neon com o papel `buffd_app` sem privilégios e TLS obrigatório, projetos `buffd-app` e `buffd-server` no Sentry sem armazenar IP, e a web publicada apontando para o Render pela variável `API_URL`

@@ -50,6 +50,18 @@ Os padrões combinam componentes e seguem as mesmas regras: só tokens, golden n
 | Stepper | Página Padrões | `lib/core/design_system/patterns/app_stepper.dart` (`AppStepper`) | `test/goldens/design_system/app_stepper_test.dart` | Implementado |
 | Tooltip | Página Padrões | `lib/core/design_system/patterns/app_tooltip.dart` (`AppTooltip`, `AppTooltipView`) | `test/goldens/design_system/app_tooltip_test.dart` | Implementado |
 | FavoriteToggle | Página Padrões | `lib/core/design_system/patterns/favorite_toggle.dart` (`FavoriteToggle`) | `test/goldens/design_system/favorite_toggle_test.dart` | Implementado |
+| Checkbox | Página Padrões | `lib/core/design_system/patterns/app_checkbox.dart` (`AppCheckbox`) | `test/goldens/design_system/app_checkbox_test.dart` | Implementado |
+| SocialButton | Página Padrões | `lib/core/design_system/patterns/social_button.dart` (`SocialButton`, `AuthProvider`) | `test/goldens/design_system/social_button_test.dart` | Implementado |
+| PageIndicator | Página Padrões | `lib/core/design_system/patterns/page_indicator.dart` (`PageIndicator`) | `test/goldens/design_system/page_indicator_test.dart` | Implementado |
+| Switch | Página Padrões | `lib/core/design_system/patterns/app_switch.dart` (`AppSwitch`) | `test/goldens/design_system/app_switch_test.dart` | Implementado |
+| ListRow | Página Padrões | `lib/core/design_system/patterns/list_row.dart` (`ListRow`, `ListRowChevron`, `ListRowTone`) | `test/goldens/design_system/list_row_test.dart` | Implementado |
+| TabItem e Tabs | Página Padrões | `lib/core/design_system/patterns/app_tabs.dart` (`AppTabs`) | `test/goldens/design_system/app_tabs_test.dart` | Implementado |
+| StatItem | Página Padrões | `lib/core/design_system/patterns/stat_item.dart` (`StatItem`) | `test/goldens/design_system/stat_item_test.dart` | Implementado |
+| UserRow | Página Padrões | `lib/core/design_system/patterns/user_row.dart` (`UserRow`) | `test/goldens/design_system/user_row_test.dart` | Implementado |
+| FavoriteSlot | Página Padrões | `lib/core/design_system/patterns/favorite_slot.dart` (`FavoriteSlot`) | `test/goldens/design_system/favorite_slot_test.dart` | Implementado |
+| Callout | Página Padrões | `lib/core/design_system/patterns/callout.dart` (`Callout`, `CalloutTone`) | `test/goldens/design_system/callout_test.dart` | Implementado |
+| FileDropZone | Página Padrões | `lib/core/design_system/patterns/file_drop_zone.dart` (`FileDropZone`) | `test/goldens/design_system/file_drop_zone_test.dart` | Implementado |
+| SelectField | Página Padrões | `lib/core/design_system/patterns/select_field.dart` (`SelectField`) | `test/goldens/design_system/select_field_test.dart` | Implementado |
 
 ## Acessibilidade
 

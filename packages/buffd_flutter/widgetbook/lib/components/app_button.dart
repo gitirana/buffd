@@ -58,6 +58,15 @@ Widget ghostButton(BuildContext context) =>
     _variant(context, AppButtonVariant.ghost);
 
 @UseCase(
+  name: 'Danger',
+  type: AppButton,
+  path: componentsPath,
+  designLink: _design,
+)
+Widget dangerButton(BuildContext context) =>
+    _variant(context, AppButtonVariant.danger);
+
+@UseCase(
   name: 'Estados',
   type: AppButton,
   path: componentsPath,

@@ -8,8 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import '../themed_golden.dart';
 
 void main() {
-  test('exposes the 27 icons of the Figma library', () {
-    expect(AppIcons.all, hasLength(27));
+  test('exposes the 41 icons of the Figma library', () {
+    expect(AppIcons.all, hasLength(41));
   });
 
   themedGoldenTest(

@@ -2,7 +2,7 @@
 
 Organizado pela numeração das specs, que é a mesma das páginas de telas no Figma. Tipos: **Tela** (página inteira), **Folha** (bottom sheet no celular, painel lateral ou modal na web), **Modal** (diálogo ou celebração sobre a tela).
 
-Cada item é desenhado em celular (393 px) e web (1440 px), com os estados vazio, carregando, erro e sucesso quando se aplicam, e conferido nos dois temas.
+Cada item é desenhado em celular (393 px) e web (1440 px), com os estados vazio, carregando, erro e sucesso quando se aplicam. No Figma, cada tela tem uma seção "· Gamer" e, logo abaixo, uma "· Cozy" com os mesmos frames no modo Cozy (sufixo `/Cozy` no nome), para ver os dois temas lado a lado.
 
 ## Ordem de criação
 
@@ -47,7 +47,7 @@ Começa pelo fluxo principal (buscar → registrar → ganhar XP), que obriga a 
 30. Liga da semana (009)
 31. Resultado da semana, modal (009)
 
-**Fase 5 — Perfil e social**
+**Fase 5 — Perfil e social** (feita em 03/12)
 32. Meu perfil (002)
 33. Perfil de outro usuário (002)
 34. Editar perfil (002)
@@ -55,7 +55,7 @@ Começa pelo fluxo principal (buscar → registrar → ganhar XP), que obriga a 
 36. Encontrar pessoas (006)
 37. Denunciar, folha (002)
 
-**Fase 6 — Entrada no app**
+**Fase 6 — Entrada no app** (feita em 03/12)
 38. Splash (001)
 39. Boas-vindas (002)
 40. Entrar (002)
@@ -81,8 +81,9 @@ Começa pelo fluxo principal (buscar → registrar → ganhar XP), que obriga a 
 56. Status alterado, estado (012)
 57. Configuração de status automático (012)
 
-**Fase 9 — Configurações e dados**
+**Fase 9 — Configurações e dados** (feita em 03/12)
 58. Configurações (002)
+58a. Formas de entrar (002), pedida pela spec 002 (FR-011a)
 59. Aparência (002)
 60. Privacidade (002)
 61. Usuários bloqueados (002)
@@ -127,6 +128,7 @@ Barra inferior no celular e barra lateral na web, com 5 destinos: **Início**, *
 | 13 | Perfil de outro usuário | Tela | Seguir; variante de perfil privado |
 | 14 | Editar perfil | Tela | Avatar, bio, plataformas que possui (RF42), favoritos |
 | 15 | Configurações | Tela | Conta, privacidade, notificações, aparência, integrações, dados, sair |
+| 15a | Formas de entrar | Tela | Liga e desliga Google, Apple, Discord e Steam; cria ou troca a senha (FR-011a) |
 | 16 | Aparência | Tela | Escolha entre Gamer e Cozy |
 | 17 | Privacidade | Tela | Perfil público ou privado, ser encontrável por amigos da Steam |
 | 18 | Usuários bloqueados | Tela | |
