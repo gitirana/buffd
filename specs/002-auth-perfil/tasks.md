@@ -27,10 +27,10 @@ description: "Task list for 002-auth-perfil"
 
 **Purpose**: Componentes do D0, dependências e segredos
 
-- [ ] T001 Levar ao repositório os componentes do D0 da 002 já implementados (SocialButton, StatItem, FavoriteSlot, UserRow, Checkbox, PageIndicator, Switch, ListRow, Tabs, Callout e Button Danger em `app/lib/core/design_system/`), conferindo golden nos dois temas, use case no Widgetbook e linha em `docs/design/code-connect.md`, com `melos run analyze`, `melos run test` e `melos run test:golden` verdes · #62
-- [ ] T002 Adicionar ao `server/pubspec.yaml` `serverpod_auth_core_server` 4.1.2, `serverpod_auth_idp_server` 4.1.2, `image` e `http`, e rodar `serverpod generate` (plan.md, Technical Context) · #64
-- [ ] T003 [P] Adicionar ao `app/pubspec.yaml` `serverpod_auth_core_flutter` 4.1.2, `serverpod_auth_idp_flutter` 4.1.2, `flutter_web_auth_2`, `image_picker`, `crop_your_image` e `freezed` com `freezed_annotation`, e configurar o esquema `buffd://` no Android e no iOS (research.md R7, R8) · #64
-- [ ] T004 [P] Acrescentar a `server/config/passwords.example.yaml` as chaves do research.md R17 com valores vazios e documentar no README quais são obrigatórias para rodar localmente (`emailSecretHashPepper`, `serverSideSessionKeyHashPepper`) · #64
+- [X] T001 Levar ao repositório os componentes do D0 da 002 já implementados (SocialButton, StatItem, FavoriteSlot, UserRow, Checkbox, PageIndicator, Switch, ListRow, Tabs, Callout e Button Danger em `app/lib/core/design_system/`), conferindo golden nos dois temas, use case no Widgetbook e linha em `docs/design/code-connect.md`, com `melos run analyze`, `melos run test` e `melos run test:golden` verdes · #62
+- [X] T002 Adicionar ao `server/pubspec.yaml` `serverpod_auth_core_server` 4.1.2, `serverpod_auth_idp_server` 4.1.2, `image` e `http`, e rodar `serverpod generate` (plan.md, Technical Context) · #64
+- [X] T003 [P] Adicionar ao `app/pubspec.yaml` `serverpod_auth_core_flutter` 4.1.2, `serverpod_auth_idp_flutter` 4.1.2, `flutter_web_auth_2`, `image_picker`, `crop_your_image` e `freezed` com `freezed_annotation`, e configurar o esquema `buffd://` no Android e no iOS (research.md R7, R8) · #64
+- [X] T004 [P] Acrescentar a `server/config/passwords.example.yaml` as chaves do research.md R17 com valores vazios e documentar no README quais são obrigatórias para rodar localmente (`emailSecretHashPepper`, `serverSideSessionKeyHashPepper`) · #64
 
 ---
 
