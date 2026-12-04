@@ -132,7 +132,7 @@
       ]
     },
     "tarefa": {
-      "descricao": "Implementa uma sub-issue no Opus com o pacote mínimo",
+      "descricao": "Implementa uma issue (sub-issue ou avulsa) no Opus com o pacote mínimo",
       "argumentos": [
         "issue",
         "tipo",
@@ -170,7 +170,28 @@
         },
         {
           "tipo": "manual",
-          "texto": "Leia .ai/revisao/{issue}.md. Se houver apontamentos procedentes, peça ao Opus na sessão da tarefa para corrigir só esses itens."
+          "texto": "Leia .ai/revisao/{issue}.md. Com apontamentos procedentes: python scripts/ia/fluxo.py corrigir {issue}"
+        }
+      ]
+    },
+    "corrigir": {
+      "descricao": "Opus corrige só os apontamentos da revisão",
+      "argumentos": [
+        "issue"
+      ],
+      "etapas": [
+        {
+          "tipo": "ia",
+          "prompt": {
+            "texto": "Na branch atual, corrija só os apontamentos procedentes de .ai/revisao/{issue}.md, chame o subagente verificador e faça commit no padrão do CLAUDE.md. Se a branch já tem PR aberto, dê push. Termine com: 'Correções feitas. Feche esta sessão (/exit).'"
+          },
+          "executores": [
+            "opus-interativo"
+          ]
+        },
+        {
+          "tipo": "manual",
+          "texto": "Sem PR aberto ainda: python scripts/ia/fluxo.py pr {issue} \"<título>\". Com PR aberto: o push já atualizou o PR."
         }
       ]
     },
@@ -216,7 +237,7 @@
         ],
         [
           "confirmar",
-          "A revisão em .ai/revisao/{issue}.md está resolvida? Abrir o PR agora?"
+          "Leia .ai/revisao/{issue}.md. Nada a corrigir? Abrir o PR agora? (n = rode: python scripts/ia/fluxo.py corrigir {issue} e depois pr {issue} \"<título>\")"
         ],
         [
           "pr",

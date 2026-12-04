@@ -74,10 +74,10 @@ flutter run -d chrome
 
 ## Fluxo de trabalho
 
-Divisão entre Opus, subagentes, Antigravity CLI, Codex e scripts: `docs/workflow-ia.md`.
+Divisão entre Opus, subagentes, Antigravity CLI, Codex e scripts: `docs/workflow-ia.md`. Passo a passo de cada momento: `docs/almanaque-ia.md`.
 
 - Spec nova: `/speckit-plan`, `/speckit-tasks` e `/speckit-analyze` aqui; spec, perguntas e sub-issues vêm do Antigravity CLI pelo `.\ia` (`scripts/ia/fluxo.py`).
-- Sub-issue: `/buffd-tarefa <N> <tipo> <descricao>`. Épico: `/speckit-issue <link>`.
+- Issue ou sub-issue: `/buffd-tarefa <N> <tipo> <descricao>`, que termina nos commits; revisão e PR saem do `.\ia entregar`. Épico: `/speckit-issue <link>`.
 - `/speckit-converge` só uma vez, ao fim da spec.
 
 ## Economia de contexto

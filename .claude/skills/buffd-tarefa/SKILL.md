@@ -4,7 +4,7 @@ description: Implementa uma sub-issue de tarefa do Buffd com contexto mínimo (p
 argument-hint: <número da issue> <tipo> <descricao-curta>   ex.: 65 feat auth-servidor
 ---
 
-Implemente a issue abaixo gastando o mínimo de contexto. Regras do `CLAUDE.md` e da constitution continuam valendo.
+Implemente a issue abaixo (sub-issue de spec ou issue avulsa) gastando o mínimo de contexto. Regras do `CLAUDE.md` e da constitution continuam valendo.
 
 Argumentos: $ARGUMENTS
 
@@ -23,11 +23,15 @@ Argumentos: $ARGUMENTS
 - Não rode `melos` direto. Ao fim de cada bloco de tarefas, chame o subagente `verificador` e corrija só o que ele listar.
 - Marque `[X]` no `tasks.md` apenas nas linhas das tarefas desta issue.
 
-## 3. Entregar
+## 3. Encerrar
 
-1. Commits no padrão `[nome-da-feature][TNNN #N]: descrição em inglês`.
-2. Escreva `.ai/pr/<N>.md` seguindo `.github/pull_request_template.md` em no máximo 25 linhas, ou peça ao autor para rodar `.\ia pr <N> "<título>"`, que gera a descrição no Antigravity CLI e abre o PR.
-3. Rode `bash scripts/ia/abrir-pr.sh <N> "<título>"` e devolva só o link do PR.
-4. Não atualize diário, estudo de caso, roadmap nem CHANGELOG: isso é do `.\ia docs`. Não rode `/speckit-converge` por issue; ele roda uma vez ao fim da spec.
+1. Commits no padrão `[nome-da-feature][TNNN #N]: descrição em inglês`. Não faça push nem abra PR.
+2. Não atualize diário, estudo de caso, roadmap nem CHANGELOG (é do `.\ia docs`). Não rode `/speckit-converge`.
+3. Termine com exatamente estas linhas, preenchendo o título no padrão de commit:
+
+```
+Pronto para entregar. Feche esta sessão (/exit) e rode:
+.\ia entregar <N> "[nome-da-feature][TNNN-TNNN #N]: resumo em inglês"
+```
 
 Pare e avise se a tarefa exigir mudança de escopo, componente ausente no design system ou ação manual nas contas do autor.
