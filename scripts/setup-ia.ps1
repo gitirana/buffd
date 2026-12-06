@@ -74,6 +74,12 @@ Passo 'Login no Codex CLI'
 Write-Host 'O navegador vai abrir para entrar com a conta do ChatGPT.'
 codex login
 
+Passo 'Orquestra'
+$instalacao = Join-Path $HOME '.orquestra\instalacao.json'
+if (-not $env:ORQUESTRA -and -not (Test-Path $instalacao)) {
+    Aviso 'O .\ia usa o motor de rotas do Orquestra. Abra o app do Orquestra uma vez ou defina a variavel ORQUESTRA com a pasta dele.'
+}
+
 Passo 'Teste rapido dos executores'
 Push-Location $Repo
 python scripts\ia\fluxo.py rotas

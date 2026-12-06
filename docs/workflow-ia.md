@@ -36,7 +36,7 @@ Os limites do Antigravity e do Codex gratuitos mudam com frequência. Quando um 
 
 ## Fluxo automatizado
 
-`scripts/ia/fluxo.py` escolhe a IA de cada ação a partir de `scripts/ia/rotas.json`. No Windows, da raiz do repositório: `.\ia <ação> <argumentos>` (atalho para `python scripts/ia/fluxo.py`).
+`scripts/ia/fluxo.py` é um atalho para o motor de rotas do Orquestra, que escolhe a IA de cada ação a partir de `scripts/ia/rotas.json`. No Windows, da raiz do repositório: `.\ia <ação> <argumentos>` (atalho para `python scripts/ia/fluxo.py`). O atalho acha o Orquestra pela variável `ORQUESTRA` ou pelo `~/.orquestra/instalacao.json`, gravado quando o app é aberto. A aba Fluxo do Orquestra roda as mesmas ações, com log ao vivo.
 
 | Comando | Executor (em ordem de tentativa) | O que sobra para você |
 | --- | --- | --- |
@@ -59,7 +59,8 @@ Os limites do Antigravity e do Codex gratuitos mudam com frequência. Quando um 
 - O Google desligou o login com conta Google do Gemini CLI para contas pessoais em 18/06/2026; o substituto é o Antigravity CLI. Com o Google AI Plus a cota do Antigravity é a básica, renovada por semana (os limites maiores são do AI Pro e Ultra), então o fallback para o Haiku tende a acontecer no fim da semana.
 - O Opus nunca é fallback automático: as ações dele são as que exigem o Opus.
 - `ia rotas` lista as ações, `ia <ação> ... --simular` mostra o que seria executado e `ia uso` resume quantas vezes cada executor rodou ou foi pulado (`.ai/logs/fluxo.jsonl`).
-- Para mudar um executor, edite a lista `executores` da etapa em `rotas.json`; os comandos de cada executor ficam no topo de `fluxo.py`.
+- Para mudar um executor, edite a lista `executores` da etapa em `rotas.json`; os comandos de cada executor ficam na chave `executores` do mesmo arquivo.
+- O que é só do Buffd fica em `scripts/ia/ganchos.py`: `preparar()` normaliza `spec`, `pasta_spec`, `issue` e `epico`, e `design_aprovado()` é o bloqueio do `plano`.
 
 ## Fluxo por spec (uma vez por feature)
 
