@@ -1,6 +1,6 @@
 # Almanaque do workflow de IA
 
-O que rodar em cada momento. Todos os comandos rodam no PowerShell, na raiz do buffd. Detalhes de quem executa cada ação: [workflow-ia.md](workflow-ia.md).
+O que rodar em cada momento. Todos os comandos rodam no PowerShell, na raiz do buffd. O `.\ia` chama o motor de rotas do Orquestra; detalhes de quem executa cada ação: [workflow-ia.md](workflow-ia.md).
 
 ## Antes de começar qualquer issue
 
@@ -69,6 +69,7 @@ Se for um ajuste mínimo dentro da branch atual (aviso do analyze, texto do ARB,
 | "sem cota. Passando para o próximo executor" | nada: o fluxo já trocou de IA |
 | "Nenhum executor disponível" | espere a cota renovar ou faça a etapa numa sessão do Opus |
 | `⛔` no `plano` | o design não está aprovado na spec |
+| "Não achei o Orquestra" | abra o app do Orquestra uma vez ou defina a variável `ORQUESTRA` com a pasta dele |
 | Script falhou (gh, git, melos) | leia a mensagem, corrija e rode o mesmo comando de novo |
 | Testes falhando fora de uma tarefa | `.\ia verificar` |
 | Não sabe o que um comando vai fazer | acrescente `--simular` |
