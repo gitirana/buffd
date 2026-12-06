@@ -1,0 +1,3 @@
+exception: RegistrationDataRequiredException
+fields:
+  missing: List<String>

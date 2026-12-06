@@ -1,0 +1,5 @@
+class: ProfileStats
+fields:
+  completedGames: int
+  hoursPlayed: double
+  averageRating: double?

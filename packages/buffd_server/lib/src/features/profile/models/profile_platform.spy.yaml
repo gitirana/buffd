@@ -1,0 +1,9 @@
+class: ProfilePlatform
+table: profile_platform
+fields:
+  profile: Profile?, relation(onDelete=Cascade)
+  platform: Platform
+indexes:
+  profile_platform_profile_platform_idx:
+    fields: profileId, platform
+    unique: true

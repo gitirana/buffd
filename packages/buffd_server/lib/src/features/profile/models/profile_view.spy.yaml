@@ -1,0 +1,10 @@
+class: ProfileView
+fields:
+  username: String
+  avatarUrl: String?
+  bio: String?
+  platforms: List<Platform>
+  visibility: ProfileVisibility
+  stats: ProfileStats?
+  isOwn: bool
+  isBlockedByMe: bool

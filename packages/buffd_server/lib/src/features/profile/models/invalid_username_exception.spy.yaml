@@ -1,0 +1,3 @@
+exception: InvalidUsernameException
+fields:
+  username: String
