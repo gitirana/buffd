@@ -54,7 +54,7 @@ description: "Task list for 002-auth-perfil"
 - [X] T013 Implementar `server/lib/src/features/auth/data/brevo_mailer.dart` até T007 passar · #65
 - [X] T014 Implementar `authConfig.enabledMethods` e `session.signOut`/`session.signOutEverywhere` em `server/lib/src/features/auth/endpoints/` até T008 passar (contracts/auth-endpoints.md, "Provedores ativos" e "Sessão") · #65
 - [X] T015 Criar `app/lib/core/auth/` com o gerenciador de sessão do `serverpod_auth_core_flutter` ligado ao cliente de `core/network`, um provider do estado de autenticação (sem sessão, com aceite pendente, sem perfil, pronto) e teste em `app/test/core/auth/auth_state_test.dart` escrito antes · #66
-- [ ] T016 Reorganizar `app/lib/app/router.dart` com rotas públicas e guarda: sem sessão vai para Boas-vindas, aceite pendente para Novo aceite de termos, sem perfil para a configuração inicial, pronto para o Início; o Início usa o shell com BottomNavigation e o estado vazio do frame `Tela/006/Inicio/Inicio/Vazio/Mobile` (seção Design da spec) até a spec 006; teste em `app/test/app/router_test.dart` · #66
+- [X] T016 Reorganizar `app/lib/app/router.dart` com rotas públicas e guarda: sem sessão vai para Boas-vindas, aceite pendente para Novo aceite de termos, sem perfil para a configuração inicial, pronto para o Início; o Início usa o shell com BottomNavigation e o estado vazio do frame `Tela/006/Inicio/Inicio/Vazio/Mobile` (seção Design da spec) até a spec 006; teste em `app/test/app/router_test.dart` · #66
 
 **Checkpoint**: servidor com auth e sessão de 30 dias; app redireciona conforme o estado da conta
 

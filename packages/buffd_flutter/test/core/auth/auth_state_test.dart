@@ -3,7 +3,6 @@ import 'package:buffd_flutter/core/network/api_client_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serverpod_auth_core_flutter/serverpod_auth_core_flutter.dart';
-import 'package:serverpod_flutter/serverpod_flutter.dart';
 
 class MemoryAuthStorage implements ClientAuthSuccessStorage {
   AuthSuccess? value;
@@ -58,7 +57,10 @@ void main() {
   test('is signed out when there is no session', () async {
     final container = containerWith(FakeAccountStatus());
 
-    expect(await container.read(authStateProvider.future), AuthStatus.signedOut);
+    expect(
+      await container.read(authStateProvider.future),
+      AuthStatus.signedOut,
+    );
   });
 
   test('asks for the new terms acceptance before anything else', () async {
@@ -87,7 +89,10 @@ void main() {
 
     await container.read(authSessionManagerProvider).updateSignedInUser(null);
 
-    expect(await container.read(authStateProvider.future), AuthStatus.signedOut);
+    expect(
+      await container.read(authStateProvider.future),
+      AuthStatus.signedOut,
+    );
   });
 
   test('uses the session manager of the api client', () {

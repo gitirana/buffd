@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:buffd_flutter/app/app.dart';
+import 'package:buffd_flutter/app/router.dart';
 import 'package:buffd_flutter/core/design_system/icons/app_icons.dart';
 import 'package:buffd_flutter/core/design_system/patterns/empty_state.dart';
 import 'package:buffd_flutter/core/design_system/patterns/skeleton.dart';
@@ -11,11 +12,13 @@ import 'package:buffd_flutter/core/storage/shared_preferences_provider.dart';
 import 'package:buffd_flutter/features/health/domain/api_version.dart';
 import 'package:buffd_flutter/features/health/domain/health_report.dart';
 import 'package:buffd_flutter/features/health/domain/health_repository.dart';
+import 'package:buffd_flutter/features/health/health.dart';
 import 'package:buffd_flutter/features/health/presentation/health_providers.dart';
 import 'package:buffd_flutter/features/health/presentation/health_screen.dart';
 import 'package:buffd_flutter/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -56,6 +59,9 @@ Future<_PendingRepository> _pumpScreen(WidgetTester tester) async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
         healthRepositoryProvider.overrideWithValue(repository),
+        routerProvider.overrideWithValue(
+          GoRouter(initialLocation: healthPath, routes: [healthRoute]),
+        ),
       ],
       child: MaterialApp(
         locale: appLocale,
@@ -84,6 +90,9 @@ Future<void> _openApp(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
         healthRepositoryProvider.overrideWithValue(repository),
+        routerProvider.overrideWithValue(
+          GoRouter(initialLocation: healthPath, routes: [healthRoute]),
+        ),
       ],
       child: const BuffdApp(),
     ),

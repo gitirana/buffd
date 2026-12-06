@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:buffd_flutter/core/auth/account_status_repository.dart';
 import 'package:buffd_flutter/core/auth/auth_session_manager_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_state.g.dart';

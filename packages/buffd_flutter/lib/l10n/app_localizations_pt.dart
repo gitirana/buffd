@@ -48,4 +48,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get healthReload => 'Recarregar';
+
+  @override
+  String get homeTitle => 'Início';
+
+  @override
+  String get homeEmptyTitle => 'Registre seu primeiro jogo';
+
+  @override
+  String get homeEmptyDescription =>
+      'Busque um jogo que você está jogando e registre a primeira sessão. Leva três toques.';
+
+  @override
+  String get homeEmptyAction => 'Buscar jogo';
+
+  @override
+  String get navHome => 'Início';
+
+  @override
+  String get navSearch => 'Buscar';
+
+  @override
+  String get navLibrary => 'Biblioteca';
+
+  @override
+  String get navProgress => 'Progresso';
+
+  @override
+  String get navProfile => 'Perfil';
 }
