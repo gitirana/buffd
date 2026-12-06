@@ -1,0 +1,3 @@
+exception: OutdatedLegalVersionException
+fields:
+  pending: List<LegalDocument>

@@ -1,7 +1,20 @@
 authConfig:
   - enabledMethods:
+emailIdp:
+  - startRegistration:
+  - login:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
 session:
   - signOut:
   - signOutEverywhere:
 health:
   - check:
+profile:
+  - checkUsername:
+  - create:
+  - mine:

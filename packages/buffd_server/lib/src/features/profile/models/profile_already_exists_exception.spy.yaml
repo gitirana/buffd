@@ -1,0 +1,3 @@
+exception: ProfileAlreadyExistsException
+fields:
+  username: String

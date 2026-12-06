@@ -1,0 +1,72 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod/serverpod.dart' as _is;
+
+abstract class ProfileAlreadyExistsException
+    implements
+        _is.SerializableException,
+        _is.SerializableModel,
+        _is.ProtocolSerialization {
+  ProfileAlreadyExistsException._({required this.username});
+
+  factory ProfileAlreadyExistsException({required String username}) =
+      _ProfileAlreadyExistsExceptionImpl;
+
+  factory ProfileAlreadyExistsException.fromJson(
+    Map<String, dynamic> jsonSerialization,
+  ) {
+    return ProfileAlreadyExistsException(
+      username: jsonSerialization['username'] as String,
+    );
+  }
+
+  String username;
+
+  /// Returns a shallow copy of this [ProfileAlreadyExistsException]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  ProfileAlreadyExistsException copyWith({String? username});
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      '__className__': 'ProfileAlreadyExistsException',
+      'username': username,
+    };
+  }
+
+  @override
+  Map<String, dynamic> toJsonForProtocol() {
+    return {
+      '__className__': 'ProfileAlreadyExistsException',
+      'username': username,
+    };
+  }
+
+  @override
+  String toString() {
+    return 'ProfileAlreadyExistsException(username: $username)';
+  }
+}
+
+class _ProfileAlreadyExistsExceptionImpl extends ProfileAlreadyExistsException {
+  _ProfileAlreadyExistsExceptionImpl({required String username})
+    : super._(username: username);
+
+  /// Returns a shallow copy of this [ProfileAlreadyExistsException]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
+  @override
+  ProfileAlreadyExistsException copyWith({String? username}) {
+    return ProfileAlreadyExistsException(username: username ?? this.username);
+  }
+}

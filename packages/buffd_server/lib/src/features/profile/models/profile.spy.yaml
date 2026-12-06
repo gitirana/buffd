@@ -1,0 +1,18 @@
+class: Profile
+table: profile
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  username: String
+  usernameLower: String
+  bio: String?
+  avatarPath: String?
+  visibility: ProfileVisibility
+  createdAt: DateTime, defaultModel=now
+  updatedAt: DateTime, defaultModel=now
+indexes:
+  profile_auth_user_id_idx:
+    fields: authUserId
+    unique: true
+  profile_username_lower_idx:
+    fields: usernameLower
+    unique: true
