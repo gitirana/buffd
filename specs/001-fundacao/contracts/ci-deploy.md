@@ -24,8 +24,9 @@ Todas as actions fixadas por SHA de commit. Nenhum workflow usa `pull_request_ta
 
 | Job | Saída |
 | --- | --- |
-| `web` | `flutter build web --release --base-href /buffd/` com `--dart-define` de `API_URL` e `SENTRY_DSN` (variáveis do repositório, não segredos) + `widgetbook` em `/catalogo/`; publicados juntos no GitHub Pages |
-| `android` | `app-release.apk` como artefato (retenção de 30 dias) |
+| `web` | `flutter build web --release --base-href /buffd/` com `--dart-define` de `API_URL` e `SENTRY_DSN` (variáveis do repositório, não segredos) + `widgetbook` em `/catalogo/`; enviados juntos como artefato do Pages |
+| `deploy-web` | Publica no GitHub Pages o artefato do job `web` |
+| `android` | `app-release.apk` como artefato (retenção de 30 dias), compilado com JDK 21 |
 
 O servidor não é publicado pelo GitHub: o Render faz o auto-deploy da `main` depois que os checks passam.
 
