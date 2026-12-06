@@ -325,10 +325,8 @@
   "executores": {
     "agy": {
       "comando": [
-        "agy",
-        "-p",
-        "--input-format",
-        "text",
+        "python",
+        "scripts/ia/agy.py",
         "--add-dir",
         ".",
         "--dangerously-skip-permissions",
