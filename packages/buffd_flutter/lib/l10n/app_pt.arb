@@ -53,5 +53,41 @@
   "healthReload": "Recarregar",
   "@healthReload": {
     "description": "Botão que recarrega o app na web ou refaz a verificação no celular"
+  },
+  "homeTitle": "Início",
+  "@homeTitle": {
+    "description": "Título do TopBar da tela Início"
+  },
+  "homeEmptyTitle": "Registre seu primeiro jogo",
+  "@homeEmptyTitle": {
+    "description": "Título do estado vazio do Início quando ainda não há jogos nem feed"
+  },
+  "homeEmptyDescription": "Busque um jogo que você está jogando e registre a primeira sessão. Leva três toques.",
+  "@homeEmptyDescription": {
+    "description": "Descrição do estado vazio do Início"
+  },
+  "homeEmptyAction": "Buscar jogo",
+  "@homeEmptyAction": {
+    "description": "Botão do estado vazio do Início que leva à busca de jogos"
+  },
+  "navHome": "Início",
+  "@navHome": {
+    "description": "Rótulo do destino Início na navegação principal"
+  },
+  "navSearch": "Buscar",
+  "@navSearch": {
+    "description": "Rótulo do destino Buscar na navegação principal"
+  },
+  "navLibrary": "Biblioteca",
+  "@navLibrary": {
+    "description": "Rótulo do destino Biblioteca na navegação principal"
+  },
+  "navProgress": "Progresso",
+  "@navProgress": {
+    "description": "Rótulo do destino Progresso na navegação principal"
+  },
+  "navProfile": "Perfil",
+  "@navProfile": {
+    "description": "Rótulo do destino Perfil na navegação principal"
   }
 }

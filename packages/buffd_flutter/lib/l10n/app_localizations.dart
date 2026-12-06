@@ -165,6 +165,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Recarregar'**
   String get healthReload;
+
+  /// Título do TopBar da tela Início
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get homeTitle;
+
+  /// Título do estado vazio do Início quando ainda não há jogos nem feed
+  ///
+  /// In pt, this message translates to:
+  /// **'Registre seu primeiro jogo'**
+  String get homeEmptyTitle;
+
+  /// Descrição do estado vazio do Início
+  ///
+  /// In pt, this message translates to:
+  /// **'Busque um jogo que você está jogando e registre a primeira sessão. Leva três toques.'**
+  String get homeEmptyDescription;
+
+  /// Botão do estado vazio do Início que leva à busca de jogos
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar jogo'**
+  String get homeEmptyAction;
+
+  /// Rótulo do destino Início na navegação principal
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get navHome;
+
+  /// Rótulo do destino Buscar na navegação principal
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar'**
+  String get navSearch;
+
+  /// Rótulo do destino Biblioteca na navegação principal
+  ///
+  /// In pt, this message translates to:
+  /// **'Biblioteca'**
+  String get navLibrary;
+
+  /// Rótulo do destino Progresso na navegação principal
+  ///
+  /// In pt, this message translates to:
+  /// **'Progresso'**
+  String get navProgress;
+
+  /// Rótulo do destino Perfil na navegação principal
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate
