@@ -84,7 +84,7 @@ Passo 'Teste rapido dos executores'
 Push-Location $Repo
 python scripts\ia\fluxo.py rotas
 Write-Host "`nAntigravity:" -NoNewline
-'Responda apenas OK.' | agy -p --input-format text --add-dir . --dangerously-skip-permissions --print-timeout 5m
+agy --add-dir . --dangerously-skip-permissions --print-timeout 5m -p 'Responda apenas OK.'
 Write-Host "Codex:" -NoNewline
 'Responda apenas OK.' | codex exec --sandbox read-only -
 Write-Host "Claude Haiku:" -NoNewline
