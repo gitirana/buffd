@@ -164,7 +164,11 @@ jobs:
       - run: dart pub global activate coverage
       - name: Server tests with coverage
         working-directory: packages/buffd_server
-        run: dart test --coverage=coverage
+        run: |
+          pepper="$(openssl rand -hex 32)"
+          echo "::add-mask::$pepper"
+          export SERVERPOD_PASSWORD_emailSecretHashPepper="$pepper"
+          dart test --coverage=coverage
       - name: Server coverage to lcov
         working-directory: packages/buffd_server
         run: dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib --check-ignore
