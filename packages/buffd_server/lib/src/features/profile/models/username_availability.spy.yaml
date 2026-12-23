@@ -1,0 +1,4 @@
+class: UsernameAvailability
+fields:
+  available: bool
+  suggestions: List<String>

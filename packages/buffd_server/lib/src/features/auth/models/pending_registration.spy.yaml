@@ -1,0 +1,12 @@
+class: PendingRegistration
+table: pending_registration
+fields:
+  email: String
+  birthDate: DateTime
+  termsVersion: String
+  privacyVersion: String
+  createdAt: DateTime, defaultModel=now
+indexes:
+  pending_registration_email_idx:
+    fields: email
+    unique: true

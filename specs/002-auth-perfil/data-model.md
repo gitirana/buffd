@@ -55,6 +55,17 @@ O perfil só existe depois da configuração inicial. Conta sem perfil volta par
 
 Índice único em (`authUserId`, `document`, `version`). Há aceite pendente quando falta a linha da versão vigente de algum documento (FR-003, FR-004).
 
+## PendingRegistration (`pending_registration`)
+
+Data de nascimento e aceites de um cadastro por e-mail ainda não confirmado. O módulo cria a conta sem esses dados; a linha é lida e apagada em `onAfterAccountCreated`, e linhas mais velhas que a validade do código são apagadas no próximo cadastro.
+
+| Campo | Tipo | Regra |
+| --- | --- | --- |
+| `email` | string | normalizado pelo módulo; único |
+| `birthDate` | date | idade ≥ 13 já conferida |
+| `termsVersion`, `privacyVersion` | string | iguais às vigentes no pedido |
+| `createdAt` | timestamp | |
+
 ## Block (`block`)
 
 | Campo | Tipo | Regra |

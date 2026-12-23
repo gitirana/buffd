@@ -1,0 +1,3 @@
+exception: UsernameTakenException
+fields:
+  suggestions: List<String>

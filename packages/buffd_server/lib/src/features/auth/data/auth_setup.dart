@@ -1,4 +1,5 @@
 import 'package:buffd_server/src/features/auth/data/brevo_mailer.dart';
+import 'package:buffd_server/src/features/auth/data/pending_registrations.dart';
 import 'package:buffd_server/src/features/auth/domain/enabled_login_methods.dart';
 import 'package:buffd_server/src/features/auth/domain/session_policy.dart';
 import 'package:buffd_server/src/generated/protocol.dart';
@@ -29,15 +30,32 @@ void initializeBuffdAuth(Serverpod pod, {required BrevoMailer mailer}) {
       ),
     ],
     identityProviderBuilders: [
-      _emailConfig(mailer),
+      buffdEmailIdpConfig(mailer),
       if (methods.contains(LoginMethod.google)) GoogleIdpConfigFromPasswords(),
       if (methods.contains(LoginMethod.apple)) AppleIdpConfigFromPasswords(),
     ],
   );
 }
 
-EmailIdpConfig _emailConfig(BrevoMailer mailer) {
+EmailIdpConfig buffdEmailIdpConfig(BrevoMailer mailer) {
   return EmailIdpConfigFromPasswords(
+    failedLoginRateLimit: const RateLimit(
+      maxAttempts: maxFailedLogins,
+      timeframe: failedLoginWindow,
+    ),
+    onAfterAccountCreated:
+        (
+          session, {
+          required email,
+          required authUserId,
+          required emailAccountId,
+          required transaction,
+        }) => recordRegistrationData(
+          session,
+          email: email,
+          authUserId: authUserId,
+          transaction: transaction,
+        ),
     sendRegistrationVerificationCode: (
       session, {
       required email,
